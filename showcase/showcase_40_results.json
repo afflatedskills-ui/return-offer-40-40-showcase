@@ -1,0 +1,4873 @@
+{
+  "port": 9224,
+  "initCheck": {
+    "rawSave": null,
+    "isFreshSave": true,
+    "nextId": "localhost",
+    "nextName": "Localhost",
+    "jobsCount": 40,
+    "sideJobsLeft": 15,
+    "campaignOnline": true,
+    "campaignId": "c7659d2417ab54a78e7cba3e6d8b6b86",
+    "campaignPhase": "ready",
+    "campaignSeq": 0,
+    "viewport": {
+      "innerW": 1280,
+      "innerH": 720,
+      "dpr": 1,
+      "canvasW": 1280,
+      "canvasH": 720
+    },
+    "gpu": {
+      "vendor": "Google Inc. (NVIDIA Corporation)",
+      "renderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce RTX 3080 Laptop GPU/PCIe/SSE2, OpenGL ES 3.2)"
+    }
+  },
+  "campaignId": "c7659d2417ab54a78e7cba3e6d8b6b86",
+  "viewerLink": "https://score-viewer-production.up.railway.app/score/d97fe5888c8bf5ac6b9424ebe445181c?proof=eyJ2IjoxLCJpZCI6ImQ5N2ZlNTg4OGM4YmY1YWM2Yjk0MjRlYmU0NDUxODFjIiwic2NvcmUiOjY5ODgwNDUxMjQ4LCJib251cyI6MTIzNTIxOCwiYWN0aXZlTXMiOjQwNDIwMSwiZXJyb3JzIjowLCJtaXNzaW9ucyI6MjUsImZpbmlzaGVkQXQiOjE3OTg0MDMyMzkwNTJ9.ya8_wZcHHKo3iXgMkZed6r2x763YpgWxFwyXkCfLAGjkWBTFBeaF-JOn97QvAECa8jnO_FBXyMuHtGvQoHYcAw",
+  "decodedProof": {
+    "v": 1,
+    "id": "d97fe5888c8bf5ac6b9424ebe445181c",
+    "score": 69880451248,
+    "bonus": 1235218,
+    "activeMs": 404201,
+    "errors": 0,
+    "missions": 25,
+    "finishedAt": 1798403239052
+  },
+  "finalCampaignStatus": {
+    "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+    "sequence": 439,
+    "completed": 25,
+    "phase": "ready",
+    "link": "https://score-viewer-production.up.railway.app/score/d97fe5888c8bf5ac6b9424ebe445181c?proof=eyJ2IjoxLCJpZCI6ImQ5N2ZlNTg4OGM4YmY1YWM2Yjk0MjRlYmU0NDUxODFjIiwic2NvcmUiOjY5ODgwNDUxMjQ4LCJib251cyI6MTIzNTIxOCwiYWN0aXZlTXMiOjQwNDIwMSwiZXJyb3JzIjowLCJtaXNzaW9ucyI6MjUsImZpbmlzaGVkQXQiOjE3OTg0MDMyMzkwNTJ9.ya8_wZcHHKo3iXgMkZed6r2x763YpgWxFwyXkCfLAGjkWBTFBeaF-JOn97QvAECa8jnO_FBXyMuHtGvQoHYcAw",
+    "performance": {
+      "score": 19437311792,
+      "bonus": 485933,
+      "activeMs": 254118,
+      "errors": 0
+    },
+    "choices": {
+      "company": "OOO Labs",
+      "renewal": {
+        "days": 30,
+        "first": "dispatch"
+      },
+      "sprint": {
+        "buyer": true,
+        "deferred": "shift",
+        "crews": 28
+      },
+      "outcome": "independent",
+      "terms": "founder"
+    },
+    "side": {
+      "runs": {
+        "attendance": {
+          "activeMs": 12750,
+          "errors": 0
+        },
+        "burrito": {
+          "activeMs": 7417,
+          "errors": 0
+        },
+        "chairs": {
+          "activeMs": 16917,
+          "errors": 0
+        },
+        "tip": {
+          "activeMs": 1233,
+          "errors": 0
+        },
+        "routine": {
+          "activeMs": 15767,
+          "errors": 0
+        },
+        "dinner": {
+          "activeMs": 483,
+          "errors": 0
+        },
+        "exit": {
+          "activeMs": 10517,
+          "errors": 0
+        },
+        "theft": {
+          "activeMs": 8083,
+          "errors": 0
+        },
+        "coffeerun": {
+          "activeMs": 8567,
+          "errors": 0
+        },
+        "deck-drop": {
+          "activeMs": 8217,
+          "errors": 0
+        },
+        "scooter-slalom": {
+          "activeMs": 5783,
+          "errors": 0
+        },
+        "lombard-trial": {
+          "activeMs": 8150,
+          "errors": 0
+        },
+        "zero-disengagement": {
+          "activeMs": 13583,
+          "errors": 0
+        },
+        "twin-peaks-drift": {
+          "activeMs": 15733,
+          "errors": 0
+        },
+        "ferry-dash": {
+          "activeMs": 16883,
+          "errors": 0
+        }
+      },
+      "attempts": {}
+    },
+    "forgiven": false,
+    "build": "ac426c64c834438d"
+  },
+  "finalCampaignNotice": null,
+  "rawProgress": "{\"completed\":[\"localhost\",\"whiteboard\",\"thermal\",\"labels\",\"driver\",\"alignment\",\"found\",\"podcast\",\"pitch\",\"firsthire\",\"publicbeta\",\"boardbudget\",\"incidentreview\",\"morningafter\",\"paidpilot\",\"renewal\",\"notafeature\",\"runwayweather\",\"secondshift\",\"showyourwork\",\"seriesaroom\",\"acquihirerumor\",\"thekeynote\",\"termsheetwar\",\"attendance\",\"burrito\",\"chairs\",\"tip\",\"routine\",\"dinner\",\"exit\",\"theft\",\"coffeerun\",\"deck-drop\",\"scooter-slalom\",\"lombard-trial\",\"zero-disengagement\",\"twin-peaks-drift\",\"ferry-dash\",\"returnoffer\"],\"discovered\":[],\"campaign\":\"c7659d2417ab54a78e7cba3e6d8b6b86\",\"runs\":{\"localhost\":{\"activeMs\":38383,\"errors\":0},\"whiteboard\":{\"activeMs\":3983,\"errors\":0},\"thermal\":{\"activeMs\":11183,\"errors\":0},\"labels\":{\"activeMs\":4783,\"errors\":0},\"driver\":{\"activeMs\":15383,\"errors\":0},\"alignment\":{\"activeMs\":15633,\"errors\":0},\"found\":{\"activeMs\":10467,\"errors\":0},\"podcast\":{\"activeMs\":21367,\"errors\":0},\"pitch\":{\"activeMs\":2667,\"errors\":0},\"firsthire\":{\"activeMs\":10850,\"errors\":0},\"publicbeta\":{\"activeMs\":483,\"errors\":0},\"boardbudget\":{\"activeMs\":14167,\"errors\":0},\"incidentreview\":{\"activeMs\":3117,\"errors\":0},\"morningafter\":{\"activeMs\":1217,\"errors\":0},\"paidpilot\":{\"activeMs\":12600,\"errors\":0},\"renewal\":{\"activeMs\":4517,\"errors\":0},\"notafeature\":{\"activeMs\":4417,\"errors\":0},\"runwayweather\":{\"activeMs\":20450,\"errors\":0},\"secondshift\":{\"activeMs\":2650,\"errors\":0},\"showyourwork\":{\"activeMs\":517,\"errors\":0},\"seriesaroom\":{\"activeMs\":6667,\"errors\":0},\"acquihirerumor\":{\"activeMs\":9067,\"errors\":0},\"thekeynote\":{\"activeMs\":25667,\"errors\":0},\"termsheetwar\":{\"activeMs\":4483,\"errors\":0},\"returnoffer\":{\"activeMs\":9400,\"errors\":0}},\"position\":{\"x\":-1940.357585721608,\"z\":-5421.097384964774,\"yaw\":-1.1459641638755136,\"y\":3.2},\"company\":\"OOO Labs\",\"round\":0,\"raised\":3500000,\"receipt\":\"7ab7b47a8edc629d9721b744ff3aa06c\",\"best\":3500000,\"renewal\":{\"days\":30,\"first\":\"dispatch\"},\"sprint\":{\"buyer\":true,\"deferred\":\"shift\",\"crews\":28},\"outcome\":\"independent\",\"terms\":\"founder\",\"side\":{\"runs\":{\"attendance\":{\"activeMs\":12750,\"errors\":0},\"burrito\":{\"activeMs\":7417,\"errors\":0},\"chairs\":{\"activeMs\":16917,\"errors\":0},\"tip\":{\"activeMs\":1233,\"errors\":0},\"routine\":{\"activeMs\":15767,\"errors\":0},\"dinner\":{\"activeMs\":483,\"errors\":0},\"exit\":{\"activeMs\":10517,\"errors\":0},\"theft\":{\"activeMs\":8083,\"errors\":0},\"coffeerun\":{\"activeMs\":8567,\"errors\":0},\"deck-drop\":{\"activeMs\":8217,\"errors\":0},\"scooter-slalom\":{\"activeMs\":5783,\"errors\":0},\"lombard-trial\":{\"activeMs\":8150,\"errors\":0},\"zero-disengagement\":{\"activeMs\":13583,\"errors\":0},\"twin-peaks-drift\":{\"activeMs\":15733,\"errors\":0},\"ferry-dash\":{\"activeMs\":16883,\"errors\":0}},\"attempts\":{}},\"outfit\":\"chicago\",\"angel\":500}",
+  "network": {
+    "totalRequests": 2286,
+    "apiEventCount": 484,
+    "apiEvents": [
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns",
+        "status": 201,
+        "t": "2026-12-27T19:23:51.379Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:24:13.315Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:24:14.694Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:16.168Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:23.291Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:29.859Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:36.888Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:43.317Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:49.770Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:24:58.103Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:05.970Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:13.758Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:21.236Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:28.274Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:34.715Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:41.551Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:48.149Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:25:54.693Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:00.467Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:05.679Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:07.848Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:28.440Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:29.793Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:31.189Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:32.682Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:34.117Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:26:35.509Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:37.086Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:43.743Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:50.176Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:26:56.645Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:03.201Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:09.754Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:16.158Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:19.378Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:39.851Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:46.205Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:52.718Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:27:59.183Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:05.506Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:11.893Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:17.857Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:22.818Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:27.681Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:28.806Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:28:48.541Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:28:49.964Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:51.335Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:28:57.571Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:04.134Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:10.587Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:16.906Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:23.444Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:29.845Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:36.188Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:42.638Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:49.226Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:29:49.882Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:09.424Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:15.863Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:22.227Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:28.731Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:35.132Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:42.260Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:48.920Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:30:55.308Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:01.820Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:08.448Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:15.208Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:21.520Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:27.834Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:34.239Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:40.570Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:31:46.062Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:05.637Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:12.290Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:19.629Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:26.069Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:32.697Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:39.439Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:46.003Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:53.085Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:32:59.554Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:06.030Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:12.804Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:19.436Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:25.990Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:32.491Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:39.055Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:45.710Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:52.307Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:59.075Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:33:59.530Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:19.450Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:26.054Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:32.667Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:39.267Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:45.810Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:52.223Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:34:58.655Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:05.422Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:11.861Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:18.400Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:24.814Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:31.219Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:37.678Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:44.036Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:50.517Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:35:56.921Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:03.319Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:10.787Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:17.455Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:25.393Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:33.301Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:40.394Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:46.833Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:53.356Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:36:59.715Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:06.228Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:12.657Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:19.293Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:21.522Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:40.700Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:47.021Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:37:53.595Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:00.014Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:06.496Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:12.950Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:19.276Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:26.227Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:32.685Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:39.036Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:45.490Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:51.842Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:38:58.176Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:04.481Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:08.987Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises",
+        "status": 201,
+        "t": "2026-12-27T19:39:26.348Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:29.513Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:36.073Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:42.545Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:48.895Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:39:53.041Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:39:54.135Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:39:56.129Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:39:56.969Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:03.336Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:09.709Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:15.219Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:15.600Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:15.991Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:16.493Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:16.924Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:17.908Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/fundraises/7ab7b47a8edc629d9721b744ff3aa06c",
+        "status": 200,
+        "t": "2026-12-27T19:40:23.414Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:25.146Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:34.527Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:43.899Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:40:52.166Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:41:31.427Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:41:37.824Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:41:44.799Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:41:51.996Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:41:59.070Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:06.240Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:13.106Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:19.640Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:26.153Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:26.927Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:46.350Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:53.025Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:42:59.892Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:06.362Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:10.947Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:32.770Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:39.289Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:46.549Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:43:53.522Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:00.843Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:07.929Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:15.729Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:23.402Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:29.961Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:36.367Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:44:42.058Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:02.757Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:09.423Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:16.130Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:23.061Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:29.365Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:34.664Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:45:54.217Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:00.673Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:07.022Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:13.383Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:19.784Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:26.129Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:32.454Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:46:37.069Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T19:46:58.903Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:00.373Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:08.465Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:16.436Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:24.504Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:32.704Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:40.720Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:47:43.445Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:04.554Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:10.931Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:17.754Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:24.638Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:31.266Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:37.758Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:48:44.316Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:05.404Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:12.012Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:19.945Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:28.099Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:34.747Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:41.472Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:48.103Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:54.592Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:49:55.443Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:14.131Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:20.871Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:27.598Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:34.495Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:41.679Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:48.755Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:50:55.861Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:02.639Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:09.072Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:15.926Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:21.237Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:40.991Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:48.341Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:51:55.656Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:03.091Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:10.506Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:17.979Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:22.862Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:43.828Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:50.659Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:52:57.878Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:05.829Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:13.105Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:20.530Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:28.081Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:51.155Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:53:59.142Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:07.028Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:19.932Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:29.618Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:39.157Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:48.583Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:54:51.196Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:55:14.870Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:55:22.858Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:55:30.863Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:55:39.362Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:55:49.017Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:01.048Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:10.238Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:18.193Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:26.016Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:26.913Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:50.837Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:56:59.004Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:07.353Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:16.633Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:24.239Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:32.325Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:40.201Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:47.952Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:57:55.949Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:03.842Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:11.924Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:19.490Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:26.622Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:33.365Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:34.515Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:58:58.284Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:06.417Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:14.278Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:22.235Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:22.583Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:45.571Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T19:59:53.811Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:02.219Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:10.019Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:18.303Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:26.854Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:35.351Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:43.957Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:00:52.843Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:00.930Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:09.530Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:17.462Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:22.089Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:45.172Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:01:53.472Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:01.386Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:10.235Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:18.258Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:26.471Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:34.181Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:42.066Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:49.958Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:02:57.834Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:03:05.743Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:03:07.449Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:03:30.244Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:03:31.594Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:03:33.053Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:03:34.614Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:03:36.013Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:03:44.068Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:03:52.285Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:01.026Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:09.548Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:17.495Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:25.311Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:32.342Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:04:38.691Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:01.363Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:08.593Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:15.635Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:22.733Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:30.097Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:37.880Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:05:41.976Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:05.459Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:06.858Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:08.293Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:09.727Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:11.104Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:12.470Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:13.882Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:15.249Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:16.610Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:18.020Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:19.377Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:20.732Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:22.103Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:23.477Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:25.837Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:27.191Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:06:28.601Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:06:30.110Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:06:37.979Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:06:45.874Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:06:53.727Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:01.848Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:10.039Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:18.256Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:26.117Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:34.537Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:42.597Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:50.440Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:07:57.746Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:05.849Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:13.892Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:21.927Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:29.796Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:37.798Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:47.075Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:08:55.557Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:03.601Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:11.499Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:19.421Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:27.003Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:34.221Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:40.960Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:49.110Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:09:56.500Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:03.602Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:10.283Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:13.134Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:42.017Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:50.343Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:10:58.300Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:07.058Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:15.086Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:22.999Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:30.997Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:39.019Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:47.093Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:11:55.086Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:03.027Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:11.033Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:19.029Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:26.973Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:34.959Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:42.948Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:50.934Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:12:59.118Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:07.381Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:15.921Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:24.010Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:31.923Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:39.882Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:47.840Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:13:52.067Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:15.006Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:22.834Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:30.775Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:39.172Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:46.991Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:14:54.942Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:02.827Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:10.712Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:18.497Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:27.529Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:36.824Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:46.213Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:15:55.246Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:03.780Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:12.201Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:20.310Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:28.332Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:36.301Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:44.153Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:16:53.291Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:02.543Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:11.144Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:13.508Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:39.903Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:47.887Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:17:56.273Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:04.999Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:13.581Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:21.793Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:29.930Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:37.876Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:47.350Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:18:56.623Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:05.033Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:13.203Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:21.209Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:29.052Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:36.993Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:44.901Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:19:45.937Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:20:10.363Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 429,
+        "t": "2026-12-27T20:20:11.709Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:20:13.070Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:20:21.428Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:20:28.631Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:20:52.057Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:21:00.632Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:21:07.565Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:21:31.747Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:21:40.597Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:22:06.963Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:22:16.422Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:22:23.256Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:22:47.535Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:22:56.433Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:04.503Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:12.590Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:17.680Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:42.806Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:50.971Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:23:59.253Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:24:08.475Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:24:18.343Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:24:21.417Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:24:46.412Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:24:55.668Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:25:05.393Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:25:14.708Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:25:23.278Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:25:28.909Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:25:55.218Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:04.969Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:14.047Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:22.698Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:31.113Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:41.290Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:50.450Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:26:59.216Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:27:08.069Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:27:16.692Z"
+      },
+      {
+        "method": "POST",
+        "url": "https://www.returnoffergame.com/api/campaigns/c7659d2417ab54a78e7cba3e6d8b6b86",
+        "status": 200,
+        "t": "2026-12-27T20:27:19.270Z"
+      }
+    ]
+  },
+  "totals": {
+    "storyExpectedSec": 252.968,
+    "storyActualSec": 254.118,
+    "sideExpectedSec": 144.149,
+    "sideActualSec": 150.083,
+    "totalExpectedSec": 397.117,
+    "totalActualSec": 404.201,
+    "totalActiveMs": 404201,
+    "totalDeltaSec": 7.084,
+    "scoreWith39e9Bonus": 39000404201
+  },
+  "assertions": {
+    "freshSaveInit": true,
+    "all40Done": false,
+    "story25Done": false,
+    "side15Done": true,
+    "allZeroErrors": true,
+    "allPersisted": true,
+    "allExitedNatively": false,
+    "sequentialStoryUnlockOrder": true,
+    "sideJobsLeftZero": true,
+    "lsStoryCount25": true,
+    "lsSideCount15": true,
+    "noReplayDivergence": true,
+    "hasVerifiedLink": true
+  },
+  "allPassed": false,
+  "rows": [
+    {
+      "num": 1,
+      "id": "localhost",
+      "category": "story_1_13",
+      "expectedSec": 38.383,
+      "actualSec": 38.383,
+      "activeMs": 38383.333333333474,
+      "recordedActiveMs": 38383,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 3122,
+      "postDoneF": 289,
+      "exitedNatively": true,
+      "nextBefore": "localhost",
+      "nextAfter": "whiteboard",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 38.383,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 18,
+        "completed": 1,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 438705526,
+          "bonus": 439,
+          "activeMs": 38383,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1706,
+      "activeCapturedFrames": 1153,
+      "travelCapFrames": 0,
+      "avgMsPerCap": 50.8
+    },
+    {
+      "num": 2,
+      "id": "whiteboard",
+      "category": "story_1_13",
+      "expectedSec": 3.983,
+      "actualSec": 3.983,
+      "activeMs": 3983.3333333333194,
+      "recordedActiveMs": 3983,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1345,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "whiteboard",
+      "nextAfter": "thermal",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 3.983,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 26,
+        "completed": 2,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 1321499864,
+          "bonus": 2643,
+          "activeMs": 42366,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 809,
+      "activeCapturedFrames": 120,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 52.5
+    },
+    {
+      "num": 3,
+      "id": "thermal",
+      "category": "story_1_13",
+      "expectedSec": 11.183,
+      "actualSec": 11.183,
+      "activeMs": 11183.333333333285,
+      "recordedActiveMs": 11183,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1646,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "thermal",
+      "nextAfter": "labels",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 11.183,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 36,
+        "completed": 3,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 2049955780,
+          "bonus": 6150,
+          "activeMs": 53549,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 959,
+      "activeCapturedFrames": 336,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50.4
+    },
+    {
+      "num": 4,
+      "id": "labels",
+      "category": "story_1_13",
+      "expectedSec": 4.783,
+      "actualSec": 4.783,
+      "activeMs": 4783.333333333331,
+      "recordedActiveMs": 4783,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1808,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "labels",
+      "nextAfter": "driver",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 4.783,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 47,
+        "completed": 4,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 2912446077,
+          "bonus": 11650,
+          "activeMs": 58332,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1041,
+      "activeCapturedFrames": 143,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 52.4
+    },
+    {
+      "num": 5,
+      "id": "driver",
+      "category": "story_1_13",
+      "expectedSec": 15.383,
+      "actualSec": 15.383,
+      "activeMs": 15383.333333333132,
+      "recordedActiveMs": 15383,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 2856,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "driver",
+      "nextAfter": "alignment",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 15.383,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 63,
+        "completed": 5,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 3573486555,
+          "bonus": 17867,
+          "activeMs": 73715,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1564,
+      "activeCapturedFrames": 463,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50.4
+    },
+    {
+      "num": 6,
+      "id": "alignment",
+      "category": "story_1_13",
+      "expectedSec": 15.65,
+      "actualSec": 15.633,
+      "activeMs": 15633.333333333123,
+      "recordedActiveMs": 15633,
+      "delta": -0.017,
+      "st": "done",
+      "errors": 0,
+      "frames": 3243,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "alignment",
+      "nextAfter": "found",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 15.633,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 82,
+        "completed": 6,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 4230905528,
+          "bonus": 25385,
+          "activeMs": 89348,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1758,
+      "activeCapturedFrames": 469,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.2
+    },
+    {
+      "num": 7,
+      "id": "found",
+      "category": "story_1_13",
+      "expectedSec": 10.467,
+      "actualSec": 10.467,
+      "activeMs": 10466.666666666644,
+      "recordedActiveMs": 10467,
+      "delta": 0,
+      "st": "running",
+      "errors": 0,
+      "frames": 4600,
+      "postDoneF": 761,
+      "exitedNatively": true,
+      "nextBefore": "found",
+      "nextAfter": "podcast",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 10.467,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 111,
+        "completed": 7,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 4972250327,
+          "bonus": 34806,
+          "activeMs": 99815,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 2685,
+      "activeCapturedFrames": 316,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50.3
+    },
+    {
+      "num": 8,
+      "id": "podcast",
+      "category": "story_1_13",
+      "expectedSec": 21.3,
+      "actualSec": 21.367,
+      "activeMs": 21366.66666666679,
+      "recordedActiveMs": 21367,
+      "delta": 0.067,
+      "st": "done",
+      "errors": 0,
+      "frames": 2646,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "podcast",
+      "nextAfter": "pitch",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 21.367,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 126,
+        "completed": 8,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 5556282877,
+          "bonus": 44450,
+          "activeMs": 121182,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1459,
+      "activeCapturedFrames": 640,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 47.9
+    },
+    {
+      "num": 9,
+      "id": "pitch",
+      "category": "story_1_13",
+      "expectedSec": 2.667,
+      "actualSec": 2.667,
+      "activeMs": 2666.6666666666647,
+      "recordedActiveMs": 2667,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 2967,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "pitch",
+      "nextAfter": "firsthire",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 2.667,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 138,
+        "completed": 9,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 6474640853,
+          "bonus": 58272,
+          "activeMs": 123849,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1499,
+      "activeCapturedFrames": 83,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.5
+    },
+    {
+      "num": 10,
+      "id": "firsthire",
+      "category": "story_1_13",
+      "expectedSec": 10.85,
+      "actualSec": 10.85,
+      "activeMs": 10849.999999999964,
+      "recordedActiveMs": 10850,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1632,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "firsthire",
+      "nextAfter": "publicbeta",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 10.85,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 148,
+        "completed": 10,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 7209034978,
+          "bonus": 72090,
+          "activeMs": 134699,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 953,
+      "activeCapturedFrames": 325,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 48.3
+    },
+    {
+      "num": 11,
+      "id": "publicbeta",
+      "category": "story_1_13",
+      "expectedSec": 0.483,
+      "actualSec": 0.483,
+      "activeMs": 483.33333333333354,
+      "recordedActiveMs": 483,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 843,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "publicbeta",
+      "nextAfter": "boardbudget",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 0.483,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 153,
+        "completed": 11,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 8193190081,
+          "bonus": 90125,
+          "activeMs": 135182,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 558,
+      "activeCapturedFrames": 15,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50.1
+    },
+    {
+      "num": 12,
+      "id": "boardbudget",
+      "category": "story_1_13",
+      "expectedSec": 14.167,
+      "actualSec": 14.167,
+      "activeMs": 14166.66666666651,
+      "recordedActiveMs": 14167,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1959,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "boardbudget",
+      "nextAfter": "incidentreview",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 14.167,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 164,
+        "completed": 12,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 8872430238,
+          "bonus": 106469,
+          "activeMs": 149349,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1116,
+      "activeCapturedFrames": 426,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.3
+    },
+    {
+      "num": 13,
+      "id": "incidentreview",
+      "category": "story_1_13",
+      "expectedSec": 3.117,
+      "actualSec": 3.117,
+      "activeMs": 3116.6666666666606,
+      "recordedActiveMs": 3117,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1045,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "incidentreview",
+      "nextAfter": "morningafter",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 3.117,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 170,
+        "completed": 13,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 9778309394,
+          "bonus": 127118,
+          "activeMs": 152466,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 659,
+      "activeCapturedFrames": 93,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 47.1
+    },
+    {
+      "num": 14,
+      "id": "morningafter",
+      "category": "story_14_25",
+      "expectedSec": 1.217,
+      "actualSec": 1.217,
+      "activeMs": 1216.6666666666665,
+      "recordedActiveMs": 1217,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1388,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "morningafter",
+      "nextAfter": "paidpilot",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 1.217,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 178,
+        "completed": 14,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 10739324226,
+          "bonus": 150350,
+          "activeMs": 153683,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 830,
+      "activeCapturedFrames": 36,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 46.6
+    },
+    {
+      "num": 15,
+      "id": "paidpilot",
+      "category": "story_14_25",
+      "expectedSec": 12.6,
+      "actualSec": 12.6,
+      "activeMs": 12599.9999999999,
+      "recordedActiveMs": 12600,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1136,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "paidpilot",
+      "nextAfter": "renewal",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 12.6,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 185,
+        "completed": 15,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 11443549578,
+          "bonus": 171653,
+          "activeMs": 166283,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 705,
+      "activeCapturedFrames": 378,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 55.7
+    },
+    {
+      "num": 16,
+      "id": "renewal",
+      "category": "story_14_25",
+      "expectedSec": 4.517,
+      "actualSec": 4.517,
+      "activeMs": 4516.66666666666,
+      "recordedActiveMs": 4517,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1259,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "renewal",
+      "nextAfter": "notafeature",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 4.517,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 192,
+        "completed": 16,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 12312686525,
+          "bonus": 197003,
+          "activeMs": 170800,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 766,
+      "activeCapturedFrames": 135,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.2
+    },
+    {
+      "num": 17,
+      "id": "notafeature",
+      "category": "story_14_25",
+      "expectedSec": 4.417,
+      "actualSec": 4.417,
+      "activeMs": 4416.666666666658,
+      "recordedActiveMs": 4417,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1455,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "notafeature",
+      "nextAfter": "runwayweather",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 4.417,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 201,
+        "completed": 17,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 13184348785,
+          "bonus": 224134,
+          "activeMs": 175217,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 864,
+      "activeCapturedFrames": 132,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 45.8
+    },
+    {
+      "num": 18,
+      "id": "runwayweather",
+      "category": "story_14_25",
+      "expectedSec": 19.35,
+      "actualSec": 20.45,
+      "activeMs": 20450.00000000006,
+      "recordedActiveMs": 20450,
+      "delta": 1.1,
+      "st": "done",
+      "errors": 0,
+      "frames": 1941,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "runwayweather",
+      "nextAfter": "secondshift",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 20.45,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 212,
+        "completed": 18,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 13778996952,
+          "bonus": 248022,
+          "activeMs": 195667,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1107,
+      "activeCapturedFrames": 614,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 46.2
+    },
+    {
+      "num": 19,
+      "id": "secondshift",
+      "category": "story_14_25",
+      "expectedSec": 2.65,
+      "actualSec": 2.65,
+      "activeMs": 2649.999999999998,
+      "recordedActiveMs": 2650,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1201,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "secondshift",
+      "nextAfter": "showyourwork",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 2.65,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 219,
+        "completed": 19,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 14697833093,
+          "bonus": 279259,
+          "activeMs": 198317,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 737,
+      "activeCapturedFrames": 80,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 52.2
+    },
+    {
+      "num": 20,
+      "id": "showyourwork",
+      "category": "story_14_25",
+      "expectedSec": 0.517,
+      "actualSec": 0.517,
+      "activeMs": 516.6666666666669,
+      "recordedActiveMs": 517,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1257,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "showyourwork",
+      "nextAfter": "seriesaroom",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 0.517,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 226,
+        "completed": 20,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 15680891716,
+          "bonus": 313618,
+          "activeMs": 198834,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 765,
+      "activeCapturedFrames": 15,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.3
+    },
+    {
+      "num": 21,
+      "id": "seriesaroom",
+      "category": "story_14_25",
+      "expectedSec": 6.667,
+      "actualSec": 6.667,
+      "activeMs": 6666.666666666699,
+      "recordedActiveMs": 6667,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1315,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "seriesaroom",
+      "nextAfter": "acquihirerumor",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 6.667,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 234,
+        "completed": 21,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 16499066096,
+          "bonus": 346480,
+          "activeMs": 205501,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 794,
+      "activeCapturedFrames": 200,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 53.7
+    },
+    {
+      "num": 22,
+      "id": "acquihirerumor",
+      "category": "story_14_25",
+      "expectedSec": 9.067,
+      "actualSec": 9.067,
+      "activeMs": 9066.666666666695,
+      "recordedActiveMs": 9067,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1633,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "acquihirerumor",
+      "nextAfter": "thekeynote",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 9.067,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 244,
+        "completed": 22,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 17266977633,
+          "bonus": 379874,
+          "activeMs": 214568,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 953,
+      "activeCapturedFrames": 272,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 54.8
+    },
+    {
+      "num": 23,
+      "id": "thekeynote",
+      "category": "story_14_25",
+      "expectedSec": 25.667,
+      "actualSec": 25.667,
+      "activeMs": 25666.666666667104,
+      "recordedActiveMs": 25667,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 2541,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "thekeynote",
+      "nextAfter": "termsheetwar",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 25.667,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 259,
+        "completed": 23,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 17805896562,
+          "bonus": 409536,
+          "activeMs": 240235,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1407,
+      "activeCapturedFrames": 770,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 51.1
+    },
+    {
+      "num": 24,
+      "id": "termsheetwar",
+      "category": "story_14_25",
+      "expectedSec": 4.483,
+      "actualSec": 4.483,
+      "activeMs": 4483.333333333326,
+      "recordedActiveMs": 4483,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 721,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "termsheetwar",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 15,
+      "persisted": true,
+      "recordedSec": 4.483,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 264,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 0,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 497,
+      "activeCapturedFrames": 134,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 53.6
+    },
+    {
+      "num": 25,
+      "id": "attendance",
+      "category": "side_job",
+      "expectedSec": 12.75,
+      "actualSec": 12.75,
+      "activeMs": 12749.999999999894,
+      "recordedActiveMs": 12750,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 2270,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 15,
+      "sideLeftAfter": 14,
+      "persisted": true,
+      "recordedSec": 12.75,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 277,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 1,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1271,
+      "activeCapturedFrames": 383,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 51.6
+    },
+    {
+      "num": 26,
+      "id": "burrito",
+      "category": "side_job",
+      "expectedSec": 1.467,
+      "actualSec": 7.417,
+      "activeMs": 7416.666666666712,
+      "recordedActiveMs": 7417,
+      "delta": 5.95,
+      "st": "done",
+      "errors": 0,
+      "frames": 2010,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 14,
+      "sideLeftAfter": 13,
+      "persisted": true,
+      "recordedSec": 7.417,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 289,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 2,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "burritoTelem": {
+        "briefFrames": 499,
+        "scanCount": 1,
+        "escapeCount": 0,
+        "warnFrames": 55,
+        "brakeFrames": 7,
+        "scanFrames": 70,
+        "scanMinSpd": 0.64,
+        "scanMaxSpd": 0.9397
+      },
+      "capturedFrames": 1142,
+      "activeCapturedFrames": 222,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 51.6
+    },
+    {
+      "num": 27,
+      "id": "chairs",
+      "category": "side_job",
+      "expectedSec": 16.917,
+      "actualSec": 16.917,
+      "activeMs": 16916.666666666468,
+      "recordedActiveMs": 16917,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1582,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 13,
+      "sideLeftAfter": 12,
+      "persisted": true,
+      "recordedSec": 16.917,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 298,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 3,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 927,
+      "activeCapturedFrames": 508,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50.8
+    },
+    {
+      "num": 28,
+      "id": "tip",
+      "category": "side_job",
+      "expectedSec": 1.233,
+      "actualSec": 1.233,
+      "activeMs": 1233.3333333333333,
+      "recordedActiveMs": 1233,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1173,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 12,
+      "sideLeftAfter": 11,
+      "persisted": true,
+      "recordedSec": 1.233,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 305,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 4,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 723,
+      "activeCapturedFrames": 37,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 48.7
+    },
+    {
+      "num": 29,
+      "id": "routine",
+      "category": "side_job",
+      "expectedSec": 15.783,
+      "actualSec": 15.767,
+      "activeMs": 15766.666666666451,
+      "recordedActiveMs": 15767,
+      "delta": -0.016,
+      "st": "done",
+      "errors": 0,
+      "frames": 5283,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 11,
+      "sideLeftAfter": 10,
+      "persisted": true,
+      "recordedSec": 15.767,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 335,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 5,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 2778,
+      "activeCapturedFrames": 474,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49
+    },
+    {
+      "num": 30,
+      "id": "dinner",
+      "category": "side_job",
+      "expectedSec": 0.483,
+      "actualSec": 0.483,
+      "activeMs": 483.33333333333354,
+      "recordedActiveMs": 483,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 4412,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 10,
+      "sideLeftAfter": 9,
+      "persisted": true,
+      "recordedSec": 0.483,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 360,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 6,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 2343,
+      "activeCapturedFrames": 13,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 48.2
+    },
+    {
+      "num": 31,
+      "id": "exit",
+      "category": "side_job",
+      "expectedSec": 10.517,
+      "actualSec": 10.517,
+      "activeMs": 10516.666666666642,
+      "recordedActiveMs": 10517,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 4005,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 9,
+      "sideLeftAfter": 8,
+      "persisted": true,
+      "recordedSec": 10.517,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 383,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 7,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 2139,
+      "activeCapturedFrames": 316,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 50
+    },
+    {
+      "num": 32,
+      "id": "theft",
+      "category": "side_job",
+      "expectedSec": 8.083,
+      "actualSec": 8.083,
+      "activeMs": 8083.333333333391,
+      "recordedActiveMs": 8083,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 2895,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 8,
+      "sideLeftAfter": 7,
+      "persisted": true,
+      "recordedSec": 8.083,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 400,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 8,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 1584,
+      "activeCapturedFrames": 242,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.5
+    },
+    {
+      "num": 33,
+      "id": "coffeerun",
+      "category": "timed_run",
+      "expectedSec": 8.567,
+      "actualSec": 8.567,
+      "activeMs": 8566.666666666713,
+      "recordedActiveMs": 8567,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 515,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 7,
+      "sideLeftAfter": 6,
+      "persisted": true,
+      "recordedSec": 8.567,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 403,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 9,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 394,
+      "activeCapturedFrames": 257,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 48.4
+    },
+    {
+      "num": 34,
+      "id": "deck-drop",
+      "category": "timed_run",
+      "expectedSec": 8.217,
+      "actualSec": 8.217,
+      "activeMs": 8216.666666666726,
+      "recordedActiveMs": 8217,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 494,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 6,
+      "sideLeftAfter": 5,
+      "persisted": true,
+      "recordedSec": 8.217,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 406,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 10,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 383,
+      "activeCapturedFrames": 247,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.4
+    },
+    {
+      "num": 35,
+      "id": "scooter-slalom",
+      "category": "timed_run",
+      "expectedSec": 5.783,
+      "actualSec": 5.783,
+      "activeMs": 5783.333333333349,
+      "recordedActiveMs": 5783,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 348,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 5,
+      "sideLeftAfter": 4,
+      "persisted": true,
+      "recordedSec": 5.783,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 408,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 11,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 311,
+      "activeCapturedFrames": 173,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 55
+    },
+    {
+      "num": 36,
+      "id": "lombard-trial",
+      "category": "timed_run",
+      "expectedSec": 8.15,
+      "actualSec": 8.15,
+      "activeMs": 8150.000000000059,
+      "recordedActiveMs": 8150,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 490,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 4,
+      "sideLeftAfter": 3,
+      "persisted": true,
+      "recordedSec": 8.15,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 411,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 12,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 381,
+      "activeCapturedFrames": 245,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 54
+    },
+    {
+      "num": 37,
+      "id": "zero-disengagement",
+      "category": "timed_run",
+      "expectedSec": 13.583,
+      "actualSec": 13.583,
+      "activeMs": 13583.333333333198,
+      "recordedActiveMs": 13583,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 816,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 3,
+      "sideLeftAfter": 2,
+      "persisted": true,
+      "recordedSec": 13.583,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 416,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 13,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 545,
+      "activeCapturedFrames": 407,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 47.8
+    },
+    {
+      "num": 38,
+      "id": "twin-peaks-drift",
+      "category": "timed_run",
+      "expectedSec": 15.733,
+      "actualSec": 15.733,
+      "activeMs": 15733.33333333312,
+      "recordedActiveMs": 15733,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 945,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 2,
+      "sideLeftAfter": 1,
+      "persisted": true,
+      "recordedSec": 15.733,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 422,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 14,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 609,
+      "activeCapturedFrames": 472,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 47.9
+    },
+    {
+      "num": 39,
+      "id": "ferry-dash",
+      "category": "timed_run",
+      "expectedSec": 16.883,
+      "actualSec": 16.883,
+      "activeMs": 16883.333333333132,
+      "recordedActiveMs": 16883,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1014,
+      "postDoneF": 265,
+      "exitedNatively": true,
+      "nextBefore": "returnoffer",
+      "nextAfter": "returnoffer",
+      "sideLeftBefore": 1,
+      "sideLeftAfter": 0,
+      "persisted": true,
+      "recordedSec": 16.883,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 428,
+        "completed": 24,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": null,
+        "sideCount": 15,
+        "perf": {
+          "score": 18675890472,
+          "bonus": 448221,
+          "activeMs": 244718,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 643,
+      "activeCapturedFrames": 507,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 49.7
+    },
+    {
+      "num": 40,
+      "id": "returnoffer",
+      "category": "story_14_25",
+      "expectedSec": 9.4,
+      "actualSec": 9.4,
+      "activeMs": 9400.000000000016,
+      "recordedActiveMs": 9400,
+      "delta": 0,
+      "st": "done",
+      "errors": 0,
+      "frames": 1849,
+      "postDoneF": 4500,
+      "exitedNatively": false,
+      "nextBefore": "returnoffer",
+      "nextAfter": null,
+      "sideLeftBefore": 0,
+      "sideLeftAfter": 0,
+      "persisted": true,
+      "recordedSec": 9.4,
+      "recordedErr": 0,
+      "campSt": {
+        "id": "c7659d2417ab54a78e7cba3e6d8b6b86",
+        "phase": "ready",
+        "sequence": 439,
+        "completed": 25,
+        "forgiven": false,
+        "hasRestart": false,
+        "link": "https://score-viewer-production.up.railway.app/score/d97fe5888c8bf5ac6b9424ebe445181c?proof=eyJ2IjoxLCJpZCI6ImQ5N2ZlNTg4OGM4YmY1YWM2Yjk0MjRlYmU0NDUxODFjIiwic2NvcmUiOjY5ODgwNDUxMjQ4LCJib251cyI6MTIzNTIxOCwiYWN0aXZlTXMiOjQwNDIwMSwiZXJyb3JzIjowLCJtaXNzaW9ucyI6MjUsImZpbmlzaGVkQXQiOjE3OTg0MDMyMzkwNTJ9.ya8_wZcHHKo3iXgMkZed6r2x763YpgWxFwyXkCfLAGjkWBTFBeaF-JOn97QvAECa8jnO_FBXyMuHtGvQoHYcAw",
+        "sideCount": 15,
+        "perf": {
+          "score": 19437311792,
+          "bonus": 485933,
+          "activeMs": 254118,
+          "errors": 0
+        }
+      },
+      "campNotice": null,
+      "capturedFrames": 3179,
+      "activeCapturedFrames": 282,
+      "travelCapFrames": 4,
+      "avgMsPerCap": 48.4
+    }
+  ],
+  "localStorageSummary": {
+    "bytes": 2658,
+    "completedCount": 40,
+    "storyRunKeys": [
+      "localhost",
+      "whiteboard",
+      "thermal",
+      "labels",
+      "driver",
+      "alignment",
+      "found",
+      "podcast",
+      "pitch",
+      "firsthire",
+      "publicbeta",
+      "boardbudget",
+      "incidentreview",
+      "morningafter",
+      "paidpilot",
+      "renewal",
+      "notafeature",
+      "runwayweather",
+      "secondshift",
+      "showyourwork",
+      "seriesaroom",
+      "acquihirerumor",
+      "thekeynote",
+      "termsheetwar",
+      "returnoffer"
+    ],
+    "sideRunKeys": [
+      "attendance",
+      "burrito",
+      "chairs",
+      "tip",
+      "routine",
+      "dinner",
+      "exit",
+      "theft",
+      "coffeerun",
+      "deck-drop",
+      "scooter-slalom",
+      "lombard-trial",
+      "zero-disengagement",
+      "twin-peaks-drift",
+      "ferry-dash"
+    ],
+    "sideJobsLeft": 0,
+    "nextId": null
+  },
+  "viewerCheck": {
+    "status": 200,
+    "ok": true,
+    "contentLength": 1732,
+    "titleMatch": "69,880,451,248 points · Return Offer"
+  },
+  "video": {
+    "fullMp4": "/home/username/return-offer-live-telemetry/experimental/showcase_full_40_video/return_offer_full_40_showcase_30fps.mp4",
+    "fullExitCode": 0,
+    "fullFrames": 45708,
+    "activeMp4": "/home/username/return-offer-live-telemetry/experimental/showcase_full_40_video/return_offer_active_gameplay_30fps.mp4",
+    "activeExitCode": 0,
+    "activeFrames": 12133,
+    "totalCapFrames": 45708,
+    "totalActiveCapFrames": 12133,
+    "totalTravelCapFrames": 156,
+    "avgMsPerCap": 49.91,
+    "captureErrors": 0,
+    "totalElapsedMin": 67.21
+  }
+}
