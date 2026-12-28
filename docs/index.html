@@ -29,6 +29,41 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .skip-link:focus-visible {
+      left: 16px;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 700;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      text-decoration: none;
+    }
     .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
     header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -67,7 +102,13 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; margin-bottom: 24px;
     }
-    .panel h2 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel h2 { margin: 0 0 12px; font-size: 18px; }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-head h2 { margin: 0; }
+    .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .video-wrap {
       background: #05070a; border: 1px solid var(--border); border-radius: 10px;
       overflow: hidden; aspect-ratio: 16 / 9; width: 100%;
@@ -140,6 +181,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 14px 18px; border-bottom: 1px solid var(--border);
     }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
     .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
     .modal-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
     .modal-meta strong { color: var(--text); }
@@ -148,6 +190,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="container">
     <header>
       <div class="badge-row">
@@ -176,68 +219,76 @@
       </div>
     </header>
 
-    <section class="panel">
-      <h2>
-        <span>Full Run Video Archive</span>
-        <span style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn active" id="src-active" type="button">Active Gameplay Cut (485 MiB)</button>
-          <button class="btn" id="src-full" type="button">Uncut Full 40/40 Run (916 MiB)</button>
-        </span>
-      </h2>
-      <div class="video-wrap">
-        <video id="main-video" controls preload="metadata" playsinline></video>
-      </div>
-      <div class="note" id="main-video-note">
-        Streaming directly from GitHub Release <code>v1.0-showcase</code>. If your browser buffers on large MP4s, download directly or click any individual mission clip below (instant local GitHub Pages playback).
-      </div>
-      <div class="cmd-grid">
-        <div class="cmd-box">
-          <code>node prod/prod_full_40_run_9224.mjs</code>
-          <button class="copy-btn" data-copy="node prod/prod_full_40_run_9224.mjs">Copy</button>
+    <main id="main-content" tabindex="-1">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Full Run Video Archive</h2>
+          <div class="panel-actions">
+            <button class="btn active" id="src-active" type="button" aria-pressed="true">Active Gameplay Cut (485 MiB)</button>
+            <button class="btn" id="src-full" type="button" aria-pressed="false">Uncut Full 40/40 Run (916 MiB)</button>
+          </div>
         </div>
-        <div class="cmd-box">
-          <code>node showcase/run_full_40_showcase_9224.mjs</code>
-          <button class="copy-btn" data-copy="node showcase/run_full_40_showcase_9224.mjs">Copy</button>
+        <div class="video-wrap">
+          <video id="main-video" controls preload="metadata" playsinline></video>
         </div>
-      </div>
-    </section>
+        <div class="note" id="main-video-note">
+          Streaming directly from GitHub Release <code>v1.0-showcase</code>. If your browser buffers on large MP4s, download directly or click any individual mission clip below (instant local GitHub Pages playback).
+        </div>
+        <div class="cmd-grid">
+          <div class="cmd-box">
+            <code>node prod/prod_full_40_run_9224.mjs</code>
+            <button class="copy-btn" data-copy="node prod/prod_full_40_run_9224.mjs">Copy</button>
+          </div>
+          <div class="cmd-box">
+            <code>node showcase/run_full_40_showcase_9224.mjs</code>
+            <button class="copy-btn" data-copy="node showcase/run_full_40_showcase_9224.mjs">Copy</button>
+          </div>
+        </div>
+      </section>
 
-    <section class="panel">
-      <h2><span>All 40 Individual Mission Clips</span><span class="num" id="shown-count">40 shown</span></h2>
-      <div class="controls">
-        <div class="filter-row">
-          <button class="btn active" data-filter="all" type="button">All (40)</button>
-          <button class="btn" data-filter="story" type="button">Story (25)</button>
-          <button class="btn" data-filter="side_job" type="button">Side Jobs (8)</button>
-          <button class="btn" data-filter="timed_run" type="button">Timed Runs (7)</button>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>All 40 Individual Mission Clips</h2>
+          <span class="num" id="shown-count">40 shown</span>
         </div>
-        <input id="search" type="search" placeholder="Search mission, ID, config, or file…" />
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
+        <div class="controls">
+          <div class="filter-row">
+            <button class="btn active" data-filter="all" type="button" aria-pressed="true">All (40)</button>
+            <button class="btn" data-filter="story" type="button" aria-pressed="false">Story (25)</button>
+            <button class="btn" data-filter="side_job" type="button" aria-pressed="false">Side Jobs (8)</button>
+            <button class="btn" data-filter="timed_run" type="button" aria-pressed="false">Timed Runs (7)</button>
+          </div>
+          <div>
+            <label class="sr-only" for="search">Search mission, ID, config, or file</label>
+            <input id="search" type="search" placeholder="Search mission, ID, config, or file…" />
+          </div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
 
-    <section class="panel">
-      <h2>Workflow, Ledgers &amp; Replication Docs</h2>
-      <div class="links-grid">
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/README.md"><strong>README.md</strong><span>1-to-1 setup &amp; replication guide</span></a>
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/ITERATION_JOURNAL.md"><strong>ITERATION_JOURNAL.md</strong><span>Master Orchestrator iteration log</span></a>
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/IMPOSSIBILITY_LEDGER.md"><strong>IMPOSSIBILITY_LEDGER.md</strong><span>Proven lower bounds &amp; engine limits</span></a>
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/MISTAKE_LEDGER.md"><strong>MISTAKE_LEDGER.md</strong><span>Avoided traps &amp; lessons learned</span></a>
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/tree/main/prod/controllers"><strong>prod/controllers/</strong><span>acts12, acts35 &amp; gigs configs</span></a>
-        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/tree/main/harness_v2"><strong>harness_v2/</strong><span>Single-mission runner &amp; video pipe</span></a>
-      </div>
-    </section>
+      <section class="panel">
+        <h2>Workflow, Ledgers &amp; Replication Docs</h2>
+        <div class="links-grid">
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/README.md"><strong>README.md</strong><span>1-to-1 setup &amp; replication guide</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/ITERATION_JOURNAL.md"><strong>ITERATION_JOURNAL.md</strong><span>Master Orchestrator iteration log</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/IMPOSSIBILITY_LEDGER.md"><strong>IMPOSSIBILITY_LEDGER.md</strong><span>Proven lower bounds &amp; engine limits</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/workflow/MISTAKE_LEDGER.md"><strong>MISTAKE_LEDGER.md</strong><span>Avoided traps &amp; lessons learned</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/tree/main/prod/controllers"><strong>prod/controllers/</strong><span>acts12, acts35 &amp; gigs configs</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/tree/main/harness_v2"><strong>harness_v2/</strong><span>Single-mission runner &amp; video pipe</span></a>
+        </div>
+      </section>
+    </main>
 
     <footer>
       Return Offer 40/40 Showcase · Built from verified single-session run telemetry (<code>showcase_40_results.json</code> &amp; <code>prod_run_results_WR.json</code>).
     </footer>
   </div>
 
-  <dialog id="clip-modal">
+  <dialog id="clip-modal" aria-labelledby="m-title">
     <div class="modal-head">
       <div>
         <div class="num" id="m-num"></div>
-        <strong id="m-title" style="font-size:17px;"></strong>
+        <h2 id="m-title"></h2>
       </div>
       <button class="btn" id="m-close" type="button">Close ✕</button>
     </div>
@@ -354,10 +405,18 @@
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
     document.getElementById('clip-modal').addEventListener('close', () => document.getElementById('m-video').pause());
 
-    document.querySelectorAll('[data-filter]').forEach(btn => {
+    function setPressedToggle(buttons, activeBtn) {
+      buttons.forEach(btn => {
+        const isActive = btn === activeBtn;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+    filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        setPressedToggle(filterButtons, btn);
         currentFilter = btn.dataset.filter;
         renderGrid();
       });
@@ -369,13 +428,11 @@
       const bActive = document.getElementById('src-active');
       const bFull = document.getElementById('src-full');
       if (mode === 'active') {
-        v.src = DATA.activeVideoReleaseUrl;
-        bActive.classList.add('active');
-        bFull.classList.remove('active');
+        if (DATA) v.src = DATA.activeVideoReleaseUrl;
+        setPressedToggle([bActive, bFull], bActive);
       } else {
-        v.src = DATA.fullVideoReleaseUrl;
-        bFull.classList.add('active');
-        bActive.classList.remove('active');
+        if (DATA) v.src = DATA.fullVideoReleaseUrl;
+        setPressedToggle([bActive, bFull], bFull);
       }
     }
     document.getElementById('src-active').onclick = () => setMainVideo('active');
