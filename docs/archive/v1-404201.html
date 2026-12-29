@@ -270,7 +270,7 @@
           </div>
         </div>
         <div class="video-wrap">
-          <video id="main-video" controls preload="metadata" playsinline aria-label="Return Offer 40/40 Active Gameplay Cut — silent 30 fps gameplay video" aria-describedby="main-video-transcript-summary"></video>
+          <video id="main-video" controls preload="none" playsinline aria-label="Return Offer 40/40 Active Gameplay Cut — silent 30 fps gameplay video" aria-describedby="main-video-transcript-summary"></video>
         </div>
         <details class="video-transcript" id="main-video-transcript">
           <summary id="main-video-transcript-summary">Text alternative (silent video): Full 40/40 gameplay run summary</summary>
@@ -539,14 +539,15 @@
     }
 
     document.getElementById('m-close').onclick = () => {
-      document.getElementById('m-video').pause();
-      document.getElementById('m-video-transcript').open = false;
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
     document.getElementById('clip-modal').addEventListener('close', () => {
-      document.getElementById('m-video').pause();
+      const v = document.getElementById('m-video');
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
       document.getElementById('m-video-transcript').open = false;
     });
 
@@ -568,6 +569,7 @@
     });
     document.getElementById('search').addEventListener('input', renderGrid);
 
+    let currentMainVideoMode = null;
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
       const bActive = document.getElementById('src-active');
@@ -579,10 +581,15 @@
       const remSec = ((stats.activeMs % 60000) / 1000).toFixed(3);
       const activeTimeFormatted = `${stats.activeMs.toLocaleString()} ms (${minutes}m ${remSec}s)`;
 
-      if (mode === 'active') {
-        const trackUrl = DATA && (DATA.activeDescriptionsTrack || (DATA.showcaseRun && DATA.showcaseRun.activeDescriptionsTrack) || DATA.descriptionsTrack);
-        syncDescriptionTrack(v, trackUrl, '../');
-        if (DATA) v.src = DATA.activeVideoReleaseUrl;
+      const isActive = mode === 'active';
+      const nextUrl = DATA ? (isActive ? DATA.activeVideoReleaseUrl : DATA.fullVideoReleaseUrl) : null;
+      const trackUrl = DATA && (
+        isActive
+          ? (DATA.activeDescriptionsTrack || (DATA.showcaseRun && DATA.showcaseRun.activeDescriptionsTrack) || DATA.descriptionsTrack)
+          : (DATA.fullDescriptionsTrack || (DATA.showcaseRun && DATA.showcaseRun.fullDescriptionsTrack) || DATA.descriptionsTrack)
+      );
+
+      if (isActive) {
         v.setAttribute(
           'aria-label',
           `Return Offer ${stats.totalMissions}/${stats.totalMissions} Active Gameplay Cut — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.errors} errors)`
@@ -599,11 +606,7 @@
             ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
           ]
         );
-        setPressedToggle([bActive, bFull], bActive);
       } else {
-        const trackUrl = DATA && (DATA.fullDescriptionsTrack || (DATA.showcaseRun && DATA.showcaseRun.fullDescriptionsTrack) || DATA.descriptionsTrack);
-        syncDescriptionTrack(v, trackUrl, '../');
-        if (DATA) v.src = DATA.fullVideoReleaseUrl;
         v.setAttribute(
           'aria-label',
           `Return Offer ${stats.totalMissions}/${stats.totalMissions} Uncut Full Run — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.fullFrames.toLocaleString()} frames, ${stats.errors} errors)`
@@ -620,8 +623,16 @@
             ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
           ]
         );
-        setPressedToggle([bActive, bFull], bFull);
       }
+
+      setPressedToggle([bActive, bFull], isActive ? bActive : bFull);
+      if (!nextUrl || (currentMainVideoMode === mode && v.getAttribute('src') === nextUrl)) {
+        return;
+      }
+      currentMainVideoMode = mode;
+      syncDescriptionTrack(v, trackUrl, '../');
+      v.pause();
+      v.src = nextUrl;
     }
     document.getElementById('src-active').onclick = () => setMainVideo('active');
     document.getElementById('src-full').onclick = () => setMainVideo('full');
