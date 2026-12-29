@@ -30,6 +30,18 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .btn:focus-visible,
+    .copy-btn:focus-visible,
+    .link-card:focus-visible,
+    .card:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--bg);
+    }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -165,7 +177,7 @@
       border-radius: 8px; padding: 8px 12px; font-size: 13px;
       width: 100%; min-width: 0;
     }
-    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    input[type="search"]:focus { border-color: var(--accent); }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(37,51,75,.65); white-space: nowrap; }
