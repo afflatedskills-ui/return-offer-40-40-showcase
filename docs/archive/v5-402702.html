@@ -288,7 +288,7 @@
     <section class="panel">
       <h2>
         <span>40-Mission Split Explorer — Current Record (402,702 ms)</span>
-        <span class="mono" style="font-size:12px;color:var(--muted);" id="shown-count">40 shown</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);" id="shown-count" role="status" aria-live="polite" aria-atomic="true">40 shown</span>
       </h2>
       <div class="controls">
         <div class="filter-row">
@@ -338,6 +338,24 @@
   <script>
     let DATA = null;
     let currentFilter = 'all';
+    let shownCountTimer = null;
+
+    function updateShownCount(count, { immediate = true } = {}) {
+      clearTimeout(shownCountTimer);
+      const el = document.getElementById('shown-count');
+      if (!el) return;
+      const nextText = `${count} shown`;
+      const apply = () => {
+        if (el.textContent !== nextText) {
+          el.textContent = nextText;
+        }
+      };
+      if (immediate) {
+        apply();
+      } else {
+        shownCountTimer = setTimeout(apply, 300);
+      }
+    }
 
     function fmtMs(ms) { return `${ms.toLocaleString()} ms`; }
     function tagHtml(m) {
@@ -346,7 +364,8 @@
       return `<span class="tag side">Side Job</span>`;
     }
 
-    function render() {
+    function render({ immediateCount = true } = {}) {
+      if (!DATA) return;
       const q = document.getElementById('search').value.trim().toLowerCase();
       const rows = DATA.missions.filter(m => {
         if (currentFilter === 'story' && !m.isStory) return false;
@@ -355,7 +374,7 @@
         if (!q) return true;
         return `${m.num} ${m.id} ${m.name} ${m.category} ${m.kindLabel}`.toLowerCase().includes(q);
       });
-      document.getElementById('shown-count').textContent = `${rows.length} shown`;
+      updateShownCount(rows.length, { immediate: immediateCount });
       const tbody = document.getElementById('tbody');
       tbody.innerHTML = rows.map(m => {
         const cls = m.deltaMs < 0 ? 'improved' : '';
@@ -382,7 +401,7 @@
         render();
       });
     });
-    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('search').addEventListener('input', () => render({ immediateCount: false }));
 
     fetch('../missions-v5.json')
       .then(r => r.json())

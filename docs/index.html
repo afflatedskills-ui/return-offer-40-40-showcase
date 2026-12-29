@@ -106,6 +106,12 @@
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--accent); }
+    .copy-btn.copied { border-color: var(--accent-2); color: #86efac; }
+    .copy-btn.copy-error { border-color: var(--amber); color: #fcd34d; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     .controls {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
       margin: 14px 0 14px;
@@ -254,7 +260,7 @@
     </section>
 
     <section class="panel">
-      <h2><span>All 40 Individual Mission Clips (full40_v6b)</span><span class="num" id="shown-count">40 shown</span></h2>
+      <h2><span>All 40 Individual Mission Clips (full40_v6b)</span><span class="num" id="shown-count" role="status" aria-live="polite" aria-atomic="true">40 shown</span></h2>
       <div class="controls">
         <div class="filter-row">
           <button class="btn active" data-filter="all" type="button">All (40)</button>
@@ -281,6 +287,8 @@
       </div>
     </section>
 
+    <div id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
     <footer>
       Return Offer 40/40 Showcase (<code>full40_v6b</code> · Campaign <code>92f16be31c170a7cdd0ec5d5a1385416</code> · Build <code>ac426c64c834438d</code>) · Grounded directly in <code>v6b/full_40_v6b_results.json</code>.
     </footer>
@@ -303,6 +311,7 @@
         <code id="m-cmd"></code>
         <button class="copy-btn" id="m-copy" type="button">Copy CLI</button>
       </div>
+      <div id="modal-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="modal-nav">
         <button class="btn" id="m-prev" type="button">← Previous</button>
         <a class="btn" id="m-dl" download>Download Clip MP4</a>
@@ -315,6 +324,55 @@
     let DATA = null;
     let currentFilter = 'all';
     let currentIdx = 0;
+    let shownCountTimer = null;
+    const copyStatusTimers = new WeakMap();
+    const copyBtnTimers = new WeakMap();
+
+    function updateShownCount(count, { immediate = true } = {}) {
+      clearTimeout(shownCountTimer);
+      const el = document.getElementById('shown-count');
+      if (!el) return;
+      const nextText = `${count} shown`;
+      const apply = () => {
+        if (el.textContent !== nextText) {
+          el.textContent = nextText;
+        }
+      };
+      if (immediate) {
+        apply();
+      } else {
+        shownCountTimer = setTimeout(apply, 300);
+      }
+    }
+
+    function announceCopyStatus(btn, message) {
+      const modal = document.getElementById('clip-modal');
+      const region = btn && modal && modal.contains(btn)
+        ? document.getElementById('modal-copy-status')
+        : document.getElementById('copy-status');
+      if (!region) return;
+      const prevTimer = copyStatusTimers.get(region);
+      if (prevTimer) clearTimeout(prevTimer);
+      region.textContent = '';
+      const timer = setTimeout(() => {
+        region.textContent = message;
+        copyStatusTimers.delete(region);
+      }, 20);
+      copyStatusTimers.set(region, timer);
+    }
+
+    function flashCopyButton(btn, stateClass) {
+      if (!btn) return;
+      const prevTimer = copyBtnTimers.get(btn);
+      if (prevTimer) clearTimeout(prevTimer);
+      btn.classList.remove('copied', 'copy-error');
+      btn.classList.add(stateClass);
+      const timer = setTimeout(() => {
+        btn.classList.remove('copied', 'copy-error');
+        copyBtnTimers.delete(btn);
+      }, 1200);
+      copyBtnTimers.set(btn, timer);
+    }
 
     function fmtMs(ms) { return `${ms.toLocaleString()} ms (${(ms/1000).toFixed(3)}s)`; }
     function tagClass(m) {
@@ -323,18 +381,31 @@
       return ['side', 'Side Job'];
     }
     function copyText(txt, btn) {
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = old, 1200);
-      });
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        announceCopyStatus(btn, 'Unable to copy command. Clipboard access is unavailable; please copy it manually.');
+        flashCopyButton(btn, 'copy-error');
+        return;
+      }
+      try {
+        Promise.resolve(navigator.clipboard.writeText(txt)).then(() => {
+          announceCopyStatus(btn, 'Copied command to clipboard.');
+          flashCopyButton(btn, 'copied');
+        }).catch(() => {
+          announceCopyStatus(btn, 'Failed to copy command to clipboard. Please copy it manually.');
+          flashCopyButton(btn, 'copy-error');
+        });
+      } catch {
+        announceCopyStatus(btn, 'Failed to copy command to clipboard. Please copy it manually.');
+        flashCopyButton(btn, 'copy-error');
+      }
     }
 
     document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
     });
 
-    function renderGrid() {
+    function renderGrid({ immediateCount = true } = {}) {
+      if (!DATA) return;
       const q = document.getElementById('search').value.trim().toLowerCase();
       const grid = document.getElementById('grid');
       grid.innerHTML = '';
@@ -347,7 +418,7 @@
         if (!q) return true;
         return `${m.num} ${m.id} ${m.name} ${m.configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
       });
-      document.getElementById('shown-count').textContent = `${filtered.length} shown`;
+      updateShownCount(filtered.length, { immediate: immediateCount });
       for (const m of filtered) {
         const [tc, tl] = tagClass(m);
         const d1Html = m.deltaVsV1Ms < 0
@@ -409,7 +480,18 @@
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
-    document.getElementById('clip-modal').addEventListener('close', () => document.getElementById('m-video').pause());
+    document.getElementById('clip-modal').addEventListener('close', () => {
+      const modalCopyStatus = document.getElementById('modal-copy-status');
+      if (modalCopyStatus) {
+        const prevTimer = copyStatusTimers.get(modalCopyStatus);
+        if (prevTimer) {
+          clearTimeout(prevTimer);
+          copyStatusTimers.delete(modalCopyStatus);
+        }
+        modalCopyStatus.textContent = '';
+      }
+      document.getElementById('m-video').pause();
+    });
 
     document.querySelectorAll('[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -419,7 +501,7 @@
         renderGrid();
       });
     });
-    document.getElementById('search').addEventListener('input', renderGrid);
+    document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
 
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
