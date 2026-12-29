@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Verifies docs/missions.json payload size, minification, schema hygiene,
- * and runtime equivalence with docs/index.html helpers across all 40 missions.
+ * Verifies docs/missions.json (v5 current record) and docs/missions-v1.json
+ * (v1.0 archive) payload sizes, minification, schema hygiene, and runtime
+ * equivalence with docs/index.html and docs/archive/v1-404201.html across all 40 missions.
  *
  * Usage:
  *   node showcase/verify_missions_json.mjs
- *   node showcase/verify_missions_json.mjs --compare-ref main
+ *   node showcase/verify_missions_json.mjs --compare-ref origin/main
  */
 
 import assert from 'node:assert/strict';
@@ -18,41 +19,55 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
-const htmlPath = path.join(repoRoot, 'docs', 'index.html');
-const jsonPath = path.join(repoRoot, 'docs', 'missions.json');
 
-function loadHtmlHelpers(html) {
+function loadHtmlHelpers(htmlPath, fnNames) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
   const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-  assert.ok(scriptMatch, 'Expected inline <script> block in docs/index.html');
+  assert.ok(scriptMatch, `Expected inline <script> block in ${htmlPath}`);
   const scriptBody = scriptMatch[1];
 
-  const extractFn = (name) => {
-    const re = new RegExp(`function\\s+${name}\\s*\\([^)]*\\)\\s*\\{[\\s\\S]*?\\n\\s*\\}`, 'm');
-    const m = scriptBody.match(re);
-    assert.ok(m, `Expected function ${name}() in docs/index.html`);
-    return m[0];
-  };
-
-  // Single-line helpers like fmtMs and missionConfigName may close on the same line.
   const extractHelper = (name) => {
     const singleLine = scriptBody.match(new RegExp(`function\\s+${name}\\s*\\([^)]*\\)\\s*\\{[^\\n]*\\}`));
     if (singleLine) return singleLine[0];
-    return extractFn(name);
+    const multiLine = scriptBody.match(new RegExp(`function\\s+${name}\\s*\\([^)]*\\)\\s*\\{[\\s\\S]*?\\n\\s*\\}`, 'm'));
+    assert.ok(multiLine, `Expected function ${name}() in ${htmlPath}`);
+    return multiLine[0];
   };
 
   const sandbox = {};
   vm.createContext(sandbox);
-  const code = [
-    extractHelper('fmtMs'),
-    extractHelper('missionConfigName'),
-    extractHelper('missionReplayCmd'),
-    extractHelper('tagClass'),
-  ].join('\n');
-  vm.runInContext(code, sandbox);
+  vm.runInContext(fnNames.map(extractHelper).join('\n'), sandbox);
   return sandbox;
 }
 
-function resolveMissionView(m, helpers) {
+function resolveV5Row(m, helpers) {
+  const searchText = `${m.num} ${m.id} ${m.name} ${m.category} ${m.kindLabel}`.toLowerCase();
+  const cls = m.deltaMs < 0 ? 'improved' : '';
+  const dCls = m.deltaMs < 0 ? 'd-good' : 'd-eq';
+  const dTxt =
+    m.deltaMs < 0
+      ? `${m.deltaMs} ms (${m.deltaFrames}f)`
+      : m.deltaMs === 0
+        ? '0 ms (0f)'
+        : `+${m.deltaMs} ms (+${m.deltaFrames}f)`;
+  return {
+    num: String(m.num).padStart(2, '0'),
+    id: m.id,
+    name: m.name,
+    isStory: m.isStory,
+    searchText,
+    tagHtml: helpers.tagHtml(m),
+    activeMs: helpers.fmtMs(m.activeMs),
+    activeFrames60: `${m.activeFrames60}f`,
+    v1ActiveMs: helpers.fmtMs(m.v1ActiveMs),
+    cls,
+    dCls,
+    dTxt,
+    status: `${m.errors === 0 ? '0 err' : `${m.errors} err`} · ${m.persisted ? 'persisted' : 'unpersisted'}`,
+  };
+}
+
+function resolveV1MissionView(m, helpers) {
   const cfgName = helpers.missionConfigName(m);
   const replayCmd = helpers.missionReplayCmd(m);
   const [tagCls, tagLabel] = helpers.tagClass(m);
@@ -81,93 +96,156 @@ function resolveMissionView(m, helpers) {
   };
 }
 
-const html = fs.readFileSync(htmlPath, 'utf8');
-const helpers = loadHtmlHelpers(html);
-
-const rawBuf = fs.readFileSync(jsonPath);
-const rawStr = rawBuf.toString('utf8');
-const gzBuf = zlib.gzipSync(rawBuf);
-const data = JSON.parse(rawStr);
-
-// 1. Minification check
-assert.equal(rawStr, JSON.stringify(data), 'docs/missions.json must be minified with no extra whitespace');
-
-// 2. Summary object hygiene
-assert.deepEqual(Object.keys(data.showcaseRun), ['viewerLink'], 'showcaseRun must contain only viewerLink');
-assert.deepEqual(Object.keys(data.bankedProdRun), ['viewerLink'], 'bankedProdRun must contain only viewerLink');
-
-// 3. Mission array checks
-assert.equal(data.missions.length, 40, 'Expected exactly 40 missions');
-const forbiddenKeys = ['configKeys', 'prodActiveMs', 'frames'];
-const seenIds = new Set();
-
-for (const m of data.missions) {
-  seenIds.add(m.id);
-  for (const key of forbiddenKeys) {
-    assert.equal(Object.hasOwn(m, key), false, `Mission ${m.id} should not contain unused key "${key}"`);
-  }
-  assert.equal(Object.hasOwn(m, 'configName'), false, `Mission ${m.id} has redundant configName`);
-  assert.equal(Object.hasOwn(m, 'replayCmd'), false, `Mission ${m.id} has redundant replayCmd`);
-
-  const view = resolveMissionView(m, helpers);
-  assert.equal(view.modalMeta.config, m.name, `Resolved configName mismatch for ${m.id}`);
-  assert.equal(
-    view.replayCmd,
-    `node harness_v2/run_mission_v2_9224.mjs --mission ${m.id} --tape <path/to/${m.id}_tape.json> --tag showcase_replay`,
-    `Resolved replayCmd mismatch for ${m.id}`,
-  );
-  assert.ok(view.searchText.includes(m.name.toLowerCase()), `Search text missing config/name for ${m.id}`);
-  assert.equal(view.cardCfgText, `cfg: ${m.name}`);
-  assert.equal(view.cardCfgTitle, `${m.name} (${m.sourceFile})`);
-}
-
-// 4. Hyphenated mission IDs check
-for (const hyphenId of ['deck-drop', 'zero-disengagement']) {
-  assert.ok(seenIds.has(hyphenId), `Expected hyphenated mission ID "${hyphenId}" to be present`);
-  const mission = data.missions.find((m) => m.id === hyphenId);
-  assert.equal(
-    helpers.missionReplayCmd(mission),
-    `node harness_v2/run_mission_v2_9224.mjs --mission ${hyphenId} --tape <path/to/${hyphenId}_tape.json> --tag showcase_replay`,
-  );
-}
-
-// 5. Explicit override preservation edge cases
-const customMission = {
-  id: 'custom-test',
-  name: 'base_name',
-  configName: 'override_config_name',
-  replayCmd: 'node custom_runner.mjs --mission custom-test',
-};
-assert.equal(helpers.missionConfigName(customMission), 'override_config_name', 'Explicit configName override must be preserved');
-assert.equal(helpers.missionReplayCmd(customMission), 'node custom_runner.mjs --mission custom-test', 'Explicit replayCmd override must be preserved');
-
-// 6. Optional baseline comparison against a git ref
 const compareIdx = process.argv.indexOf('--compare-ref');
-if (compareIdx !== -1 && process.argv[compareIdx + 1]) {
-  const ref = process.argv[compareIdx + 1];
-  const baselineRaw = execFileSync('git', ['show', `${ref}:docs/missions.json`], { cwd: repoRoot });
-  const baselineGz = zlib.gzipSync(baselineRaw);
-  const baselineData = JSON.parse(baselineRaw.toString('utf8'));
+const compareRef = compareIdx !== -1 ? process.argv[compareIdx + 1] : null;
 
-  assert.equal(data.repoUrl, baselineData.repoUrl);
-  assert.equal(data.releaseTag, baselineData.releaseTag);
-  assert.equal(data.fullVideoReleaseUrl, baselineData.fullVideoReleaseUrl);
-  assert.equal(data.activeVideoReleaseUrl, baselineData.activeVideoReleaseUrl);
-  assert.equal(data.showcaseRun.viewerLink, baselineData.showcaseRun.viewerLink);
-  assert.equal(data.bankedProdRun.viewerLink, baselineData.bankedProdRun.viewerLink);
-  assert.equal(data.missions.length, baselineData.missions.length);
+// --- 1. Verify v5 docs/missions.json against docs/index.html ---
+{
+  const v5HtmlPath = path.join(repoRoot, 'docs', 'index.html');
+  const v5JsonPath = path.join(repoRoot, 'docs', 'missions.json');
+  const helpers = loadHtmlHelpers(v5HtmlPath, ['fmtMs', 'tagHtml']);
 
-  for (let i = 0; i < data.missions.length; i++) {
-    const beforeView = resolveMissionView(baselineData.missions[i], helpers);
-    const afterView = resolveMissionView(data.missions[i], helpers);
-    assert.deepEqual(afterView, beforeView, `Runtime view mismatch for mission #${i + 1} (${data.missions[i].id})`);
+  const rawBuf = fs.readFileSync(v5JsonPath);
+  const rawStr = rawBuf.toString('utf8');
+  const gzBuf = zlib.gzipSync(rawBuf);
+  const data = JSON.parse(rawStr);
+
+  assert.equal(rawStr, JSON.stringify(data), 'docs/missions.json must be minified with no extra whitespace');
+  assert.deepEqual(Object.keys(data), ['missions'], 'docs/missions.json must only contain the missions array used by docs/index.html');
+  assert.equal(data.missions.length, 40, 'Expected exactly 40 missions in docs/missions.json');
+
+  const expectedKeys = [
+    'num',
+    'id',
+    'name',
+    'category',
+    'isStory',
+    'kindLabel',
+    'activeMs',
+    'activeFrames60',
+    'v1ActiveMs',
+    'deltaMs',
+    'deltaFrames',
+    'errors',
+    'persisted',
+  ];
+  const forbiddenKeys = ['sourceFile', 'configName', 'frames', 'v1ActiveFrames60', 'v1Clip'];
+
+  for (const m of data.missions) {
+    assert.deepEqual(Object.keys(m), expectedKeys, `Unexpected key set in docs/missions.json for ${m.id}`);
+    for (const key of forbiddenKeys) {
+      assert.equal(Object.hasOwn(m, key), false, `Mission ${m.id} should not contain unused key "${key}"`);
+    }
+    const row = resolveV5Row(m, helpers);
+    assert.ok(row.searchText.includes(m.id.toLowerCase()), `v5 search text missing id for ${m.id}`);
   }
 
-  const rawSaved = baselineRaw.length - rawBuf.length;
-  const gzSaved = baselineGz.length - gzBuf.length;
-  console.log(`Baseline (${ref}) comparison: 40/40 missions byte-for-byte identical in resolved UI/CLI outputs.`);
-  console.log(`Raw size:  ${baselineRaw.length} -> ${rawBuf.length} bytes (-${rawSaved} bytes, -${((rawSaved / baselineRaw.length) * 100).toFixed(1)}%)`);
-  console.log(`Gzip size: ${baselineGz.length} -> ${gzBuf.length} bytes (-${gzSaved} bytes, -${((gzSaved / baselineGz.length) * 100).toFixed(1)}%)`);
-} else {
-  console.log(`Verified docs/missions.json: ${rawBuf.length} bytes raw, ${gzBuf.length} bytes gzip, 40/40 missions valid.`);
+  if (compareRef) {
+    const baselineRaw = execFileSync('git', ['show', `${compareRef}:docs/missions.json`], { cwd: repoRoot });
+    const baselineGz = zlib.gzipSync(baselineRaw);
+    const baselineData = JSON.parse(baselineRaw.toString('utf8'));
+    assert.equal(data.missions.length, baselineData.missions.length);
+    for (let i = 0; i < data.missions.length; i++) {
+      assert.deepEqual(
+        resolveV5Row(data.missions[i], helpers),
+        resolveV5Row(baselineData.missions[i], helpers),
+        `v5 runtime row mismatch for mission #${i + 1} (${data.missions[i].id})`,
+      );
+    }
+    const rawSaved = baselineRaw.length - rawBuf.length;
+    const gzSaved = baselineGz.length - gzBuf.length;
+    console.log(`[v5 docs/missions.json] Baseline (${compareRef}): 40/40 rows byte-for-byte identical.`);
+    console.log(`  Raw size:  ${baselineRaw.length} -> ${rawBuf.length} bytes (-${rawSaved} bytes, -${((rawSaved / baselineRaw.length) * 100).toFixed(1)}%)`);
+    console.log(`  Gzip size: ${baselineGz.length} -> ${gzBuf.length} bytes (-${gzSaved} bytes, -${((gzSaved / baselineGz.length) * 100).toFixed(1)}%)`);
+  } else {
+    console.log(`Verified docs/missions.json: ${rawBuf.length} bytes raw, ${gzBuf.length} bytes gzip, 40/40 missions valid.`);
+  }
+}
+
+// --- 2. Verify v1.0 archive docs/missions-v1.json against docs/archive/v1-404201.html ---
+{
+  const v1HtmlPath = path.join(repoRoot, 'docs', 'archive', 'v1-404201.html');
+  const v1JsonPath = path.join(repoRoot, 'docs', 'missions-v1.json');
+  const helpers = loadHtmlHelpers(v1HtmlPath, ['fmtMs', 'missionConfigName', 'missionReplayCmd', 'tagClass']);
+
+  const rawBuf = fs.readFileSync(v1JsonPath);
+  const rawStr = rawBuf.toString('utf8');
+  const gzBuf = zlib.gzipSync(rawBuf);
+  const data = JSON.parse(rawStr);
+
+  assert.equal(rawStr, JSON.stringify(data), 'docs/missions-v1.json must be minified with no extra whitespace');
+  assert.deepEqual(Object.keys(data.showcaseRun), ['viewerLink'], 'showcaseRun must contain only viewerLink');
+  assert.deepEqual(Object.keys(data.bankedProdRun), ['viewerLink'], 'bankedProdRun must contain only viewerLink');
+  assert.equal(data.missions.length, 40, 'Expected exactly 40 missions in docs/missions-v1.json');
+
+  const forbiddenKeys = ['configKeys', 'prodActiveMs', 'frames'];
+  const seenIds = new Set();
+
+  for (const m of data.missions) {
+    seenIds.add(m.id);
+    for (const key of forbiddenKeys) {
+      assert.equal(Object.hasOwn(m, key), false, `Mission ${m.id} should not contain unused key "${key}"`);
+    }
+    assert.equal(Object.hasOwn(m, 'configName'), false, `Mission ${m.id} has redundant configName`);
+    assert.equal(Object.hasOwn(m, 'replayCmd'), false, `Mission ${m.id} has redundant replayCmd`);
+
+    const view = resolveV1MissionView(m, helpers);
+    assert.equal(view.modalMeta.config, m.name, `Resolved configName mismatch for ${m.id}`);
+    assert.equal(
+      view.replayCmd,
+      `node harness_v2/run_mission_v2_9224.mjs --mission ${m.id} --tape <path/to/${m.id}_tape.json> --tag showcase_replay`,
+      `Resolved replayCmd mismatch for ${m.id}`,
+    );
+    assert.ok(view.searchText.includes(m.name.toLowerCase()), `Search text missing config/name for ${m.id}`);
+    assert.equal(view.cardCfgText, `cfg: ${m.name}`);
+    assert.equal(view.cardCfgTitle, `${m.name} (${m.sourceFile})`);
+  }
+
+  for (const hyphenId of ['deck-drop', 'zero-disengagement']) {
+    assert.ok(seenIds.has(hyphenId), `Expected hyphenated mission ID "${hyphenId}" to be present`);
+    const mission = data.missions.find((m) => m.id === hyphenId);
+    assert.equal(
+      helpers.missionReplayCmd(mission),
+      `node harness_v2/run_mission_v2_9224.mjs --mission ${hyphenId} --tape <path/to/${hyphenId}_tape.json> --tag showcase_replay`,
+    );
+  }
+
+  const customMission = {
+    id: 'custom-test',
+    name: 'base_name',
+    configName: 'override_config_name',
+    replayCmd: 'node custom_runner.mjs --mission custom-test',
+  };
+  assert.equal(helpers.missionConfigName(customMission), 'override_config_name', 'Explicit configName override must be preserved');
+  assert.equal(helpers.missionReplayCmd(customMission), 'node custom_runner.mjs --mission custom-test', 'Explicit replayCmd override must be preserved');
+
+  if (compareRef) {
+    const baselineRaw = execFileSync('git', ['show', `${compareRef}:docs/missions-v1.json`], { cwd: repoRoot });
+    const baselineGz = zlib.gzipSync(baselineRaw);
+    const baselineData = JSON.parse(baselineRaw.toString('utf8'));
+
+    assert.equal(data.repoUrl, baselineData.repoUrl);
+    assert.equal(data.releaseTag, baselineData.releaseTag);
+    assert.equal(data.fullVideoReleaseUrl, baselineData.fullVideoReleaseUrl);
+    assert.equal(data.activeVideoReleaseUrl, baselineData.activeVideoReleaseUrl);
+    assert.equal(data.showcaseRun.viewerLink, baselineData.showcaseRun.viewerLink);
+    assert.equal(data.bankedProdRun.viewerLink, baselineData.bankedProdRun.viewerLink);
+    assert.equal(data.missions.length, baselineData.missions.length);
+
+    for (let i = 0; i < data.missions.length; i++) {
+      assert.deepEqual(
+        resolveV1MissionView(data.missions[i], helpers),
+        resolveV1MissionView(baselineData.missions[i], helpers),
+        `v1 runtime view mismatch for mission #${i + 1} (${data.missions[i].id})`,
+      );
+    }
+
+    const rawSaved = baselineRaw.length - rawBuf.length;
+    const gzSaved = baselineGz.length - gzBuf.length;
+    console.log(`[v1 docs/missions-v1.json] Baseline (${compareRef}): 40/40 missions byte-for-byte identical.`);
+    console.log(`  Raw size:  ${baselineRaw.length} -> ${rawBuf.length} bytes (-${rawSaved} bytes, -${((rawSaved / baselineRaw.length) * 100).toFixed(1)}%)`);
+    console.log(`  Gzip size: ${baselineGz.length} -> ${gzBuf.length} bytes (-${gzSaved} bytes, -${((gzSaved / baselineGz.length) * 100).toFixed(1)}%)`);
+  } else {
+    console.log(`Verified docs/missions-v1.json: ${rawBuf.length} bytes raw, ${gzBuf.length} bytes gzip, 40/40 missions valid.`);
+  }
 }
