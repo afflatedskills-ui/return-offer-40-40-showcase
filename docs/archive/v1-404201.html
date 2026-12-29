@@ -277,6 +277,10 @@
     let currentIdx = 0;
 
     function fmtMs(ms) { return `${ms.toLocaleString()} ms (${(ms/1000).toFixed(3)}s)`; }
+    function missionConfigName(m) { return m.configName || m.name; }
+    function missionReplayCmd(m) {
+      return m.replayCmd || `node harness_v2/run_mission_v2_9224.mjs --mission ${m.id} --tape <path/to/${m.id}_tape.json> --tag showcase_replay`;
+    }
     function tagClass(m) {
       if (m.isStory) return ['story', m.kindLabel];
       if (m.category === 'timed_run') return ['timed', 'Timed Run'];
@@ -303,7 +307,7 @@
         if (currentFilter === 'side_job' && m.category !== 'side_job') return false;
         if (currentFilter === 'timed_run' && m.category !== 'timed_run') return false;
         if (!q) return true;
-        return `${m.num} ${m.id} ${m.name} ${m.configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
+        return `${m.num} ${m.id} ${m.name} ${missionConfigName(m)} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
       });
       document.getElementById('shown-count').textContent = `${filtered.length} shown`;
       for (const m of filtered) {
@@ -327,7 +331,7 @@
             <div><span>frames</span> ${m.activeCapturedFrames}</div>
             <div><span>err</span> ${m.errors}</div>
           </div>
-          <div class="cfg" title="${m.configName} (${m.sourceFile})">cfg: ${m.configName}</div>
+          <div class="cfg" title="${missionConfigName(m)} (${m.sourceFile})">cfg: ${missionConfigName(m)}</div>
           <div class="card-foot">
             <span>${m.durationSec.toFixed(2)}s · ${m.clipSizeMB.toFixed(2)} MB</span>
             ${deltaHtml}
@@ -350,11 +354,12 @@
         <span>Active: <strong>${fmtMs(m.activeMs)}</strong></span>
         <span>Frames: <strong>${m.activeCapturedFrames} @ 30fps</strong></span>
         <span>Errors: <strong>${m.errors}</strong></span>
-        <span>Config: <strong>${m.configName}</strong></span>
+        <span>Config: <strong>${missionConfigName(m)}</strong></span>
         <span>Source: <strong>${m.sourceFile}</strong></span>
       `;
-      document.getElementById('m-cmd').textContent = m.replayCmd;
-      document.getElementById('m-copy').onclick = (e) => copyText(m.replayCmd, e.currentTarget);
+      const replayCmd = missionReplayCmd(m);
+      document.getElementById('m-cmd').textContent = replayCmd;
+      document.getElementById('m-copy').onclick = (e) => copyText(replayCmd, e.currentTarget);
       document.getElementById('m-dl').href = '../' + m.clip;
       document.getElementById('clip-modal').showModal();
     }
