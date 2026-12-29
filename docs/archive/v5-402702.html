@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARCHIVE: Return Offer v5 Record (402,702 ms / 6:42.702 · 0 Errors)</title>
+  <style>
+    :root {
+      --bg: #0a0e16;
+      --panel: #111826;
+      --panel-2: #172133;
+      --border: #25334b;
+      --text: #e8eef8;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-soft: rgba(34,197,94,.14);
+      --amber: #f59e0b;
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 12% -10%, #152b4a 0%, var(--bg) 42%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10,14,22,.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 14px; letter-spacing: .01em; color: var(--text); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a {
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      transition: .15s ease;
+    }
+    .nav a:hover { border-color: var(--accent); text-decoration: none; }
+    .nav a.active { background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.55); color: #86efac; }
+    .nav a.proof { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .nav a.proof:hover { background: #0369a1; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.green { color: #86efac; border-color: rgba(34,197,94,.45); background: var(--green-soft); }
+    .pill.blue { color: #7dd3fc; border-color: rgba(56,189,248,.45); background: rgba(56,189,248,.12); }
+    .pill.amber { color: #fcd34d; border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.12); }
+    h1 { margin: 0; font-size: clamp(28px, 4.4vw, 44px); letter-spacing: -0.025em; line-height: 1.15; }
+    .hero-sub { margin: 10px 0 0; color: var(--muted); max-width: 860px; font-size: 15px; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin: 22px 0 26px;
+    }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .kpi.highlight { border-color: rgba(34,197,94,.5); background: linear-gradient(180deg, rgba(34,197,94,.08), var(--panel)); }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .kpi .val { font-size: 24px; font-weight: 800; font-family: var(--mono); margin-top: 4px; }
+    .kpi.highlight .val { color: #86efac; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 24px;
+    }
+    .panel h2 {
+      margin: 0 0 14px; font-size: 20px; letter-spacing: -.01em;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .prog-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+    .prog-step {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; position: relative;
+    }
+    .prog-step.current { border-color: rgba(34,197,94,.55); background: rgba(34,197,94,.08); }
+    .prog-step.proj { border-style: dashed; border-color: rgba(245,158,11,.55); }
+    .prog-step .stage { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
+    .prog-step .time { font-family: var(--mono); font-size: 20px; font-weight: 800; margin-top: 3px; }
+    .prog-step .detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .subcard {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 15px 16px;
+    }
+    .subcard h3 { margin: 0 0 10px; font-size: 15px; color: #bae6fd; }
+    .subcard ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
+    .subcard li strong { color: var(--text); }
+    code {
+      font-family: var(--mono); font-size: 12px; padding: 1px 5px; border-radius: 5px;
+      background: rgba(15,23,42,.85); border: 1px solid rgba(56,189,248,.18); color: #bae6fd;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      cursor: pointer; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); transition: .15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active { background: rgba(56,189,248,.18); border-color: var(--accent); color: #7dd3fc; }
+    input[type="search"] {
+      background: #0b111c; border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; min-width: 250px;
+    }
+    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(37,51,75,.65); white-space: nowrap; }
+    th {
+      background: #0e1522; color: var(--muted); font-size: 11px; text-transform: uppercase;
+      letter-spacing: .05em; position: sticky; top: 0;
+    }
+    tbody tr:hover { background: rgba(56,189,248,.05); }
+    tbody tr.improved { background: rgba(34,197,94,.045); }
+    .mono { font-family: var(--mono); }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid transparent; display: inline-block;
+    }
+    .tag.story { background: rgba(56,189,248,.14); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
+    .tag.side { background: rgba(167,139,250,.14); color: #c4b5fd; border-color: rgba(167,139,250,.35); }
+    .tag.timed { background: rgba(245,158,11,.14); color: #fcd34d; border-color: rgba(245,158,11,.35); }
+    .d-good { color: #86efac; font-weight: 700; }
+    .d-eq { color: var(--muted); }
+    .ok { color: #86efac; font-size: 12px; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .link-card {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; display: block; color: var(--text); transition: .15s ease;
+    }
+    .link-card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .link-card strong { display: block; font-size: 13px; color: var(--accent); }
+    .link-card span { font-size: 12px; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Return Offer · 40/40 Verified Record</div>
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="../index.html">← Current Record (v6b · 402,652 ms)</a>
+        <a href="./v1-404201.html">Archive: Previous Record (404,201 ms + Video Clips)</a>
+        <a class="proof" target="_blank" rel="noopener" href="https://score-viewer-production.up.railway.app/score/afce1cd9e731e025cda54a21c618ae3a?proof=eyJ2IjoxLCJpZCI6ImFmY2UxY2Q5ZTczMWUwMjVjZGE1NGEyMWM2MThhZTNhIiwic2NvcmUiOjY5OTA5MTU1MzQ1LCJib251cyI6MTIzNjM2NiwiYWN0aXZlTXMiOjQwMjcwMiwiZXJyb3JzIjowLCJtaXNzaW9ucyI6MjUsImZpbmlzaGVkQXQiOjE3OTg0NzI0NDAwMjF9.LQucOhK1V-DpaIvmYXlxrZazjoKnIc7hweQ1ESfBC8tZtAROKBZA4jMM6vN8oXY3N21Lp5i-I0FLHjsUyc5BDQ">Score Viewer Proof ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase">GitHub Repo ↗</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container">
+    <div style="background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <strong style="color:#7dd3fc;">Archive View — Previous Record (full40_v5 · 402,702 ms)</strong>
+        <div style="font-size:12px;color:#93a4bd;">Superseded by <strong>full40_v6b (402,652 ms / 6:42.652)</strong> (-50 ms via #15 paidpilot 753f).</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn active" href="../index.html">← Current Record (v6b · 402,652 ms)</a>
+        <a class="btn" href="./v1-404201.html">v1.0 Archive (404,201 ms + Clips)</a>
+      </div>
+    </div>
+    <header>
+      <div class="badge-row">
+        <span class="pill green">40 / 40 VERIFIED PB (full40_v5)</span>
+        <span class="pill green">0 ERRORS · noReplayDivergence: true</span>
+        <span class="pill blue">-1,499 ms (-90f) vs v1.0</span>
+        <span class="pill amber">618 ms (37.08f) off WR (402,084 ms)</span>
+      </div>
+      <h1>402,702 ms <span style="color:var(--muted);font-weight:500;">(6:42.702)</span></h1>
+      <p class="hero-sub">
+        Current verified single-session 40/40 completion (<strong>25 Story + 15 Side Jobs / Timed Runs</strong>)
+        of <strong>returnoffergame.com</strong> with exact native campaign persistence, zero errors, and
+        exhaustively audited physics/engine ceilings across 53 optimization waves.
+        Looking for the previous <code>404,201 ms</code> uncut video showcase &amp; 40 individual mission clips?
+        Visit the <a href="./v1-404201.html"><strong>v1.0 Archive Page →</strong></a>
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="label">Current Verified PB</div>
+          <div class="val">402,702 ms</div>
+          <div class="sub">6:42.702 · 253.402s story · 149.300s side</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Verified Score</div>
+          <div class="val">69,909,155,345</div>
+          <div class="sub">Bonus: 1,236,366 · Proof HTTP 200</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Gain vs v1.0 (404,201 ms)</div>
+          <div class="val" style="color:#86efac;">-1,499 ms</div>
+          <div class="sub">-90 frames @ 60 Hz · 12 improved, 0 regressed</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Gap to WR (@chnynq1456457)</div>
+          <div class="val" style="color:#fcd34d;">618 ms</div>
+          <div class="sub">37.08f behind 402,084 ms WR</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Validation Status</div>
+          <div class="val">40 / 40</div>
+          <div class="sub">0 errors · allPersisted · noReplayDivergence</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>
+        <span>What Was Done</span>
+        <span class="pill blue">53-Wave Engineering &amp; Ceiling Audit</span>
+      </h2>
+
+      <div class="prog-row">
+        <div class="prog-step">
+          <div class="stage">Banked Prod PB</div>
+          <div class="time">405,286 ms</div>
+          <div class="detail">6:45.286 · 69,862,329,211 pts · 0 err</div>
+        </div>
+        <div class="prog-step">
+          <div class="stage">v1.0 Showcase (<a href="./v1-404201.html">Archive</a>)</div>
+          <div class="time">404,201 ms</div>
+          <div class="detail">-1,085 ms vs Prod · Full 30fps video archive</div>
+        </div>
+        <div class="prog-step">
+          <div class="stage">full40_v3</div>
+          <div class="time">403,417 ms</div>
+          <div class="detail">-784 ms vs v1.0 · Early physics wins</div>
+        </div>
+        <div class="prog-step current">
+          <div class="stage">full40_v5 (Current Verified PB)</div>
+          <div class="time" style="color:#86efac;">402,702 ms</div>
+          <div class="detail">-1,499 ms (-90f) vs v1.0 · -715 ms vs v3</div>
+        </div>
+        <div class="prog-step proj">
+          <div class="stage">Post-v5 Projected</div>
+          <div class="time" style="color:#fcd34d;">402,652 ms</div>
+          <div class="detail">#15 paidpilot 753f (-3f / -50 ms) live-verified 2×</div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="subcard">
+          <h3>Key Breakthroughs &amp; Engine Mechanics</h3>
+          <ul>
+            <li><strong>#26 <code>burrito</code> (-32f vs v3 / -450 ms vs v1.0):</strong> Take-3 <code>sidecar01-3</code> deck-cycle timing paired with scanning creep to cut idle wait windows.</li>
+            <li><strong>#01 <code>localhost</code> (-5f / -116 ms vs v1.0):</strong> Warming Hut south-wall routing fix eliminating micro-snags.</li>
+            <li><strong>#06 <code>alignment</code> (-2f / -200 ms vs v1.0):</strong> Active counter-brake entry eliminating overshoot before trigger lock.</li>
+            <li><strong>#38 <code>twin-peaks-drift</code> (-2f / -33 ms vs v1.0):</strong> <code>0.121</code> micro-dither steering tuning preserving peak corner exit speed.</li>
+            <li><strong>#36 <code>lombard-trial</code> (-1f / -283 ms vs v1.0):</strong> <code>6.57×</code> auto-align overdrive exploiting native steering response curve.</li>
+            <li><strong>#29 <code>routine</code> (-1f):</strong> Tightened cycle interaction timing.</li>
+            <li><strong>Post-v5 live-verified (#15 <code>paidpilot</code>, 753f, -3f / -50 ms):</strong> <code>KeyE</code>-release sprint-pump confirmed <code>2×</code> live on Port <code>9224</code> (projected <code>402,652 ms</code>).</li>
+          </ul>
+        </div>
+
+        <div class="subcard">
+          <h3>Exhaustive Ceiling Verification &amp; Negative Proofs</h3>
+          <ul>
+            <li><strong>53-Wave Multi-Depth Loop:</strong> Gemini Neon 5-agent synthesis + RTX 3080 truncated fixed-mode differentiable physics BPTT + Port <code>9224</code> <code>2×</code> live verification.</li>
+            <li><strong>Exact 3-Equation WR Bundle Proof (0 error):</strong> Solved <code>(dTime, dScore, dBonus)</code> simultaneously — ruling out <code>#18 buyer=false</code> for the WR and proving zero hidden bonus multipliers exist.</li>
+            <li><strong><code>rAF &gt; 84 ms</code> <code>AudioContext.currentTime</code> Desync:</strong> Tested live and permanently closed — rejected online with <code>HTTP 422 replay</code> (<code>2/2</code>).</li>
+            <li><strong>Live Mission Closures:</strong> <code>#25 attendance</code> (<code>765f</code>) and <code>#12 boardbudget</code> (<code>842f</code>) verified closed at ceiling.</li>
+            <li><strong>Final Certification:</strong> Gemini Neon wave 53 verdict — <code>NO_NEW_HYPOTHESES_CEILING_REACHED</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>
+        <span>40-Mission Split Explorer — Current Record (402,702 ms)</span>
+        <span class="mono" style="font-size:12px;color:var(--muted);" id="shown-count">40 shown</span>
+      </h2>
+      <div class="controls">
+        <div class="filter-row">
+          <button class="btn active" data-filter="all" type="button">All (40)</button>
+          <button class="btn" data-filter="story" type="button">Story (25)</button>
+          <button class="btn" data-filter="side" type="button">Side (15)</button>
+          <button class="btn" data-filter="improved" type="button">Improved vs v1.0 (12)</button>
+        </div>
+        <input id="search" type="search" placeholder="Search mission #, name, ID, or category…" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mission</th>
+              <th>Category</th>
+              <th>v5 Time</th>
+              <th>Frames (60 Hz)</th>
+              <th>v1.0 Time</th>
+              <th>Delta vs v1.0</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Verification Artifacts &amp; Archive</h2>
+      <div class="links-grid">
+        <a class="link-card" href="./v1-404201.html"><strong>← Archive: v1.0 (404,201 ms)</strong><span>Previous record + all 40 inline video clips</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/tree/main/v5"><strong>v5/ Runner &amp; Results</strong><span>run_full_40_v5_9224.mjs &amp; JSON telemetry</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/research/full40_ceiling_ledger.md"><strong>full40_ceiling_ledger.md</strong><span>Wave 44 per-mission ceiling audit</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/research/wr_3eq_fingerprint.md"><strong>wr_3eq_fingerprint.md</strong><span>Exact 3-equation (dTime, dScore, dBonus) proof</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/research/d3_wave53_neon_final_verdict.md"><strong>d3_wave53_neon_final_verdict.md</strong><span>NO_NEW_HYPOTHESES_CEILING_REACHED</span></a>
+        <a class="link-card" target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase/blob/main/README.md"><strong>README.md</strong><span>Full changelog, proof links &amp; replication docs</span></a>
+      </div>
+    </section>
+
+    <footer>
+      Return Offer 40/40 Current Record Showcase (<code>full40_v5</code> · Campaign <code>7cfd566cecfcfd4baaf7bd7fb23c8fe7</code>) · Grounded directly in <code>v5/full_40_v5_results.json</code> &amp; <code>docs/missions-v1.json</code>.
+    </footer>
+  </div>
+
+  <script>
+    let DATA = null;
+    let currentFilter = 'all';
+
+    function fmtMs(ms) { return `${ms.toLocaleString()} ms`; }
+    function tagHtml(m) {
+      if (m.isStory) return `<span class="tag story">Story</span>`;
+      if (m.category === 'timed_run') return `<span class="tag timed">Timed Run</span>`;
+      return `<span class="tag side">Side Job</span>`;
+    }
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const rows = DATA.missions.filter(m => {
+        if (currentFilter === 'story' && !m.isStory) return false;
+        if (currentFilter === 'side' && m.isStory) return false;
+        if (currentFilter === 'improved' && !(m.deltaMs < 0)) return false;
+        if (!q) return true;
+        return `${m.num} ${m.id} ${m.name} ${m.category} ${m.kindLabel}`.toLowerCase().includes(q);
+      });
+      document.getElementById('shown-count').textContent = `${rows.length} shown`;
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = rows.map(m => {
+        const cls = m.deltaMs < 0 ? 'improved' : '';
+        const dCls = m.deltaMs < 0 ? 'd-good' : 'd-eq';
+        const dTxt = m.deltaMs < 0 ? `${m.deltaMs} ms (${m.deltaFrames}f)` : m.deltaMs === 0 ? `0 ms (0f)` : `+${m.deltaMs} ms (+${m.deltaFrames}f)`;
+        return `<tr class="${cls}">
+          <td class="mono">${String(m.num).padStart(2,'0')}</td>
+          <td><strong>${m.name}</strong> <span class="mono" style="color:var(--muted);font-size:11px;">${m.id}</span></td>
+          <td>${tagHtml(m)}</td>
+          <td class="mono"><strong>${fmtMs(m.activeMs)}</strong></td>
+          <td class="mono">${m.activeFrames60}f</td>
+          <td class="mono" style="color:var(--muted);">${fmtMs(m.v1ActiveMs)}</td>
+          <td class="mono ${dCls}">${dTxt}</td>
+          <td class="ok">${m.errors === 0 ? '0 err' : m.errors + ' err'} · ${m.persisted ? 'persisted' : 'unpersisted'}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+    document.getElementById('search').addEventListener('input', render);
+
+    fetch('../missions-v5.json')
+      .then(r => r.json())
+      .then(d => { DATA = d; render(); });
+  </script>
+</body>
+</html>
