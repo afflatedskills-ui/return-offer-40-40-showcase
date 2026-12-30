@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 import { launchShowcase as launchProd, closeShowcase as closeProd } from '../../showcase_full_40_video/showcase_harness_9224.mjs';
+import { buildPagePacerBootstrap } from '../prod/upload_pacer.mjs';
 import {
   DEFAULT_MAX_QUEUE_DEPTH,
   buildVideoTelemetry,
@@ -246,18 +247,11 @@ try {
     Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad] });
 
     // PROD: live g.campaign untouched (zero stubs).
-    // Extend only the client-side AbortSignal timeout (4s -> 30s) for slow live /api/fundraises RTT.
-    if (!window.__fundraiseTimeoutPatched) {
-      window.__fundraiseTimeoutPatched = true;
-      const origFetch = window.fetch.bind(window);
-      window.fetch = function(input, init) {
-        const url = typeof input === 'string' ? input : (input?.url || '');
-        if (url.includes('/api/fundraises') && init && typeof init === 'object') {
-          return origFetch(input, { ...init, signal: AbortSignal.timeout(30000) });
-        }
-        return origFetch(input, init);
-      };
-    }
+    // Extend only the client-side AbortSignal timeout (4s -> 30s) for slow live /api/fundraises RTT,
+    // and passively observe /api/campaigns/ responses to pace 180-frame chunk flushes.
+    const pacerRuntime = ${buildPagePacerBootstrap()};
+    const uploadPacer = window.__uploadPacer ?? pacerRuntime.createUploadPacer(pacerRuntime.DEFAULT_PACER_CONFIG);
+    pacerRuntime.installFetchObserver(window, uploadPacer, pacerRuntime.DEFAULT_PACER_CONFIG);
 
     const snap = (label) => {
       const st = g.career.state;
@@ -302,11 +296,7 @@ try {
       g.time += UK;
     };
 
-    const paceUpload = async () => {
-      if (g.campaign?.recording && g.campaign.frames.length >= 179) {
-        await g.campaign.uploaded;
-      }
-    };
+    const paceUpload = pacerRuntime.createPaceUpload(() => g.campaign, uploadPacer);
 
     const renderFramePure = () => {
       const r = g.runner;
@@ -483,7 +473,7 @@ try {
 
     window.__f40 = {
       g, origRAF, origGP, UK, clamp, K, wrap, yawTo, invSteer, invPG, invPg1,
-      snap, stepAssign, stepOpening,
+      snap, stepAssign, stepOpening, uploadPacer,
       travelClean, finishAssignmentNative, walkTo, fastRAF, stopFastRAF, renderFramePure, emitCap,
       rawCapOnly, getLastTravelCap: () => lastTravelCap,
     };
@@ -2412,7 +2402,9 @@ try {
       console.error(`ABORT: Server replay divergence on ${row.id}!`, JSON.stringify(row.campNotice), JSON.stringify(row.campSt));
       break;
     }
-    await new Promise(r => setTimeout(r, 2500));
+    await prod.evaluate(`(async () => {
+      await window.__f40.uploadPacer.waitForCooldown();
+    })()`, 45000);
   }
 
   // Restore browser state cleanly before reading final localStorage snapshot
@@ -2451,6 +2443,7 @@ try {
       status: g.campaign?.status ?? null,
       notice: g.campaign?.notice ?? null,
       rawProgress: localStorage.getItem('return-offer.progress.v1'),
+      uploadPacer: window.__f40?.uploadPacer?.getStats?.() ?? null,
     };
   })()`, 30000);
   const viewerLink = finalCamp?.status?.link ?? null;
@@ -2498,6 +2491,7 @@ try {
     finalCampaignNotice: finalCamp?.notice ?? null,
     rawProgress: finalCamp?.rawProgress ?? null,
     network,
+    uploadPacer: finalCamp?.uploadPacer ?? null,
     totals: {
       storyExpectedSec: +storyRows.reduce((s, r) => s + r.expectedSec, 0).toFixed(3),
       storyActualSec: +storyRows.reduce((s, r) => s + r.actualSec, 0).toFixed(3),
@@ -2579,6 +2573,7 @@ try {
     viewerLink: payload.viewerLink,
     decodedProof: payload.decodedProof,
     apiEventCount: payload.network.apiEventCount,
+    uploadPacer: payload.uploadPacer,
     totals: payload.totals,
     assertions: payload.assertions,
     allPassed: payload.allPassed,
