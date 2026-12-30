@@ -118,7 +118,7 @@
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
       border-radius: 9px; padding: 8px 12px; font-size: 13px;
     }
-    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    input[type="search"]:focus { border-color: var(--accent); }
     .grid {
       gap: 12px;
     }
@@ -169,6 +169,7 @@
     .modal-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 32px; }
   </style>
+  <link rel="stylesheet" href="./a11y-base.css" />
 </head>
 <body>
   <header class="site-header">
@@ -326,6 +327,7 @@
   </dialog>
 
   <script src="./shared/showcase-a11y.js"></script>
+  <script src="./a11y-modal.js"></script>
   <script>
     let DATA = null;
     let currentFilter = 'all';
@@ -438,6 +440,8 @@
         const d5Badge = m.deltaVsV5Ms < 0 ? ` <span class="delta-good">(${m.deltaVsV5Ms} vs v5)</span>` : '';
         const el = document.createElement('div');
         el.className = 'card' + (m.deltaVsV1Ms < 0 ? ' improved' : '');
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
         el.innerHTML = `
           <div class="card-top">
             <div>
@@ -457,12 +461,18 @@
             <span>${d1Html}${d5Badge}</span>
           </div>
         `;
-        el.addEventListener('click', () => openModal(m.num - 1));
+        el.addEventListener('click', () => openModal(m.num - 1, el));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(m.num - 1, el);
+          }
+        });
         grid.appendChild(el);
       }
     }
 
-    function openModal(idx) {
+    function openModal(idx, triggerEl) {
       currentIdx = (idx + DATA.missions.length) % DATA.missions.length;
       const m = DATA.missions[currentIdx];
       document.getElementById('m-num').textContent = `#${String(m.num).padStart(2,'0')} · ${m.id} · ${m.kindLabel}`;
@@ -482,15 +492,21 @@
       document.getElementById('m-cmd').textContent = replayCmd;
       document.getElementById('m-copy').onclick = (e) => copyText(replayCmd, e.currentTarget);
       document.getElementById('m-dl').href = m.clip;
-      document.getElementById('clip-modal').showModal();
+      const modal = document.getElementById('clip-modal');
+      if (globalThis.A11yModal) {
+        globalThis.A11yModal.open(modal, triggerEl);
+      } else if (!modal.open) {
+        modal.showModal();
+      }
     }
 
+    const clipModal = document.getElementById('clip-modal');
     document.getElementById('m-close').onclick = () => {
-      document.getElementById('clip-modal').close();
+      clipModal.close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
-    document.getElementById('clip-modal').addEventListener('close', () => {
+    clipModal.addEventListener('close', () => {
       const modalCopyStatus = document.getElementById('modal-copy-status');
       if (modalCopyStatus) {
         const prevTimer = copyStatusTimers.get(modalCopyStatus);
@@ -505,6 +521,9 @@
       v.removeAttribute('src');
       v.load();
     });
+    if (globalThis.A11yModal) {
+      globalThis.A11yModal.attach(clipModal);
+    }
 
     const filterButtons = document.querySelectorAll('[data-filter]');
     filterButtons.forEach(btn => {
