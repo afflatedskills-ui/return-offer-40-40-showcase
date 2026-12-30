@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Return Offer — 40/40 Showcase (402,652 ms / 6:42.652 · full40_v6b)</title>
   <link rel="stylesheet" href="./shared/showcase-a11y.css" />
+  <link rel="stylesheet" href="./showcase-layout.css" />
   <style>
     :root {
       --bg: #0b0e14;
@@ -62,7 +63,6 @@
     h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; }
     .subtitle { margin: 0; color: var(--muted); max-width: 860px; }
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px; margin: 14px 0 18px;
     }
     .kpi {
@@ -117,7 +117,7 @@
     }
     .transcript-body li strong { color: var(--text); }
     .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; margin-top: 12px; }
+    .cmd-grid { gap: 10px; margin-top: 12px; }
     .cmd-box {
       background: #0a0f18; border: 1px solid var(--border); border-radius: 9px;
       padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -137,11 +137,10 @@
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     input[type="search"] {
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
-      border-radius: 9px; padding: 8px 12px; font-size: 13px; min-width: 240px;
+      border-radius: 9px; padding: 8px 12px; font-size: 13px;
     }
     input[type="search"]:focus { outline: none; border-color: var(--accent); }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 12px;
     }
     .card {
@@ -168,7 +167,7 @@
     .delta-good { color: #86efac; font-weight: 600; }
     .delta-eq { color: var(--muted); }
     .delta-slow { color: #fca5a5; }
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .links-grid { gap: 10px; }
     .link-card {
       background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
       padding: 12px; display: block; color: var(--text);
@@ -411,6 +410,10 @@
     }
 
     function fmtMs(ms) { return `${ms.toLocaleString()} ms (${(ms/1000).toFixed(3)}s)`; }
+    function missionConfigName(m) { return m.configName || m.name; }
+    function missionReplayCmd(m) {
+      return m.replayCmd || `node harness_v2/run_mission_v2_9224.mjs --mission ${m.id} --tape <path/to/${m.id}_tape.json> --tag showcase_replay`;
+    }
     function tagClass(m) {
       if (m.isStory) return ['story', m.kindLabel];
       if (m.category === 'timed_run') return ['timed', 'Timed Run'];
@@ -452,7 +455,7 @@
         if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) return false;
         if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) return false;
         if (!q) return true;
-        return `${m.num} ${m.id} ${m.name} ${m.configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
+        return `${m.num} ${m.id} ${m.name} ${missionConfigName(m)} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
       });
       updateShownCount(filtered.length, { immediate: immediateCount });
       for (const m of filtered) {
@@ -477,7 +480,7 @@
             <div><span>frames</span> ${m.activeCapturedFrames}</div>
             <div><span>err</span> ${m.errors}</div>
           </div>
-          <div class="cfg" title="${m.configName} (${m.sourceFile})">cfg: ${m.configName}</div>
+          <div class="cfg" title="${missionConfigName(m)} (${m.sourceFile})">cfg: ${missionConfigName(m)}</div>
           <div class="card-foot">
             <span>${m.durationSec.toFixed(2)}s · ${m.clipSizeMB.toFixed(2)} MB</span>
             <span>${d1Html}${d5Badge}</span>
@@ -540,7 +543,7 @@
       currentIdx = (idx + DATA.missions.length) % DATA.missions.length;
       const m = DATA.missions[currentIdx];
       const numLabel = `#${String(m.num).padStart(2,'0')}`;
-      const cfgName = m.configName || m.name;
+      const cfgName = missionConfigName(m);
       document.getElementById('m-num').textContent = `${numLabel} · ${m.id} · ${m.kindLabel}`;
       document.getElementById('m-title').textContent = m.name;
       const v = document.getElementById('m-video');
@@ -573,10 +576,11 @@
         <span>vs v5: <strong>${m.deltaVsV5Ms} ms</strong></span>
         <span>vs v1: <strong>${m.deltaVsV1Ms} ms</strong></span>
         <span>Errors: <strong>${m.errors}</strong></span>
-        <span>Config: <strong>${cfgName}</strong></span>
+        <span>Config: <strong>${missionConfigName(m)}</strong></span>
       `;
-      document.getElementById('m-cmd').textContent = m.replayCmd;
-      document.getElementById('m-copy').onclick = (e) => copyText(m.replayCmd, e.currentTarget);
+      const replayCmd = missionReplayCmd(m);
+      document.getElementById('m-cmd').textContent = replayCmd;
+      document.getElementById('m-copy').onclick = (e) => copyText(replayCmd, e.currentTarget);
       document.getElementById('m-dl').href = m.clip;
       const modal = document.getElementById('clip-modal');
       if (!modal.open) modal.showModal();
