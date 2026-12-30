@@ -4,9 +4,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { once } from 'node:events';
+import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
 import { launchShowcase as launchProd, closeShowcase as closeProd } from '../../showcase_full_40_video/showcase_harness_9224.mjs';
+import {
+  DEFAULT_MAX_QUEUE_DEPTH,
+  buildVideoTelemetry,
+  createCapFrameHandler,
+  createCapStats,
+  createFrameCaptureQueue,
+  finishFfmpegPipe,
+} from '../showcase/frame_capture_queue.mjs';
 import { ACTS12_ORDER, ACTS12_CONFIGS } from 'file:///home/username/WorkBuddy%20AI/2026-12-25-10-07-52/return-offer-tas/prod/controllers/acts12_data.mjs';
 import { ACTS35_ORDER, ACTS35_CONFIGS } from 'file:///home/username/WorkBuddy%20AI/2026-12-25-10-07-52/return-offer-tas/prod/controllers/acts35_data.mjs';
 import { GIGS_ORDER, GIGS_CONFIGS } from 'file:///home/username/WorkBuddy%20AI/2026-12-25-10-07-52/return-offer-tas/prod/controllers/gigs_data.mjs';
@@ -51,30 +59,16 @@ function startFfmpegPipe(outPath, label) {
     stderrTail.push(s);
     if (stderrTail.length > 20) stderrTail.shift();
   });
-  proc.on('error', (err) => console.error(`[ffmpeg:${label}:error]`, err));
-  return { proc, label, outPath, stderrTail, frames: 0 };
-}
-
-async function writePipeFrame(pipe, buf) {
-  pipe.frames++;
-  if (!pipe.proc.stdin.write(buf)) {
-    await once(pipe.proc.stdin, 'drain');
-  }
-}
-
-async function finishFfmpegPipe(pipe) {
-  if (!pipe) return { code: null, frames: 0 };
-  if (!pipe.proc.stdin.destroyed && !pipe.proc.stdin.writableEnded) {
-    pipe.proc.stdin.end();
-  }
-  const code = await new Promise((resolve) => {
-    if (pipe.proc.exitCode !== null) return resolve(pipe.proc.exitCode);
-    pipe.proc.once('close', (c) => resolve(c));
+  const pipe = { proc, label, outPath, stderrTail, frames: 0, lastError: null };
+  proc.on('error', (err) => {
+    pipe.lastError = err;
+    console.error(`[ffmpeg:${label}:error]`, err);
   });
-  if (code !== 0) {
-    console.error(`[ffmpeg:${pipe.label}:stderr]`, pipe.stderrTail.join(''));
-  }
-  return { code, frames: pipe.frames, outPath: pipe.outPath };
+  proc.stdin.on('error', (err) => {
+    pipe.lastError = err;
+    console.error(`[ffmpeg:${label}:stdin:error]`, err?.message || err);
+  });
+  return pipe;
 }
 const ACTS35_PRE_FINAL = ACTS35_ORDER.filter(x => x.id !== 'returnoffer');
 const RETURNOFFER_ITEM = ACTS35_ORDER.find(x => x.id === 'returnoffer');
@@ -155,18 +149,9 @@ const ALL_EVENTS = [
 let prod;
 let ffFull = null;
 let ffActive = null;
+let capQueue = null;
 const runStartWall = Date.now();
-const capStats = {
-  totalCapFrames: 0,
-  totalActiveCapFrames: 0,
-  totalTravelCapFrames: 0,
-  totalCapMs: 0,
-  missionCapFrames: 0,
-  missionActiveCapFrames: 0,
-  missionTravelCapFrames: 0,
-  missionCapMs: 0,
-  captureErrors: 0,
-};
+const capStats = createCapStats();
 
 try {
   const seedBackup = null;
@@ -174,51 +159,42 @@ try {
   if (RECORD_VIDEO) {
     ffFull = startFfmpegPipe(FULL_MP4, 'full');
     ffActive = startFfmpegPipe(ACTIVE_MP4, 'active');
+    capQueue = createFrameCaptureQueue({
+      ffFull,
+      ffActive,
+      maxQueueDepth: DEFAULT_MAX_QUEUE_DEPTH,
+      capStats,
+    });
   }
 
   prod = await launchProd({ verbose: true, freshProfile: false });
   console.log('[VIEWPORT]', JSON.stringify(prod.initCheck?.viewport));
   console.log('[GPU]', JSON.stringify(prod.initCheck?.gpu));
 
-  // Register frame-locked capture binding
+  // Register frame-locked capture binding (decoupled ack + bounded async dual-pipe queue)
   await prod.send('Runtime.addBinding', { name: '__capFrame' });
-  prod.onBinding('__capFrame', async (payload) => {
-    const t0 = Date.now();
-    try {
-      let meta = { tick: 0, active: false };
-      try { meta = JSON.parse(payload || '{}'); } catch {}
-      if (!RECORD_VIDEO) { await prod.evaluate('window.__capResolve && window.__capResolve()'); return; }
-      const shot = await prod.send('Page.captureScreenshot', {
-        format: 'jpeg',
-        quality: 86,
-        fromSurface: true,
-        optimizeForSpeed: true,
-      }, 30000);
-      const buf = Buffer.from(shot.data, 'base64');
-      if (ffFull) await writePipeFrame(ffFull, buf);
-      if (meta.phase === 'travel' || meta.phase === 'travel_pre' || meta.phase === 'travel_post') {
-        capStats.totalTravelCapFrames++;
-        capStats.missionTravelCapFrames++;
-      }
-      if (meta.active) {
-        if (ffActive) await writePipeFrame(ffActive, buf);
-        capStats.totalActiveCapFrames++;
-        capStats.missionActiveCapFrames++;
-      }
-      const dt = Date.now() - t0;
-      capStats.totalCapFrames++;
-      capStats.totalCapMs += dt;
-      capStats.missionCapFrames++;
-      capStats.missionCapMs += dt;
-    } catch (err) {
-      capStats.captureErrors++;
-      console.error('[capFrame:error]', err?.message || err);
-    } finally {
-      await prod.send('Runtime.evaluate', {
-        expression: 'window.__capResolve && window.__capResolve()',
-      }, 15000).catch(() => {});
-    }
-  });
+  prod.onBinding(
+    '__capFrame',
+    RECORD_VIDEO
+      ? createCapFrameHandler({
+          captureScreenshot: () => prod.send('Page.captureScreenshot', {
+            format: 'jpeg',
+            quality: 86,
+            fromSurface: true,
+            optimizeForSpeed: true,
+          }, 30000),
+          ackBrowser: () => prod.send('Runtime.evaluate', {
+            expression: 'window.__capResolve && window.__capResolve()',
+          }, 15000).catch(() => {}),
+          queue: capQueue,
+          capStats,
+        })
+      : async () => {
+          await prod.send('Runtime.evaluate', {
+            expression: 'window.__capResolve && window.__capResolve()',
+          }, 15000).catch(() => {});
+        },
+  );
 
   // Install shared runtime helpers once inside the page.
   const initRuntime = await prod.evaluate(`(() => {
@@ -380,11 +356,12 @@ try {
     let capTick = 0;
     let prevAssignActiveMs = -1;
     let prevOpeningActiveMs = -1;
-    const emitCap = async (isActiveTick) => {
+    const emitCap = async (isActiveTick, repeat = 1) => {
       renderFramePure();
+      const count = Math.max(1, Math.floor(Number(repeat) || 1));
       await new Promise((resolve) => {
         window.__capResolve = resolve;
-        window.__capFrame(JSON.stringify({ tick: capTick, active: !!isActiveTick }));
+        window.__capFrame(JSON.stringify({ tick: capTick, active: !!isActiveTick, repeat: count }));
       });
     };
 
@@ -420,18 +397,19 @@ try {
     };
 
     let lastTravelCap = 0;
-    const rawCapOnly = async (phase) => {
+    const rawCapOnly = async (phase, repeat = 1) => {
+      const count = Math.max(1, Math.floor(Number(repeat) || 1));
       await new Promise((resolve) => {
         window.__capResolve = resolve;
-        window.__capFrame(JSON.stringify({ tick: capTick++, active: false, phase }));
+        window.__capFrame(JSON.stringify({ tick: capTick, active: false, phase, repeat: count }));
+        capTick += count;
       });
     };
 
     const travelClean = async (id) => {
       lastTravelCap = 0;
       // 2 frames right before g.travel(job)
-      await rawCapOnly('travel_pre');
-      await rawCapOnly('travel_pre');
+      await rawCapOnly('travel_pre', 2);
       lastTravelCap += 2;
 
       let travelTick = 0;
@@ -483,8 +461,7 @@ try {
       g.controls.swipe = undefined;
 
       // 2 frames right after g.travel(job) settles
-      await rawCapOnly('travel_post');
-      await rawCapOnly('travel_post');
+      await rawCapOnly('travel_post', 2);
       lastTravelCap += 2;
       return g.active;
     };
@@ -522,9 +499,7 @@ try {
   // Capture 15 pre-opening / launch frames (0.5s at 30fps) before #01 localhost starts
   console.log('[LAUNCH_HOLD] Capturing 15 pre-opening frames (0.5s) from initial state...');
   await prod.evaluate(`(async () => {
-    for (let i = 0; i < 15; i++) {
-      await window.__f40.rawCapOnly('launch_pre');
-    }
+    await window.__f40.rawCapOnly('launch_pre', 15);
   })()`, 60000);
   console.log('[LAUNCH_HOLD] Done (totalCapFrames=' + capStats.totalCapFrames + ').');
 
@@ -2465,9 +2440,7 @@ try {
   await prod.evaluate(`(async () => {
     const g = globalThis[Symbol.for('rog-game')]();
     await g.campaign.uploaded;
-    for (let i = 0; i < 150; i++) {
-      await window.__f40.emitCap(false);
-    }
+    await window.__f40.emitCap(false, 150);
   })()`, 180000);
 
   const finalCamp = await prod.evaluate(`(async () => {
@@ -2563,24 +2536,41 @@ try {
       payload.viewerCheck = { error: String(e) };
     }
   }
-  const fullPipeRes = await finishFfmpegPipe(ffFull);
-  ffFull = null;
-  const activePipeRes = await finishFfmpegPipe(ffActive);
-  ffActive = null;
-  payload.video = {
-    fullMp4: FULL_MP4,
-    fullExitCode: fullPipeRes.code,
-    fullFrames: fullPipeRes.frames,
-    activeMp4: ACTIVE_MP4,
-    activeExitCode: activePipeRes.code,
-    activeFrames: activePipeRes.frames,
-    totalCapFrames: capStats.totalCapFrames,
-    totalActiveCapFrames: capStats.totalActiveCapFrames,
-    totalTravelCapFrames: capStats.totalTravelCapFrames,
-    avgMsPerCap: capStats.totalCapFrames > 0 ? +(capStats.totalCapMs / capStats.totalCapFrames).toFixed(2) : null,
-    captureErrors: capStats.captureErrors,
-    totalElapsedMin: +((Date.now() - runStartWall) / 60000).toFixed(2),
-  };
+  if (RECORD_VIDEO && capQueue) {
+    const drainStart = performance.now();
+    await capQueue.drain();
+    capStats.finalDrainMs = performance.now() - drainStart;
+    const [fullPipeRes, activePipeRes] = await Promise.all([
+      finishFfmpegPipe(ffFull, { queue: capQueue }),
+      finishFfmpegPipe(ffActive, { queue: capQueue }),
+    ]);
+    ffFull = null;
+    ffActive = null;
+    payload.video = buildVideoTelemetry({
+      fullMp4: FULL_MP4,
+      fullPipeRes,
+      activeMp4: ACTIVE_MP4,
+      activePipeRes,
+      capStats,
+      maxQueueDepth: capQueue.maxQueueDepth,
+      runStartWall,
+    });
+  } else {
+    payload.video = {
+      fullMp4: FULL_MP4,
+      fullExitCode: null,
+      fullFrames: 0,
+      activeMp4: ACTIVE_MP4,
+      activeExitCode: null,
+      activeFrames: 0,
+      totalCapFrames: 0,
+      totalActiveCapFrames: 0,
+      totalTravelCapFrames: 0,
+      avgMsPerCap: null,
+      captureErrors: capStats.captureErrors,
+      totalElapsedMin: +((Date.now() - runStartWall) / 60000).toFixed(2),
+    };
+  }
   fs.writeFileSync(RESULTS_PATH, JSON.stringify(payload, null, 2));
   console.log('\n=== FULL 40/40 PROD SUMMARY ===');
   console.log(JSON.stringify({
@@ -2596,7 +2586,11 @@ try {
     resultsPath: RESULTS_PATH,
   }, null, 2));
 } finally {
-  if (ffFull) await finishFfmpegPipe(ffFull).catch(() => {});
-  if (ffActive) await finishFfmpegPipe(ffActive).catch(() => {});
+  if (ffFull || ffActive) {
+    await Promise.all([
+      ffFull ? finishFfmpegPipe(ffFull, { queue: capQueue }).catch(() => {}) : Promise.resolve(),
+      ffActive ? finishFfmpegPipe(ffActive, { queue: capQueue }).catch(() => {}) : Promise.resolve(),
+    ]);
+  }
   await closeProd(prod);
 }
