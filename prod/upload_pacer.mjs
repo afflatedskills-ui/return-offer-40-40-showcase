@@ -325,6 +325,50 @@ export function createUploadPacer(config = {}, deps = {}) {
     }
   }
 
+  async function waitForCooldown() {
+    let waitedThisCall = 0;
+
+    while (true) {
+      const t = now();
+      refill(t);
+
+      const cooldownWaitMs = nextAllowedAt > t ? Math.ceil(nextAllowedAt - t) : 0;
+
+      if (cooldownWaitMs <= 0) {
+        if (waitedThisCall > 0) {
+          waitCount++;
+          if (waitedThisCall > maxWaitMs) maxWaitMs = waitedThisCall;
+        }
+        return {
+          waitedMs: waitedThisCall,
+          intervalMs,
+          releasedAt: t,
+          nextAllowedAt,
+        };
+      }
+
+      const beforeSleep = t;
+      await sleep(cooldownWaitMs);
+      const afterSleep = now();
+      const actualDelta = Math.max(0, afterSleep - beforeSleep);
+      const creditedWait = actualDelta > 0 ? actualDelta : cooldownWaitMs;
+      waitedThisCall += creditedWait;
+      totalWaitMs += creditedWait;
+
+      // Guard against non-advancing mock clocks in tests
+      if (afterSleep <= beforeSleep) {
+        waitCount++;
+        if (waitedThisCall > maxWaitMs) maxWaitMs = waitedThisCall;
+        return {
+          waitedMs: waitedThisCall,
+          intervalMs,
+          releasedAt: afterSleep,
+          nextAllowedAt,
+        };
+      }
+    }
+  }
+
   function getState() {
     const t = now();
     refill(t);
@@ -360,6 +404,7 @@ export function createUploadPacer(config = {}, deps = {}) {
   return {
     observeResponse,
     waitForTurn,
+    waitForCooldown,
     getState,
     getStats,
   };

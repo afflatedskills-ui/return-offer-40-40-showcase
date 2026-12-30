@@ -211,7 +211,7 @@
         </div>
       </div>
       <div class="video-wrap">
-        <video id="main-video" controls preload="metadata" playsinline></video>
+        <video id="main-video" controls preload="none" playsinline></video>
       </div>
       <div class="note" id="main-video-note">
         Streaming directly from GitHub Release <code>v1.0-showcase</code>. If your browser buffers on large MP4s, download directly or click any individual mission clip below (instant local GitHub Pages playback).
@@ -444,7 +444,6 @@
     }
 
     document.getElementById('m-close').onclick = () => {
-      document.getElementById('m-video').pause();
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
@@ -459,7 +458,10 @@
         }
         modalCopyStatus.textContent = '';
       }
-      document.getElementById('m-video').pause();
+      const v = document.getElementById('m-video');
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
     });
 
     const filterButtons = document.querySelectorAll('[data-filter]');
@@ -479,19 +481,13 @@
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
 
+    let currentMainVideoMode = null;
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
       const bActive = document.getElementById('src-active');
       const bFull = document.getElementById('src-full');
       const videoBtns = [bActive, bFull];
-      let activeBtn;
-      if (mode === 'active') {
-        v.src = DATA.activeVideoReleaseUrl;
-        activeBtn = bActive;
-      } else {
-        v.src = DATA.fullVideoReleaseUrl;
-        activeBtn = bFull;
-      }
+      const activeBtn = mode === 'active' ? bActive : bFull;
       if (window.ShowcaseA11y) {
         window.ShowcaseA11y.syncPressedGroup(videoBtns, activeBtn);
       } else {
@@ -500,6 +496,13 @@
           b.setAttribute('aria-pressed', b === activeBtn ? 'true' : 'false');
         });
       }
+      const nextUrl = DATA ? (mode === 'active' ? DATA.activeVideoReleaseUrl : DATA.fullVideoReleaseUrl) : null;
+      if (!nextUrl || (currentMainVideoMode === mode && v.getAttribute('src') === nextUrl)) {
+        return;
+      }
+      currentMainVideoMode = mode;
+      v.pause();
+      v.src = nextUrl;
     }
     document.getElementById('src-active').onclick = () => setMainVideo('active');
     document.getElementById('src-full').onclick = () => setMainVideo('full');

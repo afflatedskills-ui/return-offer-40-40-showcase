@@ -243,7 +243,7 @@
         </div>
       </div>
       <div class="video-wrap">
-        <video id="main-video" controls preload="metadata" playsinline></video>
+        <video id="main-video" controls preload="none" playsinline></video>
       </div>
       <div class="note">
         Streaming directly from GitHub Release <code>v6b-402652</code>. Switch to <strong>Web Active Cut</strong> for faster streaming, download the lossless-quality 445 MiB / 843 MiB MP4s, or click any individual mission card below for instant inline playback.
@@ -482,7 +482,6 @@
     }
 
     document.getElementById('m-close').onclick = () => {
-      document.getElementById('m-video').pause();
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
@@ -497,7 +496,10 @@
         }
         modalCopyStatus.textContent = '';
       }
-      document.getElementById('m-video').pause();
+      const v = document.getElementById('m-video');
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
     });
 
     const filterButtons = document.querySelectorAll('[data-filter]');
@@ -517,6 +519,7 @@
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
 
+    let currentMainVideoMode = null;
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
       const videoBtns = [
@@ -524,17 +527,7 @@
         document.getElementById('src-active'),
         document.getElementById('src-full')
       ];
-      let activeBtn;
-      if (mode === 'web') {
-        v.src = DATA.webActiveVideoReleaseUrl;
-        activeBtn = videoBtns[0];
-      } else if (mode === 'active') {
-        v.src = DATA.activeVideoReleaseUrl;
-        activeBtn = videoBtns[1];
-      } else {
-        v.src = DATA.fullVideoReleaseUrl;
-        activeBtn = videoBtns[2];
-      }
+      const activeBtn = mode === 'web' ? videoBtns[0] : mode === 'active' ? videoBtns[1] : videoBtns[2];
       if (window.ShowcaseA11y) {
         window.ShowcaseA11y.syncPressedGroup(videoBtns, activeBtn);
       } else {
@@ -543,6 +536,19 @@
           b.setAttribute('aria-pressed', b === activeBtn ? 'true' : 'false');
         });
       }
+      const nextUrl = DATA
+        ? (mode === 'web'
+            ? DATA.webActiveVideoReleaseUrl
+            : mode === 'active'
+              ? DATA.activeVideoReleaseUrl
+              : DATA.fullVideoReleaseUrl)
+        : null;
+      if (!nextUrl || (currentMainVideoMode === mode && v.getAttribute('src') === nextUrl)) {
+        return;
+      }
+      currentMainVideoMode = mode;
+      v.pause();
+      v.src = nextUrl;
     }
     document.getElementById('src-web').onclick = () => setMainVideo('web');
     document.getElementById('src-active').onclick = () => setMainVideo('active');
