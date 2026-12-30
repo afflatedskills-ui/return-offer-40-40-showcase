@@ -74,6 +74,27 @@
       overflow: hidden; aspect-ratio: 16 / 9; width: 100%;
     }
     video { width: 100%; height: 100%; display: block; background: #000; }
+    .video-transcript {
+      margin-top: 10px; background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--text);
+    }
+    .video-transcript summary {
+      cursor: pointer; font-weight: 600; color: #bae6fd; list-style-position: outside;
+      margin-left: 14px; overflow-wrap: anywhere;
+    }
+    .video-transcript summary:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+    }
+    .transcript-body {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(36,48,71,.7);
+      color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    .transcript-body p { margin: 0; color: var(--text); }
+    .transcript-body ul {
+      margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .transcript-body li strong { color: var(--text); }
     .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
     .cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; margin-top: 12px; }
     .cmd-box {
@@ -135,8 +156,8 @@
     .link-card span { font-size: 12px; color: var(--muted); }
     /* Modal */
     dialog {
-      width: min(920px, 94vw); background: var(--panel); color: var(--text);
-      border: 1px solid var(--border); border-radius: 14px; padding: 0; overflow: hidden;
+      width: min(920px, 94vw); max-height: 92vh; background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 0; overflow-y: auto;
     }
     dialog::backdrop { background: rgba(3,6,12,.82); backdrop-filter: blur(4px); }
     .modal-head {
@@ -211,8 +232,12 @@
         </div>
       </div>
       <div class="video-wrap">
-        <video id="main-video" controls preload="none" playsinline></video>
+        <video id="main-video" controls preload="none" playsinline aria-label="Return Offer 40/40 Active Gameplay Cut — silent 30 fps gameplay video" aria-describedby="main-video-transcript-summary"></video>
       </div>
+      <details class="video-transcript" id="main-video-transcript">
+        <summary id="main-video-transcript-summary">Text alternative (silent video): Full 40/40 gameplay run summary</summary>
+        <div class="transcript-body" id="main-video-transcript-body"></div>
+      </details>
       <div class="note" id="main-video-note">
         Streaming directly from GitHub Release <code>v1.0-showcase</code>. If your browser buffers on large MP4s, download directly or click any individual mission clip below (instant local GitHub Pages playback).
       </div>
@@ -276,8 +301,12 @@
     </div>
     <div class="modal-body">
       <div class="video-wrap">
-        <video id="m-video" controls autoplay playsinline preload="metadata"></video>
+        <video id="m-video" controls playsinline preload="metadata" aria-label="Mission gameplay clip — silent 30 fps video" aria-describedby="m-video-transcript-summary"></video>
       </div>
+      <details class="video-transcript" id="m-video-transcript">
+        <summary id="m-video-transcript-summary">Text alternative (silent clip): Mission gameplay summary</summary>
+        <div class="transcript-body" id="m-video-transcript-body"></div>
+      </details>
       <div class="modal-meta" id="m-meta"></div>
       <div class="cmd-box">
         <code id="m-cmd"></code>
@@ -422,33 +451,117 @@
       }
     }
 
+    function prefersReducedMotion() {
+      return Boolean(
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    }
+
+    function renderTranscriptContent(container, overviewText, items) {
+      if (!container) return;
+      container.innerHTML = '';
+      const p = document.createElement('p');
+      p.textContent = overviewText;
+      container.appendChild(p);
+      if (items && items.length) {
+        const ul = document.createElement('ul');
+        for (const [label, value] of items) {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = `${label}: `;
+          li.appendChild(strong);
+          if (typeof document.createTextNode === 'function') {
+            li.appendChild(document.createTextNode(String(value)));
+          } else {
+            const span = document.createElement('span');
+            span.textContent = String(value);
+            li.appendChild(span);
+          }
+          ul.appendChild(li);
+        }
+        container.appendChild(ul);
+      }
+    }
+
+    function getRunSummaryStats() {
+      const run = (DATA && DATA.showcaseRun) || {};
+      const missions = (DATA && DATA.missions) || [];
+      const storyCount = run.storyCount ?? missions.filter(m => m.isStory).length;
+      const sideCount = run.sideCount ?? missions.filter(m => !m.isStory).length;
+      const activeMs = run.activeMs ?? missions.reduce((sum, m) => sum + (m.activeMs || 0), 0);
+      const activeFrames = run.activeFrames ?? missions.reduce((sum, m) => sum + (m.activeCapturedFrames || 0), 0);
+      const fullFrames = run.fullFrames ?? 45708;
+      const errors = run.errors ?? missions.reduce((sum, m) => sum + (m.errors || 0), 0);
+      const score = run.score ?? 69880451248;
+      const bonus = run.bonus ?? 1235218;
+      return { storyCount, sideCount, totalMissions: storyCount + sideCount, activeMs, activeFrames, fullFrames, errors, score, bonus };
+    }
+
     function openModal(idx) {
       currentIdx = (idx + DATA.missions.length) % DATA.missions.length;
       const m = DATA.missions[currentIdx];
-      document.getElementById('m-num').textContent = `#${String(m.num).padStart(2,'0')} · ${m.id} · ${m.kindLabel}`;
+      const numLabel = `#${String(m.num).padStart(2,'0')}`;
+      const cfgName = m.configName || m.name;
+      document.getElementById('m-num').textContent = `${numLabel} · ${m.id} · ${m.kindLabel}`;
       document.getElementById('m-title').textContent = m.name;
       const v = document.getElementById('m-video');
+      v.pause();
+      v.setAttribute('aria-label', `Mission ${numLabel} ${m.id} (${m.name}) — ${m.kindLabel} silent gameplay clip`);
       v.src = '../' + m.clip;
       v.currentTime = 0;
+
+      const summaryEl = document.getElementById('m-video-transcript-summary');
+      const bodyEl = document.getElementById('m-video-transcript-body');
+      if (summaryEl) {
+        summaryEl.textContent = `Text alternative (silent clip): Mission ${numLabel} ${m.id} — ${m.kindLabel}, ${m.durationSec.toFixed(2)}s (${m.activeMs.toLocaleString()} ms active, ${m.errors} errors).`;
+      }
+      const overview = (
+        `Silent 30 fps prerecorded gameplay clip for Mission ${numLabel} (${m.id}), categorized as ${m.kindLabel}. ` +
+        `Automated controller "${cfgName}" completes the mission in ${fmtMs(m.activeMs)} across ${m.activeCapturedFrames} captured frames (${m.durationSec.toFixed(2)}s clip duration) with ${m.errors} errors.`
+      );
+      renderTranscriptContent(bodyEl, overview, [
+        ['Mission', `${numLabel} · ${m.id} (${m.kindLabel})`],
+        ['Active time', fmtMs(m.activeMs)],
+        ['Clip duration', `${m.durationSec.toFixed(2)}s (${m.activeCapturedFrames} frames @ 30 fps)`],
+        ['Errors', String(m.errors)],
+        ['Controller config', cfgName],
+        ['Source file', m.sourceFile],
+      ]);
+
       document.getElementById('m-meta').innerHTML = `
         <span>Active: <strong>${fmtMs(m.activeMs)}</strong></span>
         <span>Frames: <strong>${m.activeCapturedFrames} @ 30fps</strong></span>
         <span>Errors: <strong>${m.errors}</strong></span>
-        <span>Config: <strong>${m.configName}</strong></span>
+        <span>Config: <strong>${cfgName}</strong></span>
         <span>Source: <strong>${m.sourceFile}</strong></span>
       `;
       document.getElementById('m-cmd').textContent = m.replayCmd;
       document.getElementById('m-copy').onclick = (e) => copyText(m.replayCmd, e.currentTarget);
       document.getElementById('m-dl').href = '../' + m.clip;
-      document.getElementById('clip-modal').showModal();
+      const modal = document.getElementById('clip-modal');
+      if (!modal.open) modal.showModal();
+      if (!prefersReducedMotion() && typeof v.play === 'function') {
+        try {
+          const playPromise = v.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } catch {}
+      }
     }
 
     document.getElementById('m-close').onclick = () => {
+      const transcript = document.getElementById('m-video-transcript');
+      if (transcript) transcript.open = false;
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
     document.getElementById('clip-modal').addEventListener('close', () => {
+      const transcript = document.getElementById('m-video-transcript');
+      if (transcript) transcript.open = false;
       const modalCopyStatus = document.getElementById('modal-copy-status');
       if (modalCopyStatus) {
         const prevTimer = copyStatusTimers.get(modalCopyStatus);
@@ -501,6 +614,52 @@
         return;
       }
       currentMainVideoMode = mode;
+      const summaryEl = document.getElementById('main-video-transcript-summary');
+      const bodyEl = document.getElementById('main-video-transcript-body');
+      const stats = getRunSummaryStats();
+      const minutes = Math.floor(stats.activeMs / 60000);
+      const remSec = ((stats.activeMs % 60000) / 1000).toFixed(3);
+      const activeTimeFormatted = `${stats.activeMs.toLocaleString()} ms (${minutes}m ${remSec}s)`;
+
+      if (mode === 'active') {
+        v.setAttribute(
+          'aria-label',
+          `Return Offer ${stats.totalMissions}/${stats.totalMissions} Active Gameplay Cut — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.errors} errors)`
+        );
+        if (summaryEl) {
+          summaryEl.textContent = `Text alternative (silent video): Active Gameplay Cut — all ${stats.totalMissions} missions (${stats.storyCount} Story, ${stats.sideCount} Side), ${stats.activeMs.toLocaleString()} ms active time, ${stats.activeFrames.toLocaleString()} frames at 30 fps, ${stats.errors} errors.`;
+        }
+        renderTranscriptContent(
+          bodyEl,
+          `Silent (no-audio) 30 fps screen recording of the active gameplay cut from the single-session ${stats.totalMissions}/${stats.totalMissions} Return Offer completion on returnoffergame.com. Menu transitions and between-mission loading screens are edited out so each mission plays back-to-back.`,
+          [
+            ['Scope', `Active Gameplay Cut (${stats.storyCount} Story missions + ${stats.sideCount} Side Jobs / Timed Runs = ${stats.totalMissions} total)`],
+            ['Active time', activeTimeFormatted],
+            ['Frame count', `${stats.activeFrames.toLocaleString()} active gameplay frames @ 30 fps`],
+            ['Errors', `${stats.errors} errors`],
+            ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
+          ]
+        );
+      } else {
+        v.setAttribute(
+          'aria-label',
+          `Return Offer ${stats.totalMissions}/${stats.totalMissions} Uncut Full Run — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.fullFrames.toLocaleString()} frames, ${stats.errors} errors)`
+        );
+        if (summaryEl) {
+          summaryEl.textContent = `Text alternative (silent video): Uncut Full ${stats.totalMissions}/${stats.totalMissions} Run — all ${stats.totalMissions} missions (${stats.storyCount} Story, ${stats.sideCount} Side), ${stats.activeMs.toLocaleString()} ms active time, ${stats.fullFrames.toLocaleString()} uncut frames at 30 fps, ${stats.errors} errors.`;
+        }
+        renderTranscriptContent(
+          bodyEl,
+          `Silent (no-audio) 30 fps uncut single-session screen recording of the complete ${stats.totalMissions}/${stats.totalMissions} Return Offer run on returnoffergame.com, preserving all mission transitions, campaign navigation, and final score verification screens.`,
+          [
+            ['Scope', `Uncut Full ${stats.totalMissions}/${stats.totalMissions} Run (${stats.storyCount} Story missions + ${stats.sideCount} Side Jobs / Timed Runs = ${stats.totalMissions} total)`],
+            ['Active time', activeTimeFormatted],
+            ['Frame count', `${stats.fullFrames.toLocaleString()} uncut frames (${stats.activeFrames.toLocaleString()} active gameplay frames) @ 30 fps`],
+            ['Errors', `${stats.errors} errors`],
+            ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
+          ]
+        );
+      }
       v.pause();
       v.src = nextUrl;
     }
