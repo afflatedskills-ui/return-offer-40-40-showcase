@@ -6,6 +6,7 @@
   <title>Return Offer — 40/40 Showcase (402,652 ms / 6:42.652 · full40_v6b)</title>
   <link rel="stylesheet" href="./shared/showcase-a11y.css" />
   <link rel="stylesheet" href="./showcase-layout.css" />
+  <link rel="stylesheet" href="./styles/contrast-tokens.css" />
   <style>
     :root {
       --bg: #0b0e14;
@@ -29,8 +30,7 @@
       font-family: var(--sans);
       line-height: 1.5;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--accent); }
     .topbar {
       position: sticky; top: 0; z-index: 20;
       background: rgba(11,14,20,.88); backdrop-filter: blur(10px);
@@ -44,7 +44,7 @@
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a {
       padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      border: 1px solid var(--border-control); background: var(--panel); color: var(--text);
       transition: .15s ease;
     }
     .nav a:hover { border-color: var(--accent); text-decoration: none; }
@@ -78,12 +78,12 @@
     .btn {
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
       padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border-control); background: var(--panel-2); color: var(--text);
       transition: .15s ease;
     }
     .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .btn.primary:hover { background: #0369a1; }
+    .btn.primary { background: var(--primary-bg); border-color: var(--accent); color: var(--primary-fg); }
+    .btn.primary:hover { background: var(--primary-bg-hover); }
     .btn.active { background: rgba(56,189,248,.18); border-color: var(--accent); color: #7dd3fc; }
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
@@ -125,7 +125,7 @@
     .cmd-box code { font-family: var(--mono); font-size: 12px; color: #bae6fd; overflow-x: auto; white-space: nowrap; }
     .copy-btn {
       flex-shrink: 0; font-size: 11px; padding: 4px 9px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
+      border: 1px solid var(--border-control); background: var(--panel-2); color: var(--text); cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--accent); }
     .copy-btn.copied { border-color: var(--accent-2); color: #86efac; }
@@ -136,15 +136,16 @@
     }
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     input[type="search"] {
-      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      background: var(--panel); border: 1px solid var(--border-control); color: var(--text);
       border-radius: 9px; padding: 8px 12px; font-size: 13px;
     }
-    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    input[type="search"]:focus { border-color: var(--accent); }
+    input[type="search"]:focus:not(:focus-visible) { outline: none; }
     .grid {
       gap: 12px;
     }
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border-control); border-radius: 12px;
       padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
       transition: .15s ease;
     }
@@ -169,7 +170,7 @@
     .delta-slow { color: #fca5a5; }
     .links-grid { gap: 10px; }
     .link-card {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      background: var(--panel-2); border: 1px solid var(--border-control); border-radius: 10px;
       padding: 12px; display: block; color: var(--text);
     }
     .link-card:hover { border-color: var(--accent); text-decoration: none; }
