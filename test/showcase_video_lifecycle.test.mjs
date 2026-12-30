@@ -239,6 +239,12 @@ function loadShowcasePage(relPath, { initialActiveSrcId, buttonIds, extraIds = [
     console,
   };
 
+  const sharedScriptMatch = html.match(/<script\s+[^>]*src="([^"]*showcase-shared\.js)"[^>]*><\/script>/);
+  if (sharedScriptMatch) {
+    const sharedScriptPath = path.resolve(path.dirname(absPath), sharedScriptMatch[1]);
+    const sharedScriptSource = fs.readFileSync(sharedScriptPath, 'utf8');
+    vm.runInNewContext(sharedScriptSource, sandbox, { filename: sharedScriptPath });
+  }
   vm.runInNewContext(scriptSource, sandbox, { filename: absPath });
 
   return {
