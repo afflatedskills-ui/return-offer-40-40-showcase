@@ -429,3 +429,153 @@ test('before-and-after empirical replay confirms >90% reduction in 429s and <15s
   assert.equal(showcasePaced.count429, 0);
   assert.equal(showcasePaced.pacerStats.totalWaitMs, 0);
 });
+
+test('waitForCooldown returns immediately when no cooldown is active and waits exact remaining cooldown without consuming tokens', async () => {
+  const clock = makeClock();
+  const pacer = createUploadPacer(
+    { initialIntervalMs: 1200, minIntervalMs: 500, maxIntervalMs: 10000, burstCapacity: 1 },
+    { now: clock.now, sleep: clock.sleep },
+  );
+
+  // No active cooldown -> returns immediately with 0ms wait and keeps full token
+  const idle = await pacer.waitForCooldown();
+  assert.equal(idle.waitedMs, 0);
+  assert.equal(clock.sleeps.length, 0);
+  assert.equal(pacer.getState().tokens, 1);
+  assert.equal(pacer.getStats().totalReleases, 0);
+  assert.equal(pacer.getStats().waitCount, 0);
+
+  // After HTTP 429 with Retry-After: 3, advance 500ms -> waitForCooldown waits remaining 2500ms
+  pacer.observeResponse(makeResponse(429, { 'Retry-After': '3' }));
+  clock.advance(500);
+  const after429 = await pacer.waitForCooldown();
+  assert.equal(after429.waitedMs, 2500);
+  assert.deepEqual(clock.sleeps, [2500]);
+  assert.equal(pacer.getStats().totalReleases, 0);
+  assert.equal(pacer.getStats().waitCount, 1);
+  assert.equal(pacer.getStats().totalWaitMs, 2500);
+
+  // Token was NOT consumed by waitForCooldown, so next waitForTurn proceeds immediately
+  const turnAfter429 = await pacer.waitForTurn();
+  assert.equal(turnAfter429.waitedMs, 0);
+  assert.equal(pacer.getStats().totalReleases, 1);
+
+  // Proactive cooldown via HTTP 200 X-RateLimit-Remaining: 0 & Reset: 2s
+  pacer.observeResponse(
+    makeResponse(200, {
+      'X-RateLimit-Remaining': '0',
+      'X-RateLimit-Reset': '2',
+    }),
+  );
+  clock.advance(250);
+  const afterProactive = await pacer.waitForCooldown();
+  assert.equal(afterProactive.waitedMs, 1750);
+  assert.deepEqual(clock.sleeps, [2500, 1750]);
+  assert.equal(pacer.getStats().totalReleases, 1);
+
+  // Calling waitForCooldown again immediately after cooldown expires adds 0ms wait
+  const repeatIdle = await pacer.waitForCooldown();
+  assert.equal(repeatIdle.waitedMs, 0);
+  assert.equal(clock.sleeps.length, 2);
+
+  // Subsequent waitForTurn still has its refilled token and proceeds with 0ms wait
+  const turnAfterProactive = await pacer.waitForTurn();
+  assert.equal(turnAfterProactive.waitedMs, 0);
+  assert.equal(pacer.getStats().totalReleases, 2);
+});
+
+test('buildPagePacerBootstrap exposes waitForCooldown in browser-like VM context', async () => {
+  const sandbox = {
+    window: {},
+    AbortSignal,
+    Headers,
+    Date,
+    Math,
+    Number,
+    Object,
+    String,
+    Promise,
+    setTimeout,
+  };
+  sandbox.window.fetch = async () => makeResponse(429, { 'Retry-After': '2' });
+
+  const runtime = vm.runInNewContext(buildPagePacerBootstrap(), sandbox);
+  const clock = makeClock();
+  const pacer = runtime.createUploadPacer(runtime.DEFAULT_PACER_CONFIG, {
+    now: clock.now,
+    sleep: clock.sleep,
+  });
+  assert.equal(typeof pacer.waitForCooldown, 'function');
+
+  runtime.installFetchObserver(sandbox.window, pacer, runtime.DEFAULT_PACER_CONFIG);
+  await sandbox.window.fetch('https://www.returnoffergame.com/api/campaigns/test429', { method: 'POST' });
+  await Promise.resolve();
+
+  const cd = await pacer.waitForCooldown();
+  assert.equal(cd.waitedMs, 2000);
+  assert.equal(pacer.getStats().totalReleases, 0);
+});
+
+test('REGRESSION: v6b and v5 wire shared upload_pacer, adaptive waitForCooldown, and remove hardcoded 2500ms sleeps', () => {
+  const v6bSrc = fs.readFileSync(path.join(REPO_ROOT, 'v6b/run_full_40_v6b_9224.mjs'), 'utf8');
+  const v5Src = fs.readFileSync(path.join(REPO_ROOT, 'v5/run_full_40_v5_9224.mjs'), 'utf8');
+
+  for (const [name, src] of [
+    ['v6b/run_full_40_v6b_9224.mjs', v6bSrc],
+    ['v5/run_full_40_v5_9224.mjs', v5Src],
+  ]) {
+    assert.match(
+      src,
+      /import\s*\{\s*buildPagePacerBootstrap\s*\}\s*from\s*'\.\.\/prod\/upload_pacer\.mjs';/,
+      `${name} must import buildPagePacerBootstrap from ../prod/upload_pacer.mjs`,
+    );
+    assert.match(src, /buildPagePacerBootstrap\(\)/, `${name} must inject shared pacer bootstrap`);
+    assert.match(
+      src,
+      /pacerRuntime\.installFetchObserver\(window,\s*uploadPacer,\s*pacerRuntime\.DEFAULT_PACER_CONFIG\)/,
+      `${name} must install fetch observer`,
+    );
+    assert.match(
+      src,
+      /createPaceUpload\(\(\) => g\.campaign,\s*uploadPacer\)/,
+      `${name} must wire createPaceUpload`,
+    );
+    assert.match(
+      src,
+      /window\.__f40\s*=\s*\{[\s\S]*?\buploadPacer\b[\s\S]*?\};/,
+      `${name} must expose uploadPacer on window.__f40`,
+    );
+    assert.match(
+      src,
+      /window\.__f40\.uploadPacer\.waitForCooldown\(\)/,
+      `${name} must call window.__f40.uploadPacer.waitForCooldown() post-mission`,
+    );
+    assert.doesNotMatch(
+      src,
+      /setTimeout\s*\(\s*r\s*,\s*2500\s*\)/,
+      `${name} must not contain hardcoded 2500ms post-mission sleep`,
+    );
+    assert.match(
+      src,
+      /uploadPacer:\s*window\.__f40\?\.uploadPacer\?\.getStats\?\.\(\)\s*\?\?\s*null/,
+      `${name} must collect uploadPacer stats in finalCamp`,
+    );
+    assert.match(
+      src,
+      /uploadPacer:\s*finalCamp\?\.uploadPacer\s*\?\?\s*null/,
+      `${name} must record uploadPacer telemetry in results JSON`,
+    );
+    // Guardrails: preserve deterministic physics step, 30fps capture cadence, and untouched g.campaign
+    assert.match(src, /const UK = 1 \/ 60;/, `${name} must preserve deterministic UK = 1 / 60`);
+    assert.match(
+      src,
+      /if \(capTick % 2 === 0\) await emitCap\(isActiveTick\);/,
+      `${name} must preserve 30fps capture cadence`,
+    );
+    assert.doesNotMatch(
+      src,
+      /g\.campaign\.(flush|upload|push|send|clear)\s*=/,
+      `${name} must not mutate g.campaign methods`,
+    );
+  }
+});
