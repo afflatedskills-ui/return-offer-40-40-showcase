@@ -198,7 +198,7 @@
         </span>
       </h2>
       <div class="video-wrap">
-        <video id="main-video" controls preload="metadata" playsinline></video>
+        <video id="main-video" controls preload="none" playsinline></video>
       </div>
       <div class="note" id="main-video-note">
         Streaming directly from GitHub Release <code>v1.0-showcase</code>. If your browser buffers on large MP4s, download directly or click any individual mission clip below (instant local GitHub Pages playback).
@@ -425,7 +425,6 @@
     }
 
     document.getElementById('m-close').onclick = () => {
-      document.getElementById('m-video').pause();
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
@@ -440,7 +439,10 @@
         }
         modalCopyStatus.textContent = '';
       }
-      document.getElementById('m-video').pause();
+      const v = document.getElementById('m-video');
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
     });
 
     document.querySelectorAll('[data-filter]').forEach(btn => {
@@ -453,19 +455,20 @@
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
 
+    let currentMainVideoMode = null;
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
       const bActive = document.getElementById('src-active');
       const bFull = document.getElementById('src-full');
-      if (mode === 'active') {
-        v.src = DATA.activeVideoReleaseUrl;
-        bActive.classList.add('active');
-        bFull.classList.remove('active');
-      } else {
-        v.src = DATA.fullVideoReleaseUrl;
-        bFull.classList.add('active');
-        bActive.classList.remove('active');
+      const nextUrl = DATA ? (mode === 'active' ? DATA.activeVideoReleaseUrl : DATA.fullVideoReleaseUrl) : null;
+      bActive.classList.toggle('active', mode === 'active');
+      bFull.classList.toggle('active', mode !== 'active');
+      if (!nextUrl || (currentMainVideoMode === mode && v.getAttribute('src') === nextUrl)) {
+        return;
       }
+      currentMainVideoMode = mode;
+      v.pause();
+      v.src = nextUrl;
     }
     document.getElementById('src-active').onclick = () => setMainVideo('active');
     document.getElementById('src-full').onclick = () => setMainVideo('full');
