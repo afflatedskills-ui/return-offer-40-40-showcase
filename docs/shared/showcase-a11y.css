@@ -1,0 +1,146 @@
+/* Shared semantic layout and accessibility styles for Return Offer 40/40 Showcase pages */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: var(--accent, #38bdf8);
+  color: var(--bg, #0b0e14);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header .topbar {
+  position: static;
+  background: rgba(11, 14, 20, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border, #243047);
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--text, #e6edf7);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav a {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border, #243047);
+  background: var(--panel, #121722);
+  color: var(--text, #e6edf7);
+  transition: 0.15s ease;
+}
+
+.nav a:hover {
+  border-color: var(--accent, #38bdf8);
+  text-decoration: none;
+}
+
+.nav a.active,
+.nav a[aria-current="page"] {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #86efac;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.panel .panel-head h2 {
+  margin: 0;
+  display: block;
+}
+
+.panel-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#m-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text, #e6edf7);
+}
+
+#main-content:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#main-content:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8);
+  outline-offset: 4px;
+  border-radius: 6px;
+}

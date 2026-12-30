@@ -250,7 +250,6 @@
 
     if (closeBtn) {
       closeBtn.onclick = () => {
-        if (videoEl) videoEl.pause();
         if (modalEl && modalEl.open) modalEl.close();
       };
     }
@@ -271,7 +270,11 @@
           }
           modalCopyStatus.textContent = '';
         }
-        if (videoEl) videoEl.pause();
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.load();
+        }
         if (lastFocusedEl && lastFocusedEl.isConnected && typeof lastFocusedEl.focus === 'function') {
           lastFocusedEl.focus();
         }
@@ -279,10 +282,17 @@
       });
     }
 
-    doc.querySelectorAll('[data-filter]').forEach((btn) => {
+    const filterButtons = doc.querySelectorAll('[data-filter]');
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        doc.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        if (typeof globalThis !== 'undefined' && globalThis.ShowcaseA11y) {
+          globalThis.ShowcaseA11y.syncPressedGroup(filterButtons, btn);
+        } else {
+          filterButtons.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+        }
         currentFilter = btn.dataset.filter;
         renderGrid();
       });
