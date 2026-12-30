@@ -505,8 +505,8 @@
     const filterButtons = document.querySelectorAll('[data-filter]');
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        if (window.ShowcaseA11y) {
-          window.ShowcaseA11y.syncPressedGroup(filterButtons, btn);
+        if (globalThis.ShowcaseA11y) {
+          globalThis.ShowcaseA11y.syncPressedGroup(filterButtons, btn);
         } else {
           filterButtons.forEach(b => {
             b.classList.toggle('active', b === btn);
@@ -528,8 +528,8 @@
         document.getElementById('src-full')
       ];
       const activeBtn = mode === 'web' ? videoBtns[0] : mode === 'active' ? videoBtns[1] : videoBtns[2];
-      if (window.ShowcaseA11y) {
-        window.ShowcaseA11y.syncPressedGroup(videoBtns, activeBtn);
+      if (globalThis.ShowcaseA11y) {
+        globalThis.ShowcaseA11y.syncPressedGroup(videoBtns, activeBtn);
       } else {
         videoBtns.forEach(b => {
           b.classList.toggle('active', b === activeBtn);
