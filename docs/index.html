@@ -99,8 +99,11 @@
     .cmd-box {
       background: #0a0f18; border: 1px solid var(--border); border-radius: 9px;
       padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-width: 0;
     }
-    .cmd-box code { font-family: var(--mono); font-size: 12px; color: #bae6fd; overflow-x: auto; white-space: nowrap; }
+    .cmd-box code { font-family: var(--mono); font-size: 12px; color: #bae6fd; overflow-x: auto; white-space: nowrap; min-width: 0; }
+    .cmd-box code:focus-visible,
+    #m-cmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     .copy-btn {
       flex-shrink: 0; font-size: 11px; padding: 4px 9px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
@@ -127,26 +130,31 @@
       gap: 12px;
     }
     .card {
+      font: inherit; color: inherit; text-align: left; width: 100%; appearance: none;
+      margin: 0; align-items: stretch; min-width: 0;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
       transition: .15s ease;
     }
     .card.improved { border-color: rgba(34,197,94,.4); }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--panel-2); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .m-title { font-weight: 700; font-size: 15px; margin: 1px 0 0; }
+    .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); background: var(--panel-2); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; width: 100%; }
+    .card-head { display: block; min-width: 0; }
+    .num { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; word-break: break-word; }
+    .m-title { font-weight: 700; font-size: 15px; margin: 1px 0 0; overflow-wrap: anywhere; word-break: break-word; }
+    .card .num, .card .m-title { display: block; }
     .tag {
       font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
-      border: 1px solid transparent;
+      border: 1px solid transparent; flex-shrink: 0;
     }
     .tag.story { background: rgba(56,189,248,.14); color: #7dd3fc; border-color: rgba(56,189,248,.35); }
     .tag.side { background: rgba(167,139,250,.14); color: #c4b5fd; border-color: rgba(167,139,250,.35); }
     .tag.timed { background: rgba(245,158,11,.14); color: #fcd34d; border-color: rgba(245,158,11,.35); }
-    .stats { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: var(--mono); font-size: 12px; color: var(--text); }
-    .stats span { color: var(--muted); }
-    .cfg { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(36,48,71,.7); font-size: 12px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: var(--mono); font-size: 12px; color: var(--text); width: 100%; }
+    .stats .stat-label { color: var(--muted); }
+    .cfg { display: block; max-width: 100%; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(36,48,71,.7); font-size: 12px; width: 100%; }
     .delta-good { color: #86efac; font-weight: 600; }
     .delta-eq { color: var(--muted); }
     .delta-slow { color: #fca5a5; }
@@ -308,7 +316,7 @@
       </div>
       <div class="modal-meta" id="m-meta"></div>
       <div class="cmd-box">
-        <code id="m-cmd"></code>
+        <code id="m-cmd" tabindex="0" role="region" aria-label="Replay CLI command"></code>
         <button class="copy-btn" id="m-copy" type="button">Copy CLI</button>
       </div>
       <div id="modal-copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -320,218 +328,72 @@
     </div>
   </dialog>
 
+  <script defer src="./showcase-shared.js"></script>
   <script>
-    let DATA = null;
-    let currentFilter = 'all';
-    let currentIdx = 0;
-    let shownCountTimer = null;
-    const copyStatusTimers = new WeakMap();
-    const copyBtnTimers = new WeakMap();
+    document.addEventListener('DOMContentLoaded', () => {
+      let DATA = null;
 
-    function updateShownCount(count, { immediate = true } = {}) {
-      clearTimeout(shownCountTimer);
-      const el = document.getElementById('shown-count');
-      if (!el) return;
-      const nextText = `${count} shown`;
-      const apply = () => {
-        if (el.textContent !== nextText) {
-          el.textContent = nextText;
+      const showcase = window.ShowcaseShared.initShowcase({
+        matchesFilter(m, filter) {
+          if (filter === 'improved_v1') return m.deltaVsV1Ms < 0;
+          if (filter === 'improved_v5') return m.deltaVsV5Ms < 0;
+          return window.ShowcaseShared.defaultMatchesFilter(m, filter);
+        },
+        getCardClass(m) {
+          return m.deltaVsV1Ms < 0 ? 'improved' : '';
+        },
+        renderCardDelta(m) {
+          const d1Html = m.deltaVsV1Ms < 0
+            ? `<span class="delta-good">${m.deltaVsV1Ms} ms vs v1</span>`
+            : m.deltaVsV1Ms === 0 ? `<span class="delta-eq">0 ms vs v1</span>`
+            : `<span class="delta-slow">+${m.deltaVsV1Ms} ms vs v1</span>`;
+          const d5Badge = m.deltaVsV5Ms < 0 ? ` <span class="delta-good">(${m.deltaVsV5Ms} vs v5)</span>` : '';
+          return `<span>${d1Html}${d5Badge}</span>`;
+        },
+        renderModalMeta(m, { fmtMs, escapeHtml }) {
+          return `
+            <span>Active: <strong>${fmtMs(m.activeMs)}</strong></span>
+            <span>Frames: <strong>${escapeHtml(m.activeCapturedFrames)} @ 30fps</strong></span>
+            <span>vs v5: <strong>${escapeHtml(m.deltaVsV5Ms)} ms</strong></span>
+            <span>vs v1: <strong>${escapeHtml(m.deltaVsV1Ms)} ms</strong></span>
+            <span>Errors: <strong>${escapeHtml(m.errors)}</strong></span>
+            <span>Config: <strong>${escapeHtml(m.configName)}</strong></span>
+          `;
+        },
+      });
+
+      function setMainVideo(mode) {
+        if (!DATA) return;
+        const v = document.getElementById('main-video');
+        ['src-web', 'src-active', 'src-full'].forEach(id => document.getElementById(id).classList.remove('active'));
+        if (mode === 'web') {
+          v.src = DATA.webActiveVideoReleaseUrl;
+          document.getElementById('src-web').classList.add('active');
+        } else if (mode === 'active') {
+          v.src = DATA.activeVideoReleaseUrl;
+          document.getElementById('src-active').classList.add('active');
+        } else {
+          v.src = DATA.fullVideoReleaseUrl;
+          document.getElementById('src-full').classList.add('active');
         }
-      };
-      if (immediate) {
-        apply();
-      } else {
-        shownCountTimer = setTimeout(apply, 300);
       }
-    }
+      document.getElementById('src-web').onclick = () => setMainVideo('web');
+      document.getElementById('src-active').onclick = () => setMainVideo('active');
+      document.getElementById('src-full').onclick = () => setMainVideo('full');
 
-    function announceCopyStatus(btn, message) {
-      const modal = document.getElementById('clip-modal');
-      const region = btn && modal && modal.contains(btn)
-        ? document.getElementById('modal-copy-status')
-        : document.getElementById('copy-status');
-      if (!region) return;
-      const prevTimer = copyStatusTimers.get(region);
-      if (prevTimer) clearTimeout(prevTimer);
-      region.textContent = '';
-      const timer = setTimeout(() => {
-        region.textContent = message;
-        copyStatusTimers.delete(region);
-      }, 20);
-      copyStatusTimers.set(region, timer);
-    }
-
-    function flashCopyButton(btn, stateClass) {
-      if (!btn) return;
-      const prevTimer = copyBtnTimers.get(btn);
-      if (prevTimer) clearTimeout(prevTimer);
-      btn.classList.remove('copied', 'copy-error');
-      btn.classList.add(stateClass);
-      const timer = setTimeout(() => {
-        btn.classList.remove('copied', 'copy-error');
-        copyBtnTimers.delete(btn);
-      }, 1200);
-      copyBtnTimers.set(btn, timer);
-    }
-
-    function fmtMs(ms) { return `${ms.toLocaleString()} ms (${(ms/1000).toFixed(3)}s)`; }
-    function tagClass(m) {
-      if (m.isStory) return ['story', m.kindLabel];
-      if (m.category === 'timed_run') return ['timed', 'Timed Run'];
-      return ['side', 'Side Job'];
-    }
-    function copyText(txt, btn) {
-      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
-        announceCopyStatus(btn, 'Unable to copy command. Clipboard access is unavailable; please copy it manually.');
-        flashCopyButton(btn, 'copy-error');
-        return;
-      }
-      try {
-        Promise.resolve(navigator.clipboard.writeText(txt)).then(() => {
-          announceCopyStatus(btn, 'Copied command to clipboard.');
-          flashCopyButton(btn, 'copied');
-        }).catch(() => {
-          announceCopyStatus(btn, 'Failed to copy command to clipboard. Please copy it manually.');
-          flashCopyButton(btn, 'copy-error');
+      fetch('./missions.json')
+        .then(r => r.json())
+        .then(d => {
+          DATA = d;
+          showcase.setData(d);
+          document.getElementById('btn-proof').href = d.showcaseRun.viewerLink;
+          document.getElementById('btn-v5-proof').href = d.previousV5Run.viewerLink;
+          document.getElementById('btn-release').href = `${d.repoUrl}/releases/tag/${d.releaseTag}`;
+          document.getElementById('btn-repo').href = d.repoUrl;
+          setMainVideo('web');
+          showcase.renderGrid();
         });
-      } catch {
-        announceCopyStatus(btn, 'Failed to copy command to clipboard. Please copy it manually.');
-        flashCopyButton(btn, 'copy-error');
-      }
-    }
-
-    document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
-      btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
     });
-
-    function renderGrid({ immediateCount = true } = {}) {
-      if (!DATA) return;
-      const q = document.getElementById('search').value.trim().toLowerCase();
-      const grid = document.getElementById('grid');
-      grid.innerHTML = '';
-      const filtered = DATA.missions.filter(m => {
-        if (currentFilter === 'story' && !m.isStory) return false;
-        if (currentFilter === 'side_job' && m.category !== 'side_job') return false;
-        if (currentFilter === 'timed_run' && m.category !== 'timed_run') return false;
-        if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) return false;
-        if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) return false;
-        if (!q) return true;
-        return `${m.num} ${m.id} ${m.name} ${m.configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
-      });
-      updateShownCount(filtered.length, { immediate: immediateCount });
-      for (const m of filtered) {
-        const [tc, tl] = tagClass(m);
-        const d1Html = m.deltaVsV1Ms < 0
-          ? `<span class="delta-good">${m.deltaVsV1Ms} ms vs v1</span>`
-          : m.deltaVsV1Ms === 0 ? `<span class="delta-eq">0 ms vs v1</span>`
-          : `<span class="delta-slow">+${m.deltaVsV1Ms} ms vs v1</span>`;
-        const d5Badge = m.deltaVsV5Ms < 0 ? ` <span class="delta-good">(${m.deltaVsV5Ms} vs v5)</span>` : '';
-        const el = document.createElement('div');
-        el.className = 'card' + (m.deltaVsV1Ms < 0 ? ' improved' : '');
-        el.innerHTML = `
-          <div class="card-top">
-            <div>
-              <div class="num">#${String(m.num).padStart(2,'0')} · ${m.id}</div>
-              <div class="m-title">${m.name}</div>
-            </div>
-            <span class="tag ${tc}">${tl}</span>
-          </div>
-          <div class="stats">
-            <div><span>active</span> ${m.activeMs.toLocaleString()} ms</div>
-            <div><span>frames</span> ${m.activeCapturedFrames}</div>
-            <div><span>err</span> ${m.errors}</div>
-          </div>
-          <div class="cfg" title="${m.configName} (${m.sourceFile})">cfg: ${m.configName}</div>
-          <div class="card-foot">
-            <span>${m.durationSec.toFixed(2)}s · ${m.clipSizeMB.toFixed(2)} MB</span>
-            <span>${d1Html}${d5Badge}</span>
-          </div>
-        `;
-        el.addEventListener('click', () => openModal(m.num - 1));
-        grid.appendChild(el);
-      }
-    }
-
-    function openModal(idx) {
-      currentIdx = (idx + DATA.missions.length) % DATA.missions.length;
-      const m = DATA.missions[currentIdx];
-      document.getElementById('m-num').textContent = `#${String(m.num).padStart(2,'0')} · ${m.id} · ${m.kindLabel}`;
-      document.getElementById('m-title').textContent = m.name;
-      const v = document.getElementById('m-video');
-      v.src = m.clip;
-      v.currentTime = 0;
-      document.getElementById('m-meta').innerHTML = `
-        <span>Active: <strong>${fmtMs(m.activeMs)}</strong></span>
-        <span>Frames: <strong>${m.activeCapturedFrames} @ 30fps</strong></span>
-        <span>vs v5: <strong>${m.deltaVsV5Ms} ms</strong></span>
-        <span>vs v1: <strong>${m.deltaVsV1Ms} ms</strong></span>
-        <span>Errors: <strong>${m.errors}</strong></span>
-        <span>Config: <strong>${m.configName}</strong></span>
-      `;
-      document.getElementById('m-cmd').textContent = m.replayCmd;
-      document.getElementById('m-copy').onclick = (e) => copyText(m.replayCmd, e.currentTarget);
-      document.getElementById('m-dl').href = m.clip;
-      document.getElementById('clip-modal').showModal();
-    }
-
-    document.getElementById('m-close').onclick = () => {
-      document.getElementById('m-video').pause();
-      document.getElementById('clip-modal').close();
-    };
-    document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
-    document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
-    document.getElementById('clip-modal').addEventListener('close', () => {
-      const modalCopyStatus = document.getElementById('modal-copy-status');
-      if (modalCopyStatus) {
-        const prevTimer = copyStatusTimers.get(modalCopyStatus);
-        if (prevTimer) {
-          clearTimeout(prevTimer);
-          copyStatusTimers.delete(modalCopyStatus);
-        }
-        modalCopyStatus.textContent = '';
-      }
-      document.getElementById('m-video').pause();
-    });
-
-    document.querySelectorAll('[data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderGrid();
-      });
-    });
-    document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
-
-    function setMainVideo(mode) {
-      const v = document.getElementById('main-video');
-      ['src-web', 'src-active', 'src-full'].forEach(id => document.getElementById(id).classList.remove('active'));
-      if (mode === 'web') {
-        v.src = DATA.webActiveVideoReleaseUrl;
-        document.getElementById('src-web').classList.add('active');
-      } else if (mode === 'active') {
-        v.src = DATA.activeVideoReleaseUrl;
-        document.getElementById('src-active').classList.add('active');
-      } else {
-        v.src = DATA.fullVideoReleaseUrl;
-        document.getElementById('src-full').classList.add('active');
-      }
-    }
-    document.getElementById('src-web').onclick = () => setMainVideo('web');
-    document.getElementById('src-active').onclick = () => setMainVideo('active');
-    document.getElementById('src-full').onclick = () => setMainVideo('full');
-
-    fetch('./missions.json')
-      .then(r => r.json())
-      .then(d => {
-        DATA = d;
-        document.getElementById('btn-proof').href = d.showcaseRun.viewerLink;
-        document.getElementById('btn-v5-proof').href = d.previousV5Run.viewerLink;
-        document.getElementById('btn-release').href = `${d.repoUrl}/releases/tag/${d.releaseTag}`;
-        document.getElementById('btn-repo').href = d.repoUrl;
-        setMainVideo('web');
-        renderGrid();
-      });
   </script>
 </body>
 </html>
