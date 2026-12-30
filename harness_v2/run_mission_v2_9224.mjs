@@ -14,7 +14,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawn } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
 
 export const EXP_PORT = 9224;
@@ -509,19 +511,38 @@ export async function launchExp9224({
   }
 }
 
-export function saveTelemetry(outDir, tag, summary, frames) {
-  fs.mkdirSync(outDir, { recursive: true });
+const TELEMETRY_JSONL_BATCH_SIZE = 256;
+
+async function* generateJsonl(frames, batchSize = TELEMETRY_JSONL_BATCH_SIZE) {
+  for (let i = 0; i < frames.length; i += batchSize) {
+    const end = Math.min(i + batchSize, frames.length);
+    let chunk = '';
+    for (let j = i; j < end; j++) {
+      chunk += JSON.stringify(frames[j]) + '\n';
+    }
+    yield chunk;
+    if (end < frames.length) {
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+  }
+}
+
+export async function saveTelemetry(outDir, tag, summary, frames) {
+  await mkdir(outDir, { recursive: true });
   const jsonlPath = path.join(outDir, `${tag}.jsonl.gz`);
   const summaryPath = path.join(outDir, `${tag}.summary.json`);
-  const payload = frames.map((row) => JSON.stringify(row)).join('\n') + (frames.length ? '\n' : '');
-  fs.writeFileSync(jsonlPath, zlib.gzipSync(Buffer.from(payload, 'utf8')));
+  await pipeline(
+    Readable.from(generateJsonl(frames)),
+    zlib.createGzip(),
+    fs.createWriteStream(jsonlPath),
+  );
   const fullSummary = {
     ...summary,
     frameCount: frames.length,
     jsonlGzPath: jsonlPath,
     summaryJsonPath: summaryPath,
   };
-  fs.writeFileSync(summaryPath, JSON.stringify(fullSummary, null, 2));
+  await writeFile(summaryPath, JSON.stringify(fullSummary, null, 2));
   return fullSummary;
 }
 
@@ -621,7 +642,7 @@ async function mainCli() {
     })()`, 180000);
     session.recycleCounter++;
     const hygiene = await session.hygiene();
-    const saved = saveTelemetry(
+    const saved = await saveTelemetry(
       outDir,
       tag,
       {
