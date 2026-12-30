@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Return Offer — 40/40 Showcase (402,652 ms / 6:42.652 · full40_v6b)</title>
+  <link rel="stylesheet" href="./shared/showcase-a11y.css" />
   <style>
     :root {
       --bg: #0b0e14;
@@ -48,7 +49,7 @@
     .nav a:hover { border-color: var(--accent); text-decoration: none; }
     .nav a.active { background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.55); color: #86efac; }
     .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
-    header { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    main header { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -108,10 +109,6 @@
     .copy-btn:hover { border-color: var(--accent); }
     .copy-btn.copied { border-color: var(--accent-2); color: #86efac; }
     .copy-btn.copy-error { border-color: var(--amber); color: #fcd34d; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
     .controls {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
       margin: 14px 0 14px;
@@ -175,19 +172,23 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">Return Offer · 40/40 Showcase</div>
-      <nav class="nav" aria-label="Archive navigation">
-        <a class="active" href="./index.html">Current: v6b (402,652 ms)</a>
-        <a href="./archive/v5-402702.html">Archive: v5 (402,702 ms)</a>
-        <a href="./archive/v1-404201.html">Archive: v1 (404,201 ms)</a>
-        <a target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase">GitHub Repo ↗</a>
-      </nav>
+  <header class="site-header">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">Return Offer · 40/40 Showcase</div>
+        <nav class="nav" aria-label="Archive navigation">
+          <a class="active" aria-current="page" href="./index.html">Current: v6b (402,652 ms)</a>
+          <a href="./archive/v5-402702.html">Archive: v5 (402,702 ms)</a>
+          <a href="./archive/v1-404201.html">Archive: v1 (404,201 ms)</a>
+          <a target="_blank" rel="noopener" href="https://github.com/afflatedskills-ui/return-offer-40-40-showcase">GitHub Repo ↗</a>
+        </nav>
+      </div>
     </div>
-  </div>
+  </header>
 
   <div class="container">
+    <main id="main-content" tabindex="-1">
     <header>
       <div class="badge-row">
         <span class="pill green">40 / 40 VERIFIED (full40_v6b)</span>
@@ -233,14 +234,14 @@
     </header>
 
     <section class="panel">
-      <h2>
-        <span>Full Run Video Archive (full40_v6b · 402,652 ms)</span>
-        <span style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn active" id="src-web" type="button">Web Active Cut (~6m 43s)</button>
-          <button class="btn" id="src-active" type="button">Full Active Cut (445 MiB)</button>
-          <button class="btn" id="src-full" type="button">Uncut Full 40/40 (843 MiB)</button>
-        </span>
-      </h2>
+      <div class="panel-head">
+        <h2>Full Run Video Archive (full40_v6b · 402,652 ms)</h2>
+        <div class="panel-head-actions" role="group" aria-label="Video source">
+          <button class="btn active" id="src-web" data-video-source="web" type="button" aria-pressed="true">Web Active Cut (~6m 43s)</button>
+          <button class="btn" id="src-active" data-video-source="active" type="button" aria-pressed="false">Full Active Cut (445 MiB)</button>
+          <button class="btn" id="src-full" data-video-source="full" type="button" aria-pressed="false">Uncut Full 40/40 (843 MiB)</button>
+        </div>
+      </div>
       <div class="video-wrap">
         <video id="main-video" controls preload="metadata" playsinline></video>
       </div>
@@ -260,16 +261,20 @@
     </section>
 
     <section class="panel">
-      <h2><span>All 40 Individual Mission Clips (full40_v6b)</span><span class="num" id="shown-count" role="status" aria-live="polite" aria-atomic="true">40 shown</span></h2>
+      <div class="panel-head">
+        <h2>All 40 Individual Mission Clips (full40_v6b)</h2>
+        <span class="num" id="shown-count" role="status" aria-live="polite" aria-atomic="true">40 shown</span>
+      </div>
       <div class="controls">
         <div class="filter-row">
-          <button class="btn active" data-filter="all" type="button">All (40)</button>
-          <button class="btn" data-filter="story" type="button">Story (25)</button>
-          <button class="btn" data-filter="side_job" type="button">Side Jobs (8)</button>
-          <button class="btn" data-filter="timed_run" type="button">Timed Runs (7)</button>
-          <button class="btn" data-filter="improved_v1" type="button">Improved vs v1 (13)</button>
-          <button class="btn" data-filter="improved_v5" type="button">Improved vs v5 (1)</button>
+          <button class="btn active" data-filter="all" type="button" aria-pressed="true">All (40)</button>
+          <button class="btn" data-filter="story" type="button" aria-pressed="false">Story (25)</button>
+          <button class="btn" data-filter="side_job" type="button" aria-pressed="false">Side Jobs (8)</button>
+          <button class="btn" data-filter="timed_run" type="button" aria-pressed="false">Timed Runs (7)</button>
+          <button class="btn" data-filter="improved_v1" type="button" aria-pressed="false">Improved vs v1 (13)</button>
+          <button class="btn" data-filter="improved_v5" type="button" aria-pressed="false">Improved vs v5 (1)</button>
         </div>
+        <label for="search" class="sr-only">Search missions</label>
         <input id="search" type="search" placeholder="Search mission, ID, config, or file…" />
       </div>
       <div class="grid" id="grid"></div>
@@ -288,17 +293,18 @@
     </section>
 
     <div id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
 
     <footer>
       Return Offer 40/40 Showcase (<code>full40_v6b</code> · Campaign <code>92f16be31c170a7cdd0ec5d5a1385416</code> · Build <code>ac426c64c834438d</code>) · Grounded directly in <code>v6b/full_40_v6b_results.json</code>.
     </footer>
   </div>
 
-  <dialog id="clip-modal">
+  <dialog id="clip-modal" aria-labelledby="m-title">
     <div class="modal-head">
       <div>
         <div class="num" id="m-num"></div>
-        <strong id="m-title" style="font-size:17px;"></strong>
+        <h2 id="m-title"></h2>
       </div>
       <button class="btn" id="m-close" type="button">Close ✕</button>
     </div>
@@ -320,6 +326,7 @@
     </div>
   </dialog>
 
+  <script src="./shared/showcase-a11y.js"></script>
   <script>
     let DATA = null;
     let currentFilter = 'all';
@@ -493,10 +500,17 @@
       document.getElementById('m-video').pause();
     });
 
-    document.querySelectorAll('[data-filter]').forEach(btn => {
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        if (window.ShowcaseA11y) {
+          window.ShowcaseA11y.syncPressedGroup(filterButtons, btn);
+        } else {
+          filterButtons.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+        }
         currentFilter = btn.dataset.filter;
         renderGrid();
       });
@@ -505,16 +519,29 @@
 
     function setMainVideo(mode) {
       const v = document.getElementById('main-video');
-      ['src-web', 'src-active', 'src-full'].forEach(id => document.getElementById(id).classList.remove('active'));
+      const videoBtns = [
+        document.getElementById('src-web'),
+        document.getElementById('src-active'),
+        document.getElementById('src-full')
+      ];
+      let activeBtn;
       if (mode === 'web') {
         v.src = DATA.webActiveVideoReleaseUrl;
-        document.getElementById('src-web').classList.add('active');
+        activeBtn = videoBtns[0];
       } else if (mode === 'active') {
         v.src = DATA.activeVideoReleaseUrl;
-        document.getElementById('src-active').classList.add('active');
+        activeBtn = videoBtns[1];
       } else {
         v.src = DATA.fullVideoReleaseUrl;
-        document.getElementById('src-full').classList.add('active');
+        activeBtn = videoBtns[2];
+      }
+      if (window.ShowcaseA11y) {
+        window.ShowcaseA11y.syncPressedGroup(videoBtns, activeBtn);
+      } else {
+        videoBtns.forEach(b => {
+          b.classList.toggle('active', b === activeBtn);
+          b.setAttribute('aria-pressed', b === activeBtn ? 'true' : 'false');
+        });
       }
     }
     document.getElementById('src-web').onclick = () => setMainVideo('web');

@@ -1,0 +1,253 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
+const DOCS_DIR = path.join(REPO_ROOT, 'docs');
+
+const PAGES = [
+  {
+    name: 'docs/index.html',
+    file: path.join(DOCS_DIR, 'index.html'),
+    cssHref: './shared/showcase-a11y.css',
+    jsSrc: './shared/showcase-a11y.js',
+    activeNavHref: './index.html',
+    hasModal: true,
+    hasVideoToggles: true,
+  },
+  {
+    name: 'docs/archive/v5-402702.html',
+    file: path.join(DOCS_DIR, 'archive', 'v5-402702.html'),
+    cssHref: '../shared/showcase-a11y.css',
+    jsSrc: '../shared/showcase-a11y.js',
+    activeNavHref: './v5-402702.html',
+    hasModal: false,
+    hasVideoToggles: false,
+  },
+  {
+    name: 'docs/archive/v1-404201.html',
+    file: path.join(DOCS_DIR, 'archive', 'v1-404201.html'),
+    cssHref: '../shared/showcase-a11y.css',
+    jsSrc: '../shared/showcase-a11y.js',
+    activeNavHref: './v1-404201.html',
+    hasModal: true,
+    hasVideoToggles: true,
+  },
+];
+
+test('shared accessibility CSS and JS assets exist and define expected contracts', () => {
+  const cssPath = path.join(DOCS_DIR, 'shared', 'showcase-a11y.css');
+  const jsPath = path.join(DOCS_DIR, 'shared', 'showcase-a11y.js');
+
+  assert.equal(fs.existsSync(cssPath), true, 'docs/shared/showcase-a11y.css must exist');
+  assert.equal(fs.existsSync(jsPath), true, 'docs/shared/showcase-a11y.js must exist');
+
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.match(css, /\.skip-link\b/);
+  assert.match(css, /\.skip-link:focus/);
+  assert.match(css, /\.sr-only\b/);
+  assert.match(css, /\.panel-head\b/);
+  assert.match(css, /#m-title\b/);
+
+  const js = fs.readFileSync(jsPath, 'utf8');
+  assert.match(js, /syncPressedGroup/);
+  assert.match(js, /syncCurrentNav/);
+  assert.match(js, /ensureDialogLabel/);
+});
+
+for (const page of PAGES) {
+  test(`${page.name} links shared a11y assets and declares static semantic landmarks & ARIA states`, () => {
+    const html = fs.readFileSync(page.file, 'utf8');
+
+    // Relative links to shared assets
+    assert.ok(
+      html.includes(`<link rel="stylesheet" href="${page.cssHref}" />`),
+      `${page.name} must link ${page.cssHref}`
+    );
+    assert.ok(
+      html.includes(`<script src="${page.jsSrc}"></script>`),
+      `${page.name} must include ${page.jsSrc}`
+    );
+
+    // Skip link targeting #main-content and <header> wrapping .topbar
+    assert.match(html, /<header[^>]*class="site-header"[^>]*>[\s\S]*<a[^>]*class="skip-link"[^>]*href="#main-content"[^>]*>/);
+    assert.match(html, /<header[^>]*class="site-header"[^>]*>[\s\S]*<div class="topbar">/);
+
+    // Single <main id="main-content"> and <footer> landmark
+    const mainMatches = html.match(/<main\b[^>]*id="main-content"[^>]*>/g) || [];
+    assert.equal(mainMatches.length, 1, `${page.name} must have exactly one <main id="main-content">`);
+    assert.match(html, /<\/main>\s*<footer>/);
+
+    // <nav aria-label="Archive navigation"> with aria-current="page" on active page link
+    assert.match(html, /<nav\b[^>]*aria-label="Archive navigation"[^>]*>/);
+    assert.ok(
+      html.includes(`aria-current="page" href="${page.activeNavHref}"`),
+      `${page.name} must mark ${page.activeNavHref} with aria-current="page"`
+    );
+
+    // Explicit <label for="search" class="sr-only">
+    assert.match(html, /<label\b[^>]*for="search"[^>]*class="sr-only"[^>]*>/);
+    assert.match(html, /<input\b[^>]*id="search"[^>]*type="search"/);
+
+    // All [data-filter] buttons have static aria-pressed
+    const filterBtns = html.match(/<button\b[^>]*data-filter="[^"]+"[^>]*>/g) || [];
+    assert.ok(filterBtns.length >= 4, `${page.name} must have filter buttons`);
+    for (const btn of filterBtns) {
+      assert.match(btn, /aria-pressed="(true|false)"/, `Filter button missing aria-pressed: ${btn}`);
+    }
+
+    // No <h2> element contains interactive <button> controls
+    const h2Blocks = html.match(/<h2\b[^>]*>[\s\S]*?<\/h2>/g) || [];
+    assert.ok(h2Blocks.length > 0, `${page.name} must contain <h2> headings`);
+    for (const h2 of h2Blocks) {
+      assert.doesNotMatch(h2, /<button\b/, `${page.name} must not nest <button> inside <h2>: ${h2}`);
+    }
+
+    // Existing live region preserved
+    assert.match(html, /id="shown-count"[^>]*role="status"[^>]*aria-live="polite"/);
+
+    if (page.hasVideoToggles) {
+      const videoBtns = html.match(/<button\b[^>]*data-video-source="[^"]+"[^>]*>/g) || [];
+      assert.ok(videoBtns.length >= 2, `${page.name} must have video source toggle buttons`);
+      for (const btn of videoBtns) {
+        assert.match(btn, /aria-pressed="(true|false)"/, `Video toggle button missing aria-pressed: ${btn}`);
+      }
+    }
+
+    if (page.hasModal) {
+      assert.match(html, /<dialog\b[^>]*id="clip-modal"[^>]*aria-labelledby="m-title"[^>]*>/);
+      assert.match(html, /<h2\b[^>]*id="m-title"[^>]*><\/h2>/);
+      assert.doesNotMatch(html, /<strong\b[^>]*id="m-title"/);
+      assert.match(html, /id="copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+      assert.match(html, /id="modal-copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+    }
+  });
+}
+
+test('docs/shared/showcase-a11y.js synchronizes aria-pressed, aria-current, and dialog aria-labelledby', () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  function makeElement(tag, attrs = {}, classes = []) {
+    const classSet = new Set(classes);
+    const attrMap = new Map(Object.entries(attrs));
+    const listeners = new Map();
+    return {
+      tagName: tag.toUpperCase(),
+      classList: {
+        contains: (c) => classSet.has(c),
+        add: (c) => classSet.add(c),
+        remove: (c) => classSet.delete(c),
+        toggle: (c, force) => {
+          const next = force === undefined ? !classSet.has(c) : Boolean(force);
+          if (next) classSet.add(c);
+          else classSet.delete(c);
+          return next;
+        },
+      },
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      removeAttribute: (k) => attrMap.delete(k),
+      hasAttribute: (k) => attrMap.has(k),
+      addEventListener: (type, fn) => {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      click: () => {
+        for (const fn of listeners.get('click') || []) fn();
+      },
+      focused: false,
+      focus() {
+        this.focused = true;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+    };
+  }
+
+  const filterAll = makeElement('button', { 'data-filter': 'all' }, ['btn', 'active']);
+  const filterStory = makeElement('button', { 'data-filter': 'story' }, ['btn']);
+  const vidWeb = makeElement('button', { id: 'src-web', 'data-video-source': 'web' }, ['btn', 'active']);
+  const vidFull = makeElement('button', { id: 'src-full', 'data-video-source': 'full' }, ['btn']);
+
+  const linkHome = makeElement('a', { href: './index.html' });
+  const linkV5 = makeElement('a', { href: './archive/v5-402702.html', 'aria-current': 'page' });
+  const nav = makeElement('nav');
+  nav.querySelectorAll = (sel) => (sel === 'a[href]' ? [linkHome, linkV5] : []);
+
+  const titleEl = makeElement('h2', { id: 'm-title' });
+  const modal = makeElement('dialog', { id: 'clip-modal' });
+  modal.querySelector = (sel) => (sel === '#m-title' ? titleEl : null);
+
+  const mainEl = makeElement('main', { id: 'main-content' });
+  const skipLink = makeElement('a', { href: '#main-content' }, ['skip-link']);
+
+  const mockDocument = {
+    readyState: 'complete',
+    querySelectorAll: (sel) => {
+      if (sel === '[data-filter]') return [filterAll, filterStory];
+      if (sel === '[data-video-source]') return [vidWeb, vidFull];
+      if (sel === 'nav') return [nav];
+      if (sel === '.skip-link[href^="#"]') return [skipLink];
+      return [];
+    },
+    querySelector: (sel) => {
+      if (sel === '#src-web') return vidWeb;
+      if (sel === '#src-full') return vidFull;
+      return null;
+    },
+    getElementById: (id) => {
+      if (id === 'clip-modal') return modal;
+      if (id === 'm-title') return titleEl;
+      if (id === 'main-content') return mainEl;
+      return null;
+    },
+    addEventListener: () => {},
+  };
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/return-offer-40-40-showcase/' },
+    URL,
+    WeakSet,
+  };
+  sandbox.window = sandbox;
+
+  vm.runInNewContext(jsSource, sandbox);
+
+  assert.ok(sandbox.ShowcaseA11y, 'window.ShowcaseA11y should be defined');
+
+  // Initial sync
+  assert.equal(filterAll.getAttribute('aria-pressed'), 'true');
+  assert.equal(filterStory.getAttribute('aria-pressed'), 'false');
+  assert.equal(vidWeb.getAttribute('aria-pressed'), 'true');
+  assert.equal(vidFull.getAttribute('aria-pressed'), 'false');
+
+  // Nav aria-current="page" synced to normalized root / === ./index.html
+  assert.equal(linkHome.getAttribute('aria-current'), 'page');
+  assert.equal(linkV5.getAttribute('aria-current'), null);
+
+  // Dialog aria-labelledby verified
+  assert.equal(modal.getAttribute('aria-labelledby'), 'm-title');
+
+  // Click filter toggles .active and aria-pressed
+  filterStory.click();
+  assert.equal(filterStory.classList.contains('active'), true);
+  assert.equal(filterStory.getAttribute('aria-pressed'), 'true');
+  assert.equal(filterAll.classList.contains('active'), false);
+  assert.equal(filterAll.getAttribute('aria-pressed'), 'false');
+
+  // Click video source toggles .active and aria-pressed
+  vidFull.click();
+  assert.equal(vidFull.classList.contains('active'), true);
+  assert.equal(vidFull.getAttribute('aria-pressed'), 'true');
+  assert.equal(vidWeb.classList.contains('active'), false);
+  assert.equal(vidWeb.getAttribute('aria-pressed'), 'false');
+
+  // Skip link moves focus to #main-content
+  skipLink.click();
+  assert.equal(mainEl.getAttribute('tabindex'), '-1');
+  assert.equal(mainEl.focused, true);
+});
