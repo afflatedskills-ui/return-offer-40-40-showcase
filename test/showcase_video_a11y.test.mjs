@@ -39,6 +39,7 @@ function createElement(id, tag = 'div', initialClasses = []) {
     href: '',
     open: false,
     onclick: null,
+    parentNode: null,
     children,
     addEventListener(type, fn) {
       if (!listeners.has(type)) listeners.set(type, []);
@@ -48,10 +49,38 @@ function createElement(id, tag = 'div', initialClasses = []) {
       for (const fn of listeners.get(type) || []) fn(event);
     },
     click() {
-      if (typeof this.onclick === 'function') this.onclick({ currentTarget: this });
-      this.dispatchEvent('click', { currentTarget: this });
+      const ev = { target: this, currentTarget: this };
+      if (typeof this.onclick === 'function') this.onclick(ev);
+      this.dispatchEvent('click', ev);
+      let parent = this.parentNode;
+      while (parent) {
+        ev.currentTarget = parent;
+        parent.dispatchEvent('click', ev);
+        parent = parent.parentNode;
+      }
+    },
+    closest(selector) {
+      const cls = selector && selector.startsWith('.') ? selector.slice(1) : null;
+      let cur = this;
+      while (cur) {
+        if (cls) {
+          const tokens = typeof cur.className === 'string' ? cur.className.split(/\s+/) : [];
+          if ((cur.classList && cur.classList.contains(cls)) || tokens.includes(cls)) return cur;
+        }
+        cur = cur.parentNode;
+      }
+      return null;
     },
     appendChild(child) {
+      if (child && child.nodeType === 11 && Array.isArray(child.children)) {
+        for (const grand of child.children) {
+          grand.parentNode = this;
+          children.push(grand);
+        }
+        child.children.length = 0;
+        return child;
+      }
+      if (child && typeof child === 'object') child.parentNode = this;
       children.push(child);
       return child;
     },
@@ -164,6 +193,11 @@ function loadPageVm(relPath, { buttonIds, initialActiveSrcId, extraIds = [], red
       getElementById: (id) => elements.get(id) || null,
       querySelectorAll: () => [],
       createElement: (tag) => createElement('', tag),
+      createDocumentFragment: () => ({
+        nodeType: 11,
+        children: [],
+        appendChild(child) { this.children.push(child); return child; },
+      }),
       createTextNode: (text) => ({ nodeValue: String(text) }),
     },
     navigator: { clipboard: { writeText: () => Promise.resolve() } },
