@@ -149,6 +149,7 @@
       padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
       transition: .15s ease;
     }
+    .card[hidden] { display: none; }
     .card.improved { border-color: rgba(34,197,94,.4); }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--panel-2); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -358,6 +359,7 @@
   <script src="./shared/showcase-a11y.js"></script>
   <script>
     let DATA = null;
+    let cardEntries = [];
     let currentFilter = 'all';
     let currentIdx = 0;
     let shownCountTimer = null;
@@ -444,30 +446,30 @@
       btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
     });
 
-    function renderGrid({ immediateCount = true } = {}) {
-      if (!DATA) return;
-      const q = document.getElementById('search').value.trim().toLowerCase();
+    function buildGrid() {
       const grid = document.getElementById('grid');
+      if (!DATA || !grid) return;
       grid.innerHTML = '';
-      const filtered = DATA.missions.filter(m => {
-        if (currentFilter === 'story' && !m.isStory) return false;
-        if (currentFilter === 'side_job' && m.category !== 'side_job') return false;
-        if (currentFilter === 'timed_run' && m.category !== 'timed_run') return false;
-        if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) return false;
-        if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) return false;
-        if (!q) return true;
-        return `${m.num} ${m.id} ${m.name} ${missionConfigName(m)} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
-      });
-      updateShownCount(filtered.length, { immediate: immediateCount });
-      for (const m of filtered) {
+      cardEntries = [];
+      const frag = typeof document.createDocumentFragment === 'function'
+        ? document.createDocumentFragment()
+        : grid;
+      for (const m of DATA.missions) {
+        const cfgName = missionConfigName(m);
+        const searchText = `${m.num} ${m.id} ${m.name} ${cfgName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase();
         const [tc, tl] = tagClass(m);
+        const activeMsText = m.activeMs.toLocaleString();
+        const durationText = m.durationSec.toFixed(2);
+        const clipSizeText = m.clipSizeMB.toFixed(2);
         const d1Html = m.deltaVsV1Ms < 0
           ? `<span class="delta-good">${m.deltaVsV1Ms} ms vs v1</span>`
           : m.deltaVsV1Ms === 0 ? `<span class="delta-eq">0 ms vs v1</span>`
           : `<span class="delta-slow">+${m.deltaVsV1Ms} ms vs v1</span>`;
         const d5Badge = m.deltaVsV5Ms < 0 ? ` <span class="delta-good">(${m.deltaVsV5Ms} vs v5)</span>` : '';
+        const deltaHtml = `${d1Html}${d5Badge}`;
         const el = document.createElement('div');
         el.className = 'card' + (m.deltaVsV1Ms < 0 ? ' improved' : '');
+        el.dataset.idx = String(m.num - 1);
         el.innerHTML = `
           <div class="card-top">
             <div>
@@ -477,19 +479,44 @@
             <span class="tag ${tc}">${tl}</span>
           </div>
           <div class="stats">
-            <div><span>active</span> ${m.activeMs.toLocaleString()} ms</div>
+            <div><span>active</span> ${activeMsText} ms</div>
             <div><span>frames</span> ${m.activeCapturedFrames}</div>
             <div><span>err</span> ${m.errors}</div>
           </div>
-          <div class="cfg" title="${missionConfigName(m)} (${m.sourceFile})">cfg: ${missionConfigName(m)}</div>
+          <div class="cfg" title="${cfgName} (${m.sourceFile})">cfg: ${cfgName}</div>
           <div class="card-foot">
-            <span>${m.durationSec.toFixed(2)}s · ${m.clipSizeMB.toFixed(2)} MB</span>
-            <span>${d1Html}${d5Badge}</span>
+            <span>${durationText}s · ${clipSizeText} MB</span>
+            <span>${deltaHtml}</span>
           </div>
         `;
-        el.addEventListener('click', () => openModal(m.num - 1));
-        grid.appendChild(el);
+        frag.appendChild(el);
+        cardEntries.push({ el, mission: m, searchText });
       }
+      if (frag !== grid) {
+        grid.appendChild(frag);
+      }
+    }
+
+    function renderGrid({ immediateCount = true } = {}) {
+      if (!DATA) return;
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      let visibleCount = 0;
+      for (const entry of cardEntries) {
+        const m = entry.mission;
+        let matches = true;
+        if (currentFilter === 'story' && !m.isStory) matches = false;
+        else if (currentFilter === 'side_job' && m.category !== 'side_job') matches = false;
+        else if (currentFilter === 'timed_run' && m.category !== 'timed_run') matches = false;
+        else if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) matches = false;
+        else if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) matches = false;
+        else if (q && !entry.searchText.includes(q)) matches = false;
+        const shouldHide = !matches;
+        if (entry.el.hidden !== shouldHide) {
+          entry.el.hidden = shouldHide;
+        }
+        if (matches) visibleCount += 1;
+      }
+      updateShownCount(visibleCount, { immediate: immediateCount });
     }
 
     function prefersReducedMotion() {
@@ -636,6 +663,16 @@
       });
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
+    const gridEl = document.getElementById('grid');
+    if (gridEl) {
+      gridEl.addEventListener('click', (event) => {
+        if (!DATA || !event || !event.target || typeof event.target.closest !== 'function') return;
+        const card = event.target.closest('.card');
+        if (!card || !gridEl.contains(card)) return;
+        const idx = Number(card.dataset.idx);
+        if (Number.isInteger(idx)) openModal(idx);
+      });
+    }
 
     let currentMainVideoMode = null;
     function setMainVideo(mode) {
@@ -746,6 +783,7 @@
         document.getElementById('btn-release').href = `${d.repoUrl}/releases/tag/${d.releaseTag}`;
         document.getElementById('btn-repo').href = d.repoUrl;
         setMainVideo('web');
+        buildGrid();
         renderGrid();
       });
   </script>
