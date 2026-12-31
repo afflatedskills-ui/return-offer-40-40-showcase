@@ -1,0 +1,43 @@
+/* Shared WCAG 2.2 contrast tokens, link underline defaults, and focus-visible indicators
+ * for Return Offer 40/40 Showcase pages.
+ * - Primary button contrast: #ffffff on #0369a1 (5.93:1), hover #075985 (7.56:1) [WCAG 2.2 SC 1.4.3]
+ * - Interactive control border: #64748b (3.39:1 to 4.06:1 on showcase dark surfaces) [WCAG 2.2 SC 1.4.11]
+ * - Inline link indicator: default underline with 2px offset [WCAG 2.2 SC 1.4.1]
+ * - Visible focus indicator: 2px solid --accent (#38bdf8) outline [WCAG 2.2 SC 1.4.11 / G195]
+ */
+
+:root {
+  --primary-bg: #0369a1;
+  --primary-bg-hover: #075985;
+  --primary-fg: #ffffff;
+  --border-control: #64748b;
+}
+
+/* Default inline links show a persistent non-color underline cue (WCAG 2.2 SC 1.4.1 / F73) */
+a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Explicit navigation, button, and card link classes remain un-underlined */
+.nav a,
+.btn,
+.link-card,
+.nav a:hover,
+.btn:hover,
+.link-card:hover {
+  text-decoration: none;
+}
+
+/* Author-supplied visible focus indicators for interactive controls (WCAG 2.2 SC 1.4.11 / G195) */
+a:focus-visible,
+button:focus-visible,
+input[type="search"]:focus-visible,
+.nav a:focus-visible,
+.btn:focus-visible,
+.copy-btn:focus-visible,
+.card:focus-visible,
+.link-card:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8);
+  outline-offset: 2px;
+}

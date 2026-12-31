@@ -40,6 +40,48 @@
     return ['side', 'Side Job'];
   }
 
+  function prefersReducedMotion() {
+    return Boolean(
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function getDoc(override) {
+    if (override) return override;
+    if (typeof document !== 'undefined') return document;
+    if (global && global.document) return global.document;
+    return typeof globalThis !== 'undefined' ? globalThis.document : undefined;
+  }
+
+  function renderTranscriptContent(container, overviewText, items, docOverride) {
+    if (!container) return;
+    const doc = getDoc(docOverride);
+    container.innerHTML = '';
+    const p = doc.createElement('p');
+    p.textContent = overviewText;
+    container.appendChild(p);
+    if (items && items.length) {
+      const ul = doc.createElement('ul');
+      for (const [label, value] of items) {
+        const li = doc.createElement('li');
+        const strong = doc.createElement('strong');
+        strong.textContent = `${label}: `;
+        li.appendChild(strong);
+        if (typeof doc.createTextNode === 'function') {
+          li.appendChild(doc.createTextNode(String(value)));
+        } else {
+          const span = doc.createElement('span');
+          span.textContent = String(value);
+          li.appendChild(span);
+        }
+        ul.appendChild(li);
+      }
+      container.appendChild(ul);
+    }
+  }
+
   function ensureCommandBoxAccessibility(cmdEl) {
     if (!cmdEl || typeof cmdEl.setAttribute !== 'function') return cmdEl;
     if (cmdEl.getAttribute('tabindex') !== '0') {
@@ -56,7 +98,7 @@
 
   function createMissionCard(mission, options) {
     const opts = options || {};
-    const doc = opts.doc || global.document;
+    const doc = getDoc(opts.doc);
     const [tc, tl] = tagClass(mission);
     const extraClass = typeof opts.getCardClass === 'function' ? opts.getCardClass(mission) : '';
     const footerRightHtml =
@@ -66,6 +108,9 @@
     const el = doc.createElement('button');
     el.type = 'button';
     el.className = extraClass ? `card ${extraClass}` : 'card';
+    if (el.dataset) {
+      el.dataset.idx = String(mission.num - 1);
+    }
     el.innerHTML = `
       <span class="card-top">
         <span class="card-head">
@@ -93,22 +138,30 @@
 
   function renderMissionGrid(options) {
     const opts = options || {};
+    const doc = getDoc(opts.doc);
     const grid = opts.grid;
     const missions = opts.missions || [];
     if (!grid) return [];
     grid.innerHTML = '';
+    const frag =
+      doc && typeof doc.createDocumentFragment === 'function'
+        ? doc.createDocumentFragment()
+        : grid;
     const cards = [];
     for (const mission of missions) {
       const card = createMissionCard(mission, opts);
-      grid.appendChild(card);
+      frag.appendChild(card);
       cards.push(card);
+    }
+    if (frag !== grid) {
+      grid.appendChild(frag);
     }
     return cards;
   }
 
   function createModalController(options) {
     const opts = options || {};
-    const doc = opts.doc || global.document;
+    const doc = getDoc(opts.doc);
     let currentIdx = 0;
 
     const modal = doc.getElementById('clip-modal');
@@ -121,10 +174,12 @@
 
       currentIdx = ((idx % missions.length) + missions.length) % missions.length;
       const m = missions[currentIdx];
+      const numLabel = `#${String(m.num).padStart(2, '0')}`;
+      const cfgName = missionConfigName(m);
 
       const numEl = doc.getElementById('m-num');
       if (numEl) {
-        numEl.textContent = `#${String(m.num).padStart(2, '0')} · ${m.id} · ${m.kindLabel}`;
+        numEl.textContent = `${numLabel} · ${m.id} · ${m.kindLabel}`;
       }
       const titleEl = doc.getElementById('m-title');
       if (titleEl) {
@@ -134,8 +189,41 @@
       const clipUrl = typeof opts.getClipUrl === 'function' ? opts.getClipUrl(m) : m.clip;
       const videoEl = doc.getElementById('m-video');
       if (videoEl) {
+        if (typeof videoEl.pause === 'function') {
+          videoEl.pause();
+        }
+        if (typeof videoEl.setAttribute === 'function') {
+          videoEl.setAttribute(
+            'aria-label',
+            `Mission ${numLabel} ${m.id} (${m.name}) — ${m.kindLabel} silent gameplay clip`
+          );
+        }
         videoEl.src = clipUrl;
         videoEl.currentTime = 0;
+      }
+
+      const summaryEl = doc.getElementById('m-video-transcript-summary');
+      const bodyEl = doc.getElementById('m-video-transcript-body');
+      if (summaryEl) {
+        summaryEl.textContent = `Text alternative (silent clip): Mission ${numLabel} ${m.id} — ${m.kindLabel}, ${m.durationSec.toFixed(2)}s (${m.activeMs.toLocaleString()} ms active, ${m.errors} errors).`;
+      }
+      if (bodyEl) {
+        const overview =
+          `Silent 30 fps prerecorded gameplay clip for Mission ${numLabel} (${m.id}), categorized as ${m.kindLabel}. ` +
+          `Automated controller "${cfgName}" completes the mission in ${fmtMs(m.activeMs)} across ${m.activeCapturedFrames} captured frames (${m.durationSec.toFixed(2)}s clip duration) with ${m.errors} errors.`;
+        renderTranscriptContent(
+          bodyEl,
+          overview,
+          [
+            ['Mission', `${numLabel} · ${m.id} (${m.kindLabel})`],
+            ['Active time', fmtMs(m.activeMs)],
+            ['Clip duration', `${m.durationSec.toFixed(2)}s (${m.activeCapturedFrames} frames @ 30 fps)`],
+            ['Errors', String(m.errors)],
+            ['Controller config', cfgName],
+            ['Source file', m.sourceFile],
+          ],
+          doc
+        );
       }
 
       const metaEl = doc.getElementById('m-meta');
@@ -163,9 +251,22 @@
       if (modal && !modal.open) {
         modal.showModal();
       }
+
+      if (!prefersReducedMotion() && videoEl && typeof videoEl.play === 'function') {
+        try {
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } catch {}
+      }
     }
 
     function close() {
+      const transcript = doc.getElementById('m-video-transcript');
+      if (transcript) {
+        transcript.open = false;
+      }
       if (modal && typeof modal.close === 'function') {
         modal.close();
       }
@@ -186,6 +287,10 @@
 
     if (modal) {
       modal.addEventListener('close', () => {
+        const transcript = doc.getElementById('m-video-transcript');
+        if (transcript) {
+          transcript.open = false;
+        }
         if (typeof opts.onBeforeClose === 'function') {
           opts.onBeforeClose();
         }
@@ -205,15 +310,22 @@
     };
   }
 
-  global.ShowcaseShared = {
+  const api = {
     escapeHtml,
     fmtMs,
     missionConfigName,
     missionReplayCmd,
     tagClass,
+    prefersReducedMotion,
+    renderTranscriptContent,
     ensureCommandBoxAccessibility,
     createMissionCard,
     renderMissionGrid,
     createModalController,
   };
+
+  global.ShowcaseShared = api;
+  if (typeof globalThis !== 'undefined' && globalThis !== global) {
+    globalThis.ShowcaseShared = api;
+  }
 })(typeof window !== 'undefined' ? window : globalThis);
