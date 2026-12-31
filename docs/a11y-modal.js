@@ -8,7 +8,7 @@
   const boundDialogs = new WeakSet();
 
   function isRestorable(el) {
-    return Boolean(el && el.isConnected && typeof el.focus === 'function');
+    return Boolean(el && el.isConnected && !el.hidden && typeof el.focus === 'function');
   }
 
   function captureTrigger(dialog, fallbackTrigger) {

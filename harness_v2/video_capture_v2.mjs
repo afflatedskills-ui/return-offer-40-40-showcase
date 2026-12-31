@@ -4,12 +4,98 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 
 export const FFMPEG_BIN = '/home/username/.local/opt/minimax-design/resources/ffmpeg/ffmpeg';
 export const DEFAULT_FPS = 60;
 export const DEFAULT_WIDTH = 1280;
 export const DEFAULT_HEIGHT = 720;
+export const DEFAULT_WRITE_CONCURRENCY = 8;
+
+export function createFrameWriteQueue({ maxConcurrency = DEFAULT_WRITE_CONCURRENCY } = {}) {
+  if (!Number.isInteger(maxConcurrency) || maxConcurrency < 1) {
+    throw new RangeError(`maxConcurrency must be a positive integer, got ${maxConcurrency}`);
+  }
+
+  let inFlight = 0;
+  let firstError = null;
+  const activePromises = new Set();
+  const waiters = [];
+
+  const wakeAllWaiters = () => {
+    while (waiters.length > 0) {
+      const resolve = waiters.shift();
+      resolve();
+    }
+  };
+
+  const wakeNextWaiter = () => {
+    if (waiters.length > 0) {
+      const resolve = waiters.shift();
+      resolve();
+    }
+  };
+
+  async function enqueue(outPath, data) {
+    if (firstError) {
+      throw firstError;
+    }
+    while (inFlight >= maxConcurrency) {
+      if (firstError) {
+        throw firstError;
+      }
+      await new Promise((resolve) => waiters.push(resolve));
+    }
+    if (firstError) {
+      throw firstError;
+    }
+
+    inFlight += 1;
+    const writePromise = fs.promises.writeFile(outPath, data).then(
+      () => {},
+      (err) => {
+        if (!firstError) {
+          firstError = err;
+        }
+        wakeAllWaiters();
+      },
+    ).finally(() => {
+      inFlight -= 1;
+      activePromises.delete(writePromise);
+      if (firstError) {
+        wakeAllWaiters();
+      } else {
+        wakeNextWaiter();
+      }
+    });
+
+    activePromises.add(writePromise);
+    return outPath;
+  }
+
+  async function flush() {
+    while (activePromises.size > 0) {
+      await Promise.allSettled([...activePromises]);
+    }
+    if (firstError) {
+      throw firstError;
+    }
+  }
+
+  return {
+    enqueue,
+    flush,
+    get inFlight() {
+      return inFlight;
+    },
+    get maxConcurrency() {
+      return maxConcurrency;
+    },
+    get error() {
+      return firstError;
+    },
+  };
+}
 
 export async function checkWebGLParity(session) {
   return session.evaluate(`(() => {
@@ -87,7 +173,15 @@ export async function renderFrameSafe(session) {
   })()`);
 }
 
-export async function captureFrameJpeg(session, framesDir, frameIndex, { quality = 92, renderFirst = true } = {}) {
+export async function captureFrameJpeg(
+  session,
+  framesDir,
+  frameIndex,
+  { quality = 92, renderFirst = true, writeQueue = null } = {},
+) {
+  if (writeQueue?.error) {
+    throw writeQueue.error;
+  }
   // M-009 guard: always flush a live 3D WebGL frame before Page.captureScreenshot unless caller already rendered.
   if (renderFirst) {
     await renderFrameSafe(session);
@@ -99,7 +193,12 @@ export async function captureFrameJpeg(session, framesDir, frameIndex, { quality
   }, 30000);
   const name = `f_${String(frameIndex).padStart(5, '0')}.jpg`;
   const outPath = path.join(framesDir, name);
-  fs.writeFileSync(outPath, Buffer.from(res.data, 'base64'));
+  const buf = Buffer.from(res.data, 'base64');
+  if (writeQueue) {
+    await writeQueue.enqueue(outPath, buf);
+  } else {
+    await fs.promises.writeFile(outPath, buf);
+  }
   return outPath;
 }
 
@@ -140,7 +239,7 @@ function fmtAssTime(sec) {
   return `${h}:${String(m).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${String(frac).padStart(2, '0')}`;
 }
 
-export function generateHudAss(rows, outAssPath, { fps = DEFAULT_FPS, width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT, actOffsetMs = null } = {}) {
+export async function generateHudAss(rows, outAssPath, { fps = DEFAULT_FPS, width = DEFAULT_WIDTH, height = DEFAULT_HEIGHT, actOffsetMs = null } = {}) {
   const header = [
     '[Script Info]',
     'ScriptType: v4.00+',
@@ -223,12 +322,12 @@ export function generateHudAss(rows, outAssPath, { fps = DEFAULT_FPS, width = DE
     events.push(`Dialogue: 0,${t0},${t1},HUD,,0,0,0,,${line}`);
   }
 
-  fs.mkdirSync(path.dirname(outAssPath), { recursive: true });
-  fs.writeFileSync(outAssPath, header.concat(events).join('\n') + '\n', 'utf8');
+  await fs.promises.mkdir(path.dirname(outAssPath), { recursive: true });
+  await fs.promises.writeFile(outAssPath, header.concat(events).join('\n') + '\n', 'utf8');
   return outAssPath;
 }
 
-export function encodeVideoPair({
+export async function encodeVideoPair({
   framesDir,
   assPath,
   rawOutPath,
@@ -238,34 +337,29 @@ export function encodeVideoPair({
   pattern = 'f_%05d.jpg',
 }) {
   const inputPattern = path.join(framesDir, pattern);
-  fs.mkdirSync(path.dirname(rawOutPath), { recursive: true });
-  fs.mkdirSync(path.dirname(hudOutPath), { recursive: true });
+  await Promise.all([
+    fs.promises.mkdir(path.dirname(rawOutPath), { recursive: true }),
+    fs.promises.mkdir(path.dirname(hudOutPath), { recursive: true }),
+  ]);
 
-  const rawArgs = [
+  // Escape colon/backslash/quote in ass path for libass filter
+  const escAss = assPath.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
+  const filterComplex = `[0:v]split=2[raw][hud_in];[hud_in]ass='${escAss}'[hud]`;
+
+  const ffmpegArgs = [
     '-y',
     '-framerate', String(fps),
     '-start_number', '1',
     '-i', inputPattern,
+    '-filter_complex', filterComplex,
+    '-map', '[raw]',
     '-c:v', 'libx264',
     '-preset', 'fast',
     '-crf', '18',
     '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart',
     rawOutPath,
-  ];
-  const rawRes = spawnSync(ffmpegBin, rawArgs, { encoding: 'utf8' });
-  if (rawRes.status !== 0) {
-    throw new Error(`ffmpeg raw encode failed (exit ${rawRes.status}): ${rawRes.stderr?.slice(-800)}`);
-  }
-
-  // Escape colon/backslash/quote in ass path for libass filter
-  const escAss = assPath.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
-  const hudArgs = [
-    '-y',
-    '-framerate', String(fps),
-    '-start_number', '1',
-    '-i', inputPattern,
-    '-vf', `ass='${escAss}'`,
+    '-map', '[hud]',
     '-c:v', 'libx264',
     '-preset', 'fast',
     '-crf', '18',
@@ -273,13 +367,46 @@ export function encodeVideoPair({
     '-movflags', '+faststart',
     hudOutPath,
   ];
-  const hudRes = spawnSync(ffmpegBin, hudArgs, { encoding: 'utf8' });
-  if (hudRes.status !== 0) {
-    throw new Error(`ffmpeg hud encode failed (exit ${hudRes.status}): ${hudRes.stderr?.slice(-800)}`);
-  }
 
-  const rawStat = fs.statSync(rawOutPath);
-  const hudStat = fs.statSync(hudOutPath);
+  await new Promise((resolve, reject) => {
+    const proc = spawn(ffmpegBin, ffmpegArgs, {
+      stdio: ['ignore', 'ignore', 'pipe'],
+    });
+    let stderrTail = '';
+    let settled = false;
+
+    if (proc.stderr) {
+      proc.stderr.setEncoding('utf8');
+      proc.stderr.on('data', (chunk) => {
+        stderrTail += chunk;
+        if (stderrTail.length > 4096) {
+          stderrTail = stderrTail.slice(-2048);
+        }
+      });
+    }
+
+    proc.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
+
+    proc.on('close', (code, signal) => {
+      if (settled) return;
+      settled = true;
+      if (code !== 0) {
+        const detail = code !== null ? `exit ${code}` : `signal ${signal}`;
+        reject(new Error(`ffmpeg encode failed (${detail}): ${stderrTail.slice(-800)}`));
+        return;
+      }
+      resolve();
+    });
+  });
+
+  const [rawStat, hudStat] = await Promise.all([
+    fs.promises.stat(rawOutPath),
+    fs.promises.stat(hudOutPath),
+  ]);
   return {
     rawOutPath,
     rawBytes: rawStat.size,
