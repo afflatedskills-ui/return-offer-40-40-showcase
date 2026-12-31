@@ -342,6 +342,21 @@ test('both runners use shared upload_pacer module without mutating g.campaign or
     assert.match(src, /upload_pacer\.mjs/, `${name} must import shared upload_pacer.mjs`);
     assert.match(src, /buildPagePacerBootstrap\(\)/, `${name} must inject shared pacer bootstrap`);
     assert.match(src, /createPaceUpload\(\(\) => g\.campaign, uploadPacer\)/, `${name} must wire createPaceUpload`);
+    assert.match(
+      src,
+      /window\.__f40\s*=\s*\{[\s\S]*?\buploadPacer\b[\s\S]*?\};/,
+      `${name} must expose uploadPacer on window.__f40`,
+    );
+    assert.match(
+      src,
+      /prod\.evaluate\([\s\S]*?window\.__f40\?\.uploadPacer\?\.waitForCooldown\?\.\(\)[\s\S]*?,\s*45000\s*\)/,
+      `${name} must call window.__f40?.uploadPacer?.waitForCooldown?.() post-mission with 45000ms timeout`,
+    );
+    assert.doesNotMatch(
+      src,
+      /setTimeout\s*\(\s*r\s*,\s*2500\s*\)/,
+      `${name} must not contain hardcoded 2500ms post-mission sleep`,
+    );
     assert.match(src, /uploadPacer: finalCamp\?\.uploadPacer \?\? null/, `${name} must record uploadPacer telemetry in results JSON`);
     assert.match(src, /const UK = 1 \/ 60;/, `${name} must preserve deterministic UK = 1 / 60`);
     // Guardrail: never stub or mutate g.campaign methods/frames
