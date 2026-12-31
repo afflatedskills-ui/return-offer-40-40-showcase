@@ -278,7 +278,11 @@ function loadShowcasePage(relPath, { initialActiveSrcId, buttonIds, extraIds = [
     console,
   };
 
-  vm.runInNewContext(scriptSource, sandbox, { filename: absPath });
+  const sharedPath = path.join(REPO_ROOT, 'docs/showcase-shared.js');
+  const sharedSource = fs.readFileSync(sharedPath, 'utf8');
+  const ctx = vm.createContext(sandbox);
+  vm.runInContext(sharedSource, ctx, { filename: sharedPath });
+  vm.runInContext(scriptSource, ctx, { filename: absPath });
 
   return {
     html,
