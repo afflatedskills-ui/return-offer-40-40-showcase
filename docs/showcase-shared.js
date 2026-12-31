@@ -35,6 +35,45 @@
     return true;
   }
 
+  function defaultReplayCmd(m) {
+    return m.replayCmd || `node harness_v2/run_mission_v2_9224.mjs --mission ${m.id} --tape <path/to/${m.id}_tape.json> --tag showcase_replay`;
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function renderTranscriptContent(container, overviewText, items, doc) {
+    const d = doc || document;
+    if (!container) return;
+    container.innerHTML = '';
+    const p = d.createElement('p');
+    p.textContent = overviewText;
+    container.appendChild(p);
+    if (items && items.length) {
+      const ul = d.createElement('ul');
+      for (const [label, value] of items) {
+        const li = d.createElement('li');
+        const strong = d.createElement('strong');
+        strong.textContent = `${label}: `;
+        li.appendChild(strong);
+        if (typeof d.createTextNode === 'function') {
+          li.appendChild(d.createTextNode(String(value)));
+        } else {
+          const span = d.createElement('span');
+          span.textContent = String(value);
+          li.appendChild(span);
+        }
+        ul.appendChild(li);
+      }
+      container.appendChild(ul);
+    }
+  }
+
   function ensureCommandRegionAttributes(cmdEl) {
     if (!cmdEl) return;
     cmdEl.setAttribute('tabindex', '0');
@@ -57,6 +96,11 @@
     const btn = doc.createElement('button');
     btn.type = 'button';
     btn.className = extraClass ? `card ${extraClass}` : 'card';
+    if (btn.dataset) {
+      btn.dataset.idx = String(m.num - 1);
+    } else if (typeof btn.setAttribute === 'function') {
+      btn.setAttribute('data-idx', String(m.num - 1));
+    }
     btn.innerHTML = `
       <span class="card-top">
         <span class="card-head">
@@ -91,10 +135,11 @@
     const getConfigName = options.getConfigName || ((m) => m.configName || m.name || '');
     const renderCardDelta = options.renderCardDelta || (() => '');
     const getClipUrl = options.getClipUrl || ((m) => m.clip);
-    const getReplayCmd = options.getReplayCmd || ((m) => m.replayCmd || '');
+    const getReplayCmd = options.getReplayCmd || defaultReplayCmd;
     const renderModalMeta = options.renderModalMeta || (() => '');
 
     let data = null;
+    let cardEntries = [];
     let currentFilter = 'all';
     let currentIdx = 0;
     let shownCountTimer = null;
@@ -110,6 +155,7 @@
     const nextBtn = doc.getElementById('m-next');
     const copyModalBtn = doc.getElementById('m-copy');
     const searchEl = doc.getElementById('search');
+    const gridEl = doc.getElementById('grid');
 
     ensureCommandRegionAttributes(cmdEl);
 
@@ -187,6 +233,8 @@
       currentIdx = (idx + data.missions.length) % data.missions.length;
       const m = data.missions[currentIdx];
 
+      const numLabel = `#${String(m.num).padStart(2, '0')}`;
+      const cfgName = getConfigName(m);
       const numEl = doc.getElementById('m-num');
       const titleEl = doc.getElementById('m-title');
       const metaEl = doc.getElementById('m-meta');
@@ -194,12 +242,33 @@
       const clipUrl = getClipUrl(m);
       const replayCmd = getReplayCmd(m);
 
-      if (numEl) numEl.textContent = `#${String(m.num).padStart(2, '0')} · ${m.id} · ${m.kindLabel}`;
+      if (numEl) numEl.textContent = `${numLabel} · ${m.id} · ${m.kindLabel}`;
       if (titleEl) titleEl.textContent = m.name;
       if (videoEl) {
+        videoEl.pause();
+        videoEl.setAttribute('aria-label', `Mission ${numLabel} ${m.id} (${m.name}) — ${m.kindLabel} silent gameplay clip`);
         videoEl.src = clipUrl;
         videoEl.currentTime = 0;
       }
+
+      const summaryEl = doc.getElementById('m-video-transcript-summary');
+      const bodyEl = doc.getElementById('m-video-transcript-body');
+      if (summaryEl) {
+        summaryEl.textContent = `Text alternative (silent clip): Mission ${numLabel} ${m.id} — ${m.kindLabel}, ${m.durationSec.toFixed(2)}s (${m.activeMs.toLocaleString()} ms active, ${m.errors} errors).`;
+      }
+      const overview = (
+        `Silent 30 fps prerecorded gameplay clip for Mission ${numLabel} (${m.id}), categorized as ${m.kindLabel}. ` +
+        `Automated controller "${cfgName}" completes the mission in ${fmtMs(m.activeMs)} across ${m.activeCapturedFrames} captured frames (${m.durationSec.toFixed(2)}s clip duration) with ${m.errors} errors.`
+      );
+      renderTranscriptContent(bodyEl, overview, [
+        ['Mission', `${numLabel} · ${m.id} (${m.kindLabel})`],
+        ['Active time', fmtMs(m.activeMs)],
+        ['Clip duration', `${m.durationSec.toFixed(2)}s (${m.activeCapturedFrames} frames @ 30 fps)`],
+        ['Errors', String(m.errors)],
+        ['Controller config', cfgName],
+        ['Source file', m.sourceFile],
+      ], doc);
+
       if (metaEl) {
         metaEl.innerHTML = renderModalMeta(m, { fmtMs, escapeHtml, getConfigName });
       }
@@ -218,38 +287,79 @@
         lastFocusedEl = doc.activeElement;
         modalEl.showModal();
       }
+      if (videoEl && !prefersReducedMotion() && typeof videoEl.play === 'function') {
+        try {
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } catch {}
+      }
     }
 
-    function renderGrid({ immediateCount = true } = {}) {
-      if (!data) return;
-      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
-      const grid = doc.getElementById('grid');
-      if (!grid) return;
+    function buildGrid() {
+      const grid = gridEl || doc.getElementById('grid');
+      if (!data || !grid) return;
       grid.innerHTML = '';
+      cardEntries = [];
+      const frag = typeof doc.createDocumentFragment === 'function'
+        ? doc.createDocumentFragment()
+        : grid;
 
-      const filtered = data.missions.filter((m) => {
-        if (!matchesFilter(m, currentFilter)) return false;
-        if (!q) return true;
+      for (const m of data.missions) {
         const configName = getConfigName(m);
-        return `${m.num} ${m.id} ${m.name} ${configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
-      });
-
-      updateShownCount(filtered.length, { immediate: immediateCount });
-
-      for (const m of filtered) {
+        const searchText = `${m.num} ${m.id} ${m.name} ${configName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase();
         const card = buildMissionCard(m, {
           document: doc,
           getCardClass,
           getConfigName,
           renderCardDelta,
-          onOpen: (idx) => openModal(idx),
         });
-        grid.appendChild(card);
+        frag.appendChild(card);
+        cardEntries.push({ el: card, mission: m, searchText });
       }
+
+      if (frag !== grid) {
+        grid.appendChild(frag);
+      }
+    }
+
+    function renderGrid({ immediateCount = true } = {}) {
+      if (!data) return;
+      if (cardEntries.length === 0 && Array.isArray(data.missions) && data.missions.length > 0) {
+        buildGrid();
+      }
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+      for (const entry of cardEntries) {
+        const m = entry.mission;
+        let matches = matchesFilter(m, currentFilter);
+        if (matches && q && !entry.searchText.includes(q)) {
+          matches = false;
+        }
+        const shouldHide = !matches;
+        if (entry.el.hidden !== shouldHide) {
+          entry.el.hidden = shouldHide;
+        }
+        if (matches) visibleCount += 1;
+      }
+      updateShownCount(visibleCount, { immediate: immediateCount });
+    }
+
+    if (gridEl) {
+      gridEl.addEventListener('click', (event) => {
+        if (!data || !event || !event.target || typeof event.target.closest !== 'function') return;
+        const card = event.target.closest('.card');
+        if (!card || !gridEl.contains(card)) return;
+        const idx = Number(card.dataset.idx);
+        if (Number.isInteger(idx)) openModal(idx);
+      });
     }
 
     if (closeBtn) {
       closeBtn.onclick = () => {
+        const transcript = doc.getElementById('m-video-transcript');
+        if (transcript) transcript.open = false;
         if (modalEl && modalEl.open) modalEl.close();
       };
     }
@@ -261,6 +371,8 @@
     }
     if (modalEl) {
       modalEl.addEventListener('close', () => {
+        const transcript = doc.getElementById('m-video-transcript');
+        if (transcript) transcript.open = false;
         const modalCopyStatus = doc.getElementById('modal-copy-status');
         if (modalCopyStatus) {
           const prevTimer = copyStatusTimers.get(modalCopyStatus);
@@ -305,7 +417,9 @@
     return {
       setData(nextData) {
         data = nextData;
+        cardEntries = [];
       },
+      buildGrid,
       renderGrid,
       openModal,
       copyText,
@@ -318,6 +432,9 @@
     fmtMs,
     tagClass,
     defaultMatchesFilter,
+    defaultReplayCmd,
+    prefersReducedMotion,
+    renderTranscriptContent,
     ensureCommandRegionAttributes,
     buildMissionCard,
     initShowcase,
