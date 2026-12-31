@@ -488,7 +488,9 @@ try {
       console.error(`ABORT: Server replay divergence on ${row.id}!`, JSON.stringify(row.campNotice), JSON.stringify(row.campSt));
       break;
     }
-    await new Promise(r => setTimeout(r, 2500));
+    await prod.evaluate(`(async () => {
+      await window.__f40?.uploadPacer?.waitForCooldown?.();
+    })()`, 45000);
   }
 
   // Restore browser state cleanly before reading final localStorage snapshot
