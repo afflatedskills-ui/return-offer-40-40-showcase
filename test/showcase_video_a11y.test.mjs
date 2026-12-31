@@ -211,7 +211,12 @@ function loadPageVm(relPath, { buttonIds, initialActiveSrcId, extraIds = [], red
     console,
   };
 
-  vm.runInNewContext(match[1], sandbox, { filename: absPath });
+  const sharedPath = path.join(REPO_ROOT, 'docs/showcase-shared.js');
+  const sharedSource = fs.readFileSync(sharedPath, 'utf8');
+  const context = vm.createContext(sandbox);
+  vm.runInContext(sharedSource, context, { filename: sharedPath });
+  context.ShowcaseShared = win.ShowcaseShared || context.ShowcaseShared;
+  vm.runInContext(match[1], context, { filename: absPath });
 
   return {
     elements,
