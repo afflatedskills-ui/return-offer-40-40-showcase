@@ -1,0 +1,80 @@
+/* Shared responsive layout stylesheet for Return Offer 40/40 Showcase pages
+ * Ensures WCAG 2.2 SC 1.4.10 Reflow compliance (Technique C32) at 320px width
+ * and prevents card/header overflow at desktop widths without clipping content (Failure F102).
+ */
+
+:root {
+  --grid-min-kpi: 190px;
+  --grid-min-cmd: 290px;
+  --grid-min-card: 275px;
+  --grid-min-prog: 210px;
+  --grid-min-cols: 310px;
+  --grid-min-links: 215px;
+}
+
+/* Fluid CSS Grid templates (WCAG 2.2 Technique C32) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-kpi)), 1fr));
+}
+
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-cmd)), 1fr));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min-card)), 1fr));
+}
+
+.prog-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-prog)), 1fr));
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-cols)), 1fr));
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min-links)), 1fr));
+}
+
+/* Allow grid and flex items to shrink below intrinsic min-content width */
+.card,
+.card-top > div,
+.cmd-box,
+.cmd-box code,
+.modal-head > div,
+.prog-step,
+.subcard,
+.link-card {
+  min-width: 0;
+}
+
+/* Wrap long underscore-delimited mission names, IDs, links, and inline code without clipping */
+.m-title,
+.num,
+#m-title,
+.link-card,
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Keep badges and modal action buttons from collapsing */
+.tag,
+.modal-head .btn {
+  flex-shrink: 0;
+}
+
+/* Responsive search input sizing */
+input[type="search"] {
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  flex: 1 1 200px;
+}

@@ -88,7 +88,7 @@
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  border: 1px solid var(--border, #243047);
+  border: 1px solid var(--border-control, #64748b);
   background: var(--panel, #121722);
   color: var(--text, #e6edf7);
   transition: 0.15s ease;

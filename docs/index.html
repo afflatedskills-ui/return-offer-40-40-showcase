@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Return Offer — 40/40 Showcase (402,652 ms / 6:42.652 · full40_v6b)</title>
   <link rel="stylesheet" href="./shared/showcase-a11y.css" />
+  <link rel="stylesheet" href="./showcase-layout.css" />
+  <link rel="stylesheet" href="./styles/contrast-tokens.css" />
   <style>
     :root {
       --bg: #0b0e14;
@@ -28,8 +30,7 @@
       font-family: var(--sans);
       line-height: 1.5;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--accent); }
     .topbar {
       position: sticky; top: 0; z-index: 20;
       background: rgba(11,14,20,.88); backdrop-filter: blur(10px);
@@ -43,7 +44,7 @@
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a {
       padding: 5px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      border: 1px solid var(--border-control); background: var(--panel); color: var(--text);
       transition: .15s ease;
     }
     .nav a:hover { border-color: var(--accent); text-decoration: none; }
@@ -62,7 +63,6 @@
     h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; }
     .subtitle { margin: 0; color: var(--muted); max-width: 860px; }
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px; margin: 14px 0 18px;
     }
     .kpi {
@@ -78,12 +78,12 @@
     .btn {
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
       padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border-control); background: var(--panel-2); color: var(--text);
       transition: .15s ease;
     }
     .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
-    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .btn.primary:hover { background: #0369a1; }
+    .btn.primary { background: var(--primary-bg); border-color: var(--accent); color: var(--primary-fg); }
+    .btn.primary:hover { background: var(--primary-bg-hover); }
     .btn.active { background: rgba(56,189,248,.18); border-color: var(--accent); color: #7dd3fc; }
     .panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
@@ -95,8 +95,29 @@
       overflow: hidden; aspect-ratio: 16 / 9; width: 100%;
     }
     video { width: 100%; height: 100%; display: block; background: #000; }
+    .video-transcript {
+      margin-top: 10px; background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--text);
+    }
+    .video-transcript summary {
+      cursor: pointer; font-weight: 600; color: #bae6fd; list-style-position: outside;
+      margin-left: 14px; overflow-wrap: anywhere;
+    }
+    .video-transcript summary:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+    }
+    .transcript-body {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(36,48,71,.7);
+      color: var(--muted); display: flex; flex-direction: column; gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    .transcript-body p { margin: 0; color: var(--text); }
+    .transcript-body ul {
+      margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .transcript-body li strong { color: var(--text); }
     .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .cmd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; margin-top: 12px; }
+    .cmd-grid { gap: 10px; margin-top: 12px; }
     .cmd-box {
       background: #0a0f18; border: 1px solid var(--border); border-radius: 9px;
       padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -104,7 +125,7 @@
     .cmd-box code { font-family: var(--mono); font-size: 12px; color: #bae6fd; overflow-x: auto; white-space: nowrap; }
     .copy-btn {
       flex-shrink: 0; font-size: 11px; padding: 4px 9px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer;
+      border: 1px solid var(--border-control); background: var(--panel-2); color: var(--text); cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--accent); }
     .copy-btn.copied { border-color: var(--accent-2); color: #86efac; }
@@ -115,19 +136,20 @@
     }
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     input[type="search"] {
-      background: var(--panel); border: 1px solid var(--border); color: var(--text);
-      border-radius: 9px; padding: 8px 12px; font-size: 13px; min-width: 240px;
+      background: var(--panel); border: 1px solid var(--border-control); color: var(--text);
+      border-radius: 9px; padding: 8px 12px; font-size: 13px;
     }
-    input[type="search"]:focus { outline: none; border-color: var(--accent); }
+    input[type="search"]:focus { border-color: var(--accent); }
+    input[type="search"]:focus:not(:focus-visible) { outline: none; }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 12px;
     }
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border-control); border-radius: 12px;
       padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer;
       transition: .15s ease;
     }
+    .card[hidden] { display: none; }
     .card.improved { border-color: rgba(34,197,94,.4); }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); background: var(--panel-2); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -147,17 +169,17 @@
     .delta-good { color: #86efac; font-weight: 600; }
     .delta-eq { color: var(--muted); }
     .delta-slow { color: #fca5a5; }
-    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .links-grid { gap: 10px; }
     .link-card {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
+      background: var(--panel-2); border: 1px solid var(--border-control); border-radius: 10px;
       padding: 12px; display: block; color: var(--text);
     }
     .link-card:hover { border-color: var(--accent); text-decoration: none; }
     .link-card strong { display: block; font-size: 13px; color: var(--accent); }
     .link-card span { font-size: 12px; color: var(--muted); }
     dialog {
-      width: min(920px, 94vw); background: var(--panel); color: var(--text);
-      border: 1px solid var(--border); border-radius: 14px; padding: 0; overflow: hidden;
+      width: min(920px, 94vw); max-height: 92vh; background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 0; overflow-y: auto;
     }
     dialog::backdrop { background: rgba(3,6,12,.82); backdrop-filter: blur(4px); }
     .modal-head {
@@ -243,8 +265,12 @@
         </div>
       </div>
       <div class="video-wrap">
-        <video id="main-video" controls preload="none" playsinline></video>
+        <video id="main-video" controls preload="none" playsinline aria-label="Return Offer 40/40 Web Active Cut — silent 30 fps gameplay video" aria-describedby="main-video-transcript-summary"></video>
       </div>
+      <details class="video-transcript" id="main-video-transcript">
+        <summary id="main-video-transcript-summary">Text alternative (silent video): Full 40/40 gameplay run summary</summary>
+        <div class="transcript-body" id="main-video-transcript-body"></div>
+      </details>
       <div class="note">
         Streaming directly from GitHub Release <code>v6b-402652</code>. Switch to <strong>Web Active Cut</strong> for faster streaming, download the lossless-quality 445 MiB / 843 MiB MP4s, or click any individual mission card below for instant inline playback.
       </div>
@@ -310,8 +336,12 @@
     </div>
     <div class="modal-body">
       <div class="video-wrap">
-        <video id="m-video" controls autoplay playsinline preload="metadata"></video>
+        <video id="m-video" controls playsinline preload="metadata" aria-label="Mission gameplay clip — silent 30 fps video" aria-describedby="m-video-transcript-summary"></video>
       </div>
+      <details class="video-transcript" id="m-video-transcript">
+        <summary id="m-video-transcript-summary">Text alternative (silent clip): Mission gameplay summary</summary>
+        <div class="transcript-body" id="m-video-transcript-body"></div>
+      </details>
       <div class="modal-meta" id="m-meta"></div>
       <div class="cmd-box">
         <code id="m-cmd"></code>
@@ -329,6 +359,7 @@
   <script src="./shared/showcase-a11y.js"></script>
   <script>
     let DATA = null;
+    let cardEntries = [];
     let currentFilter = 'all';
     let currentIdx = 0;
     let shownCountTimer = null;
@@ -415,30 +446,30 @@
       btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
     });
 
-    function renderGrid({ immediateCount = true } = {}) {
-      if (!DATA) return;
-      const q = document.getElementById('search').value.trim().toLowerCase();
+    function buildGrid() {
       const grid = document.getElementById('grid');
+      if (!DATA || !grid) return;
       grid.innerHTML = '';
-      const filtered = DATA.missions.filter(m => {
-        if (currentFilter === 'story' && !m.isStory) return false;
-        if (currentFilter === 'side_job' && m.category !== 'side_job') return false;
-        if (currentFilter === 'timed_run' && m.category !== 'timed_run') return false;
-        if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) return false;
-        if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) return false;
-        if (!q) return true;
-        return `${m.num} ${m.id} ${m.name} ${missionConfigName(m)} ${m.sourceFile} ${m.kindLabel}`.toLowerCase().includes(q);
-      });
-      updateShownCount(filtered.length, { immediate: immediateCount });
-      for (const m of filtered) {
+      cardEntries = [];
+      const frag = typeof document.createDocumentFragment === 'function'
+        ? document.createDocumentFragment()
+        : grid;
+      for (const m of DATA.missions) {
+        const cfgName = missionConfigName(m);
+        const searchText = `${m.num} ${m.id} ${m.name} ${cfgName} ${m.sourceFile} ${m.kindLabel}`.toLowerCase();
         const [tc, tl] = tagClass(m);
+        const activeMsText = m.activeMs.toLocaleString();
+        const durationText = m.durationSec.toFixed(2);
+        const clipSizeText = m.clipSizeMB.toFixed(2);
         const d1Html = m.deltaVsV1Ms < 0
           ? `<span class="delta-good">${m.deltaVsV1Ms} ms vs v1</span>`
           : m.deltaVsV1Ms === 0 ? `<span class="delta-eq">0 ms vs v1</span>`
           : `<span class="delta-slow">+${m.deltaVsV1Ms} ms vs v1</span>`;
         const d5Badge = m.deltaVsV5Ms < 0 ? ` <span class="delta-good">(${m.deltaVsV5Ms} vs v5)</span>` : '';
+        const deltaHtml = `${d1Html}${d5Badge}`;
         const el = document.createElement('div');
         el.className = 'card' + (m.deltaVsV1Ms < 0 ? ' improved' : '');
+        el.dataset.idx = String(m.num - 1);
         el.innerHTML = `
           <div class="card-top">
             <div>
@@ -448,29 +479,125 @@
             <span class="tag ${tc}">${tl}</span>
           </div>
           <div class="stats">
-            <div><span>active</span> ${m.activeMs.toLocaleString()} ms</div>
+            <div><span>active</span> ${activeMsText} ms</div>
             <div><span>frames</span> ${m.activeCapturedFrames}</div>
             <div><span>err</span> ${m.errors}</div>
           </div>
-          <div class="cfg" title="${missionConfigName(m)} (${m.sourceFile})">cfg: ${missionConfigName(m)}</div>
+          <div class="cfg" title="${cfgName} (${m.sourceFile})">cfg: ${cfgName}</div>
           <div class="card-foot">
-            <span>${m.durationSec.toFixed(2)}s · ${m.clipSizeMB.toFixed(2)} MB</span>
-            <span>${d1Html}${d5Badge}</span>
+            <span>${durationText}s · ${clipSizeText} MB</span>
+            <span>${deltaHtml}</span>
           </div>
         `;
-        el.addEventListener('click', () => openModal(m.num - 1));
-        grid.appendChild(el);
+        frag.appendChild(el);
+        cardEntries.push({ el, mission: m, searchText });
       }
+      if (frag !== grid) {
+        grid.appendChild(frag);
+      }
+    }
+
+    function renderGrid({ immediateCount = true } = {}) {
+      if (!DATA) return;
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      let visibleCount = 0;
+      for (const entry of cardEntries) {
+        const m = entry.mission;
+        let matches = true;
+        if (currentFilter === 'story' && !m.isStory) matches = false;
+        else if (currentFilter === 'side_job' && m.category !== 'side_job') matches = false;
+        else if (currentFilter === 'timed_run' && m.category !== 'timed_run') matches = false;
+        else if (currentFilter === 'improved_v1' && !(m.deltaVsV1Ms < 0)) matches = false;
+        else if (currentFilter === 'improved_v5' && !(m.deltaVsV5Ms < 0)) matches = false;
+        else if (q && !entry.searchText.includes(q)) matches = false;
+        const shouldHide = !matches;
+        if (entry.el.hidden !== shouldHide) {
+          entry.el.hidden = shouldHide;
+        }
+        if (matches) visibleCount += 1;
+      }
+      updateShownCount(visibleCount, { immediate: immediateCount });
+    }
+
+    function prefersReducedMotion() {
+      return Boolean(
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    }
+
+    function renderTranscriptContent(container, overviewText, items) {
+      if (!container) return;
+      container.innerHTML = '';
+      const p = document.createElement('p');
+      p.textContent = overviewText;
+      container.appendChild(p);
+      if (items && items.length) {
+        const ul = document.createElement('ul');
+        for (const [label, value] of items) {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = `${label}: `;
+          li.appendChild(strong);
+          if (typeof document.createTextNode === 'function') {
+            li.appendChild(document.createTextNode(String(value)));
+          } else {
+            const span = document.createElement('span');
+            span.textContent = String(value);
+            li.appendChild(span);
+          }
+          ul.appendChild(li);
+        }
+        container.appendChild(ul);
+      }
+    }
+
+    function getRunSummaryStats() {
+      const run = (DATA && DATA.showcaseRun) || {};
+      const missions = (DATA && DATA.missions) || [];
+      const storyCount = run.storyCount ?? missions.filter(m => m.isStory).length;
+      const sideCount = run.sideCount ?? missions.filter(m => !m.isStory).length;
+      const activeMs = run.activeMs ?? missions.reduce((sum, m) => sum + (m.activeMs || 0), 0);
+      const activeFrames = run.activeFrames ?? missions.reduce((sum, m) => sum + (m.activeCapturedFrames || 0), 0);
+      const fullFrames = run.fullFrames ?? 45669;
+      const errors = run.errors ?? missions.reduce((sum, m) => sum + (m.errors || 0), 0);
+      const score = run.score ?? 69909982872;
+      const bonus = run.bonus ?? 1236399;
+      return { storyCount, sideCount, totalMissions: storyCount + sideCount, activeMs, activeFrames, fullFrames, errors, score, bonus };
     }
 
     function openModal(idx) {
       currentIdx = (idx + DATA.missions.length) % DATA.missions.length;
       const m = DATA.missions[currentIdx];
-      document.getElementById('m-num').textContent = `#${String(m.num).padStart(2,'0')} · ${m.id} · ${m.kindLabel}`;
+      const numLabel = `#${String(m.num).padStart(2,'0')}`;
+      const cfgName = missionConfigName(m);
+      document.getElementById('m-num').textContent = `${numLabel} · ${m.id} · ${m.kindLabel}`;
       document.getElementById('m-title').textContent = m.name;
       const v = document.getElementById('m-video');
+      v.pause();
+      v.setAttribute('aria-label', `Mission ${numLabel} ${m.id} (${m.name}) — ${m.kindLabel} silent gameplay clip`);
       v.src = m.clip;
       v.currentTime = 0;
+
+      const summaryEl = document.getElementById('m-video-transcript-summary');
+      const bodyEl = document.getElementById('m-video-transcript-body');
+      if (summaryEl) {
+        summaryEl.textContent = `Text alternative (silent clip): Mission ${numLabel} ${m.id} — ${m.kindLabel}, ${m.durationSec.toFixed(2)}s (${m.activeMs.toLocaleString()} ms active, ${m.errors} errors).`;
+      }
+      const overview = (
+        `Silent 30 fps prerecorded gameplay clip for Mission ${numLabel} (${m.id}), categorized as ${m.kindLabel}. ` +
+        `Automated controller "${cfgName}" completes the mission in ${fmtMs(m.activeMs)} across ${m.activeCapturedFrames} captured frames (${m.durationSec.toFixed(2)}s clip duration) with ${m.errors} errors.`
+      );
+      renderTranscriptContent(bodyEl, overview, [
+        ['Mission', `${numLabel} · ${m.id} (${m.kindLabel})`],
+        ['Active time', fmtMs(m.activeMs)],
+        ['Clip duration', `${m.durationSec.toFixed(2)}s (${m.activeCapturedFrames} frames @ 30 fps)`],
+        ['Errors', String(m.errors)],
+        ['Controller config', cfgName],
+        ['Source file', m.sourceFile],
+      ]);
+
       document.getElementById('m-meta').innerHTML = `
         <span>Active: <strong>${fmtMs(m.activeMs)}</strong></span>
         <span>Frames: <strong>${m.activeCapturedFrames} @ 30fps</strong></span>
@@ -483,15 +610,28 @@
       document.getElementById('m-cmd').textContent = replayCmd;
       document.getElementById('m-copy').onclick = (e) => copyText(replayCmd, e.currentTarget);
       document.getElementById('m-dl').href = m.clip;
-      document.getElementById('clip-modal').showModal();
+      const modal = document.getElementById('clip-modal');
+      if (!modal.open) modal.showModal();
+      if (!prefersReducedMotion() && typeof v.play === 'function') {
+        try {
+          const playPromise = v.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        } catch {}
+      }
     }
 
     document.getElementById('m-close').onclick = () => {
+      const transcript = document.getElementById('m-video-transcript');
+      if (transcript) transcript.open = false;
       document.getElementById('clip-modal').close();
     };
     document.getElementById('m-prev').onclick = () => openModal(currentIdx - 1);
     document.getElementById('m-next').onclick = () => openModal(currentIdx + 1);
     document.getElementById('clip-modal').addEventListener('close', () => {
+      const transcript = document.getElementById('m-video-transcript');
+      if (transcript) transcript.open = false;
       const modalCopyStatus = document.getElementById('modal-copy-status');
       if (modalCopyStatus) {
         const prevTimer = copyStatusTimers.get(modalCopyStatus);
@@ -523,6 +663,16 @@
       });
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
+    const gridEl = document.getElementById('grid');
+    if (gridEl) {
+      gridEl.addEventListener('click', (event) => {
+        if (!DATA || !event || !event.target || typeof event.target.closest !== 'function') return;
+        const card = event.target.closest('.card');
+        if (!card || !gridEl.contains(card)) return;
+        const idx = Number(card.dataset.idx);
+        if (Number.isInteger(idx)) openModal(idx);
+      });
+    }
 
     let currentMainVideoMode = null;
     function setMainVideo(mode) {
@@ -552,6 +702,71 @@
         return;
       }
       currentMainVideoMode = mode;
+      const summaryEl = document.getElementById('main-video-transcript-summary');
+      const bodyEl = document.getElementById('main-video-transcript-body');
+      const stats = getRunSummaryStats();
+      const minutes = Math.floor(stats.activeMs / 60000);
+      const remSec = ((stats.activeMs % 60000) / 1000).toFixed(3);
+      const activeTimeFormatted = `${stats.activeMs.toLocaleString()} ms (${minutes}m ${remSec}s)`;
+
+      if (mode === 'web') {
+        v.setAttribute(
+          'aria-label',
+          `Return Offer ${stats.totalMissions}/${stats.totalMissions} Web Active Cut — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.errors} errors)`
+        );
+        if (summaryEl) {
+          summaryEl.textContent = `Text alternative (silent video): Web Active Cut — all ${stats.totalMissions} missions (${stats.storyCount} Story, ${stats.sideCount} Side), ${stats.activeMs.toLocaleString()} ms active time, ${stats.activeFrames.toLocaleString()} frames at 30 fps, ${stats.errors} errors.`;
+        }
+        renderTranscriptContent(
+          bodyEl,
+          `Silent (no-audio) 30 fps web-optimized screen recording of the active gameplay cut from the single-session ${stats.totalMissions}/${stats.totalMissions} Return Offer completion on returnoffergame.com. Menu transitions and between-mission loading screens are edited out so each mission plays back-to-back.`,
+          [
+            ['Scope', `Web Active Cut (${stats.storyCount} Story missions + ${stats.sideCount} Side Jobs / Timed Runs = ${stats.totalMissions} total)`],
+            ['Active time', activeTimeFormatted],
+            ['Frame count', `${stats.activeFrames.toLocaleString()} active gameplay frames @ 30 fps`],
+            ['Errors', `${stats.errors} errors`],
+            ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
+          ]
+        );
+      } else if (mode === 'active') {
+        v.setAttribute(
+          'aria-label',
+          `Return Offer ${stats.totalMissions}/${stats.totalMissions} Full Active Cut — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.errors} errors)`
+        );
+        if (summaryEl) {
+          summaryEl.textContent = `Text alternative (silent video): Full Active Cut — all ${stats.totalMissions} missions (${stats.storyCount} Story, ${stats.sideCount} Side), ${stats.activeMs.toLocaleString()} ms active time, ${stats.activeFrames.toLocaleString()} frames at 30 fps, ${stats.errors} errors.`;
+        }
+        renderTranscriptContent(
+          bodyEl,
+          `Silent (no-audio) 30 fps lossless-quality screen recording of the active gameplay cut from the single-session ${stats.totalMissions}/${stats.totalMissions} Return Offer completion on returnoffergame.com. Menu transitions and between-mission loading screens are edited out so each mission plays back-to-back.`,
+          [
+            ['Scope', `Full Active Cut (${stats.storyCount} Story missions + ${stats.sideCount} Side Jobs / Timed Runs = ${stats.totalMissions} total)`],
+            ['Active time', activeTimeFormatted],
+            ['Frame count', `${stats.activeFrames.toLocaleString()} active gameplay frames @ 30 fps`],
+            ['Errors', `${stats.errors} errors`],
+            ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
+          ]
+        );
+      } else {
+        v.setAttribute(
+          'aria-label',
+          `Return Offer ${stats.totalMissions}/${stats.totalMissions} Uncut Full Run — silent 30 fps gameplay video (${stats.activeMs.toLocaleString()} ms active time, ${stats.fullFrames.toLocaleString()} frames, ${stats.errors} errors)`
+        );
+        if (summaryEl) {
+          summaryEl.textContent = `Text alternative (silent video): Uncut Full ${stats.totalMissions}/${stats.totalMissions} Run — all ${stats.totalMissions} missions (${stats.storyCount} Story, ${stats.sideCount} Side), ${stats.activeMs.toLocaleString()} ms active time, ${stats.fullFrames.toLocaleString()} uncut frames at 30 fps, ${stats.errors} errors.`;
+        }
+        renderTranscriptContent(
+          bodyEl,
+          `Silent (no-audio) 30 fps uncut single-session screen recording of the complete ${stats.totalMissions}/${stats.totalMissions} Return Offer run on returnoffergame.com, preserving all mission transitions, campaign navigation, and final score verification screens.`,
+          [
+            ['Scope', `Uncut Full ${stats.totalMissions}/${stats.totalMissions} Run (${stats.storyCount} Story missions + ${stats.sideCount} Side Jobs / Timed Runs = ${stats.totalMissions} total)`],
+            ['Active time', activeTimeFormatted],
+            ['Frame count', `${stats.fullFrames.toLocaleString()} uncut frames (${stats.activeFrames.toLocaleString()} active gameplay frames) @ 30 fps`],
+            ['Errors', `${stats.errors} errors`],
+            ['Final verified score', `${stats.score.toLocaleString()} (Bonus: ${stats.bonus.toLocaleString()})`],
+          ]
+        );
+      }
       v.pause();
       v.src = nextUrl;
     }
@@ -568,6 +783,7 @@
         document.getElementById('btn-release').href = `${d.repoUrl}/releases/tag/${d.releaseTag}`;
         document.getElementById('btn-repo').href = d.repoUrl;
         setMainVideo('web');
+        buildGrid();
         renderGrid();
       });
   </script>

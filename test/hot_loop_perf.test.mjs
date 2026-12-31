@@ -55,8 +55,7 @@ test('REGRESSION: all five runners mutate preallocated pad.buttons in place insi
 test('REGRESSION: smoothPinned, twin-peaks-drift smoothing, and evalSpline use double-buffering and monotonic cursor', () => {
   const files = [
     'prod/mission_runner.mjs',
-    'v5/run_full_40_v5_9224.mjs',
-    'v6b/run_full_40_v6b_9224.mjs',
+    'v6b/mission_runner_v6.mjs',
   ];
 
   for (const rel of files) {
