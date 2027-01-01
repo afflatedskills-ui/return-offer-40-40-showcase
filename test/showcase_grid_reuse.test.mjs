@@ -216,7 +216,12 @@ function loadIndexVm() {
     console,
   };
 
-  vm.runInNewContext(match[1], sandbox, { filename: absPath });
+  const sharedPath = path.join(REPO_ROOT, 'docs/showcase-shared.js');
+  const sharedSource = fs.readFileSync(sharedPath, 'utf8');
+  const context = vm.createContext(sandbox);
+  sandbox.window = context;
+  vm.runInContext(sharedSource, context, { filename: sharedPath });
+  vm.runInContext(match[1], context, { filename: absPath });
 
   return {
     html,
