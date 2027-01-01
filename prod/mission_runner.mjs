@@ -1235,14 +1235,18 @@ export async function runMission(id, category, cfg) {
     };
     const smoothPinned = (basePts, iters, pinGates, maxDist) => {
       let pts = basePts.map(p => ({ ...p }));
+      if (iters <= 0 || pts.length === 0) return pts;
+      let nxt = basePts.map(p => ({ ...p }));
       const pins = pinGates.map(gt => {
         let bi = 0, bd = Infinity;
         pts.forEach((p, i) => { const d = Math.hypot(p.x - gt[0], p.z - gt[1]); if (d < bd) { bd = d; bi = i; } });
         return { idx: bi, x: gt[0], z: gt[1] };
       });
+      const last = pts.length - 1;
       for (let it = 0; it < iters; it++) {
-        const nxt = pts.map(p => ({ ...p }));
-        for (let i = 1; i < pts.length - 1; i++) {
+        nxt[0].x = pts[0].x; nxt[0].z = pts[0].z;
+        nxt[last].x = pts[last].x; nxt[last].z = pts[last].z;
+        for (let i = 1; i < last; i++) {
           nxt[i].x = 0.25 * pts[i - 1].x + 0.5 * pts[i].x + 0.25 * pts[i + 1].x;
           nxt[i].z = 0.25 * pts[i - 1].z + 0.5 * pts[i].z + 0.25 * pts[i + 1].z;
         }
@@ -1251,7 +1255,7 @@ export async function runMission(id, category, cfg) {
           const dx = p.x - pin.x, dz = p.z - pin.z, d = Math.hypot(dx, dz);
           if (d > maxDist) { p.x = pin.x + dx / d * maxDist; p.z = pin.z + dz / d * maxDist; }
         }
-        pts = nxt;
+        const tmp = pts; pts = nxt; nxt = tmp;
       }
       return pts;
     };
@@ -1345,15 +1349,23 @@ export async function runMission(id, category, cfg) {
       await stepAssign(m, [], [], { side, accelerate: 1 }, 0, 0, true);
     }
   } else if (id === 'twin-peaks-drift') {
+    let splineCursor = 0;
+    let splineKf = null;
     const evalSpline = (kf, kd, f) => {
       if (!kf || !kd) return 0;
       const n = kf.length;
+      if (n === 0) return 0;
       if (f <= kf[0]) return kd[0];
       if (f >= kf[n - 1]) return kd[n - 1];
-      for (let i = 0; i < n - 1; i++) {
-        const f0 = kf[i], f1 = kf[i + 1];
-        if (f >= f0 && f <= f1) return kd[i] + (kd[i + 1] - kd[i]) * (f - f0) / (f1 - f0);
+      if (kf !== splineKf || splineCursor >= n - 1 || f < kf[splineCursor]) {
+        splineKf = kf;
+        splineCursor = 0;
       }
+      while (splineCursor < n - 2 && kf[splineCursor + 1] < f) {
+        splineCursor++;
+      }
+      const f0 = kf[splineCursor], f1 = kf[splineCursor + 1];
+      if (f >= f0 && f <= f1) return kd[splineCursor] + (kd[splineCursor + 1] - kd[splineCursor]) * (f - f0) / (f1 - f0);
       return 0;
     };
     const resample = (raw) => {
@@ -1426,22 +1438,27 @@ export async function runMission(id, category, cfg) {
       pts.forEach((p, i) => { const d = Math.hypot(p.x - gx, p.z - gz); if (d < bd) { bd = d; bi = i; } });
       return { idx: bi, gx, gz, tx, tz, latUsed: +lat.toFixed(2), maxD };
     });
-    for (let it = 0; it < cfg.iters; it++) {
-      const nxt = pts.map(p => ({ ...p }));
-      for (let i = 1; i < pts.length - 1; i++) {
-        nxt[i].x = 0.25 * pts[i - 1].x + 0.5 * pts[i].x + 0.25 * pts[i + 1].x;
-        nxt[i].z = 0.25 * pts[i - 1].z + 0.5 * pts[i].z + 0.25 * pts[i + 1].z;
-      }
-      for (const pin of pins) {
-        const p = nxt[pin.idx];
-        if (pin.latUsed !== 0 && it >= cfg.iters - 60) {
-          p.x = p.x * 0.65 + pin.tx * 0.35;
-          p.z = p.z * 0.65 + pin.tz * 0.35;
+    if (cfg.iters > 0 && pts.length > 0) {
+      let nxt = baseTwin.map(p => ({ ...p }));
+      const last = pts.length - 1;
+      for (let it = 0; it < cfg.iters; it++) {
+        nxt[0].x = pts[0].x; nxt[0].z = pts[0].z;
+        nxt[last].x = pts[last].x; nxt[last].z = pts[last].z;
+        for (let i = 1; i < last; i++) {
+          nxt[i].x = 0.25 * pts[i - 1].x + 0.5 * pts[i].x + 0.25 * pts[i + 1].x;
+          nxt[i].z = 0.25 * pts[i - 1].z + 0.5 * pts[i].z + 0.25 * pts[i + 1].z;
         }
-        const dx = p.x - pin.gx, dz = p.z - pin.gz, d = Math.hypot(dx, dz);
-        if (d > pin.maxD) { p.x = pin.gx + dx / d * pin.maxD; p.z = pin.gz + dz / d * pin.maxD; }
+        for (const pin of pins) {
+          const p = nxt[pin.idx];
+          if (pin.latUsed !== 0 && it >= cfg.iters - 60) {
+            p.x = p.x * 0.65 + pin.tx * 0.35;
+            p.z = p.z * 0.65 + pin.tz * 0.35;
+          }
+          const dx = p.x - pin.gx, dz = p.z - pin.gz, d = Math.hypot(dx, dz);
+          if (d > pin.maxD) { p.x = pin.gx + dx / d * pin.maxD; p.z = pin.gz + dz / d * pin.maxD; }
+        }
+        const tmp = pts; pts = nxt; nxt = tmp;
       }
-      pts = nxt;
     }
     let prog = 0, driveF = 0;
     for (let f = 0; f < 4040 && m.status !== 'done' && m.status !== 'failed' && !m.settled; f++) {
