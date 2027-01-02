@@ -144,3 +144,16 @@
   outline-offset: 4px;
   border-radius: 6px;
 }
+
+/* Visible focus outlines for keyboard-scrollable command and table regions (WCAG 2.2 SC 2.4.7 / C15) */
+.cmd-box code:focus-visible,
+#m-cmd:focus-visible,
+.table-wrap:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8);
+  outline-offset: 2px;
+}
+
+.cmd-box code:focus-visible,
+#m-cmd:focus-visible {
+  border-radius: 4px;
+}

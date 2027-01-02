@@ -50,11 +50,16 @@ test('shared accessibility CSS and JS assets exist and define expected contracts
   assert.match(css, /\.sr-only\b/);
   assert.match(css, /\.panel-head\b/);
   assert.match(css, /#m-title\b/);
+  assert.match(
+    css,
+    /\.cmd-box code:focus-visible,\s*#m-cmd:focus-visible,\s*\.table-wrap:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent,\s*#38bdf8\);[^}]*outline-offset:\s*2px;/s
+  );
 
   const js = fs.readFileSync(jsPath, 'utf8');
   assert.match(js, /syncPressedGroup/);
   assert.match(js, /syncCurrentNav/);
   assert.match(js, /ensureDialogLabel/);
+  assert.match(js, /syncScrollableRegions/);
 });
 
 for (const page of PAGES) {
@@ -122,6 +127,26 @@ for (const page of PAGES) {
       assert.doesNotMatch(html, /<strong\b[^>]*id="m-title"/);
       assert.match(html, /id="copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
       assert.match(html, /id="modal-copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+
+      // Every .cmd-box code element has tabindex="0", role="region", and a distinct aria-label
+      const cmdBoxMatches = Array.from(html.matchAll(/<div class="cmd-box">\s*(<code\b[^>]*>)/g));
+      assert.ok(cmdBoxMatches.length >= 3, `${page.name} must contain page-level and modal .cmd-box code elements`);
+      const cmdLabels = new Set();
+      for (const [, codeTag] of cmdBoxMatches) {
+        assert.match(codeTag, /\btabindex="0"/, `${page.name} .cmd-box code missing tabindex="0": ${codeTag}`);
+        assert.match(codeTag, /\brole="region"/, `${page.name} .cmd-box code missing role="region": ${codeTag}`);
+        const labelMatch = codeTag.match(/\baria-label="([^"]+)"/);
+        assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} .cmd-box code missing aria-label: ${codeTag}`);
+        cmdLabels.add(labelMatch[1].trim());
+      }
+      assert.equal(cmdLabels.size, cmdBoxMatches.length, `${page.name} .cmd-box code aria-labels must be distinct`);
+    } else {
+      // Archive v5 comparison table wrapper has tabindex="0", role="region", and descriptive aria-label
+      const tableWrapMatch = html.match(/<div\b[^>]*class="table-wrap"[^>]*>/);
+      assert.ok(tableWrapMatch, `${page.name} must contain <div class="table-wrap">`);
+      assert.match(tableWrapMatch[0], /\btabindex="0"/);
+      assert.match(tableWrapMatch[0], /\brole="region"/);
+      assert.match(tableWrapMatch[0], /\baria-label="[^"]+"/);
     }
   });
 }
@@ -250,4 +275,100 @@ test('docs/shared/showcase-a11y.js synchronizes aria-pressed, aria-current, and 
   skipLink.click();
   assert.equal(mainEl.getAttribute('tabindex'), '-1');
   assert.equal(mainEl.focused, true);
+});
+
+test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on overflow and responds to resize', () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  function makeScrollableElement(tag, attrs = {}, classes = [], dims = { scrollWidth: 160, clientWidth: 160 }) {
+    const classSet = new Set(classes);
+    const attrMap = new Map(Object.entries(attrs));
+    return {
+      id: attrs.id || '',
+      tagName: tag.toUpperCase(),
+      scrollWidth: dims.scrollWidth,
+      clientWidth: dims.clientWidth,
+      classList: {
+        contains: (c) => classSet.has(c),
+        add: (c) => classSet.add(c),
+        remove: (c) => classSet.delete(c),
+      },
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      removeAttribute: (k) => attrMap.delete(k),
+      hasAttribute: (k) => attrMap.has(k),
+    };
+  }
+
+  const staticCmd = makeScrollableElement(
+    'code',
+    { tabindex: '0', role: 'region', 'aria-label': 'Full 40/40 v6b runner CLI command' },
+    [],
+    { scrollWidth: 240, clientWidth: 160 }
+  );
+  const dynamicCmd = makeScrollableElement('code', {}, [], { scrollWidth: 280, clientWidth: 160 });
+  const nonOverflowTable = makeScrollableElement('div', {}, ['table-wrap'], { scrollWidth: 600, clientWidth: 800 });
+
+  let resizeHandler = null;
+  const mockDocument = {
+    readyState: 'complete',
+    documentElement: {},
+    querySelectorAll: (sel) => {
+      if (sel === '.cmd-box code, .table-wrap') return [staticCmd, dynamicCmd, nonOverflowTable];
+      return [];
+    },
+    querySelector: () => null,
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/' },
+    URL,
+    WeakSet,
+    WeakMap,
+    addEventListener: (type, fn) => {
+      if (type === 'resize') resizeHandler = fn;
+    },
+  };
+  sandbox.window = sandbox;
+
+  vm.runInNewContext(jsSource, sandbox);
+
+  assert.equal(typeof sandbox.ShowcaseA11y.syncScrollableRegions, 'function');
+
+  // Static overflowing element preserves its descriptive aria-label
+  assert.equal(staticCmd.getAttribute('tabindex'), '0');
+  assert.equal(staticCmd.getAttribute('role'), 'region');
+  assert.equal(staticCmd.getAttribute('aria-label'), 'Full 40/40 v6b runner CLI command');
+
+  // Dynamic overflowing element receives tabindex, role, and fallback aria-label
+  assert.equal(dynamicCmd.getAttribute('tabindex'), '0');
+  assert.equal(dynamicCmd.getAttribute('role'), 'region');
+  assert.ok(dynamicCmd.getAttribute('aria-label'));
+
+  // Non-overflowing dynamic element does not get an unnecessary tab stop
+  assert.equal(nonOverflowTable.getAttribute('tabindex'), null);
+  assert.equal(nonOverflowTable.getAttribute('role'), null);
+
+  // Simulate viewport narrowing so table overflows, and widening so dynamicCmd no longer overflows
+  assert.equal(typeof resizeHandler, 'function', 'resize fallback listener must be registered when ResizeObserver is absent');
+  nonOverflowTable.clientWidth = 236;
+  nonOverflowTable.scrollWidth = 1016;
+  dynamicCmd.clientWidth = 400;
+  staticCmd.clientWidth = 400;
+  resizeHandler();
+
+  assert.equal(nonOverflowTable.getAttribute('tabindex'), '0');
+  assert.equal(nonOverflowTable.getAttribute('role'), 'region');
+  assert.equal(nonOverflowTable.getAttribute('aria-label'), 'Scrollable data table');
+
+  // Dynamic attributes are removed when overflow resolves; static attributes remain intact
+  assert.equal(dynamicCmd.getAttribute('tabindex'), null);
+  assert.equal(dynamicCmd.getAttribute('role'), null);
+  assert.equal(staticCmd.getAttribute('tabindex'), '0');
+  assert.equal(staticCmd.getAttribute('role'), 'region');
+  assert.equal(staticCmd.getAttribute('aria-label'), 'Full 40/40 v6b runner CLI command');
 });
