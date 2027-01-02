@@ -53,6 +53,7 @@ test('shared accessibility CSS and JS assets exist and define expected contracts
   assert.match(
     css,
     /\.cmd-box code:focus-visible,\s*#m-cmd:focus-visible,\s*\.table-wrap:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent,\s*#38bdf8\);[^}]*outline-offset:\s*2px;/s
+  );
   assert.match(css, /--site-header-height:\s*72px/);
   assert.match(css, /--focus-scroll-clearance:\s*16px/);
   assert.match(
