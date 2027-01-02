@@ -4,6 +4,9 @@
 
   const boundButtons = new WeakSet();
   const boundSkipLinks = new WeakSet();
+  const observedHeaders = new WeakSet();
+  const boundResizeTargets = new WeakSet();
+  const boundFontDocs = new WeakSet();
 
   function toElementList(selectorOrElements, root) {
     const scope = root || global.document;
@@ -172,6 +175,71 @@
       .filter(Boolean);
   }
 
+  function syncHeaderScrollPadding(root) {
+    const doc = root || global.document;
+    if (!doc || typeof doc.querySelector !== 'function') return null;
+
+    const docEl = doc.documentElement || (global.document ? global.document.documentElement : null);
+    if (!docEl || !docEl.style || typeof docEl.style.setProperty !== 'function') return null;
+
+    const header = doc.querySelector('.site-header');
+    if (!header) return null;
+
+    if (typeof global.getComputedStyle !== 'function') return null;
+    const computed = global.getComputedStyle(header);
+    const position = computed ? computed.position : '';
+
+    if (position === 'sticky' || position === 'fixed') {
+      const rect = typeof header.getBoundingClientRect === 'function' ? header.getBoundingClientRect() : null;
+      const rawHeight = rect && typeof rect.height === 'number' ? rect.height : NaN;
+      if (!Number.isFinite(rawHeight)) return null;
+      const heightPx = `${Math.max(0, Math.ceil(rawHeight))}px`;
+      docEl.style.setProperty('--site-header-height', heightPx);
+      return heightPx;
+    }
+
+    docEl.style.setProperty('--site-header-height', '0px');
+    return '0px';
+  }
+
+  function observeHeaderScrollPadding(root) {
+    const doc = root || global.document;
+    if (!doc || typeof doc.querySelector !== 'function') return;
+
+    const header = doc.querySelector('.site-header');
+    if (header && !observedHeaders.has(header) && typeof global.ResizeObserver === 'function') {
+      observedHeaders.add(header);
+      const observer = new global.ResizeObserver(() => {
+        syncHeaderScrollPadding(doc);
+      });
+      if (observer && typeof observer.observe === 'function') {
+        observer.observe(header);
+      }
+    }
+
+    if (typeof global.addEventListener === 'function' && !boundResizeTargets.has(global)) {
+      boundResizeTargets.add(global);
+      global.addEventListener('resize', () => {
+        syncHeaderScrollPadding(doc);
+      });
+    }
+
+    if (
+      doc.fonts &&
+      doc.fonts.ready &&
+      typeof doc.fonts.ready.then === 'function' &&
+      !boundFontDocs.has(doc)
+    ) {
+      boundFontDocs.add(doc);
+      doc.fonts.ready.then(
+        () => {
+          syncHeaderScrollPadding(doc);
+        },
+        () => {}
+      );
+    }
+  }
+
   function init(root) {
     const doc = root || global.document;
     if (!doc) return;
@@ -181,6 +249,8 @@
     setupSkipLink(doc);
     bindToggleGroup('[data-filter]', { root: doc });
     bindToggleGroup(getVideoSourceButtons(doc), { root: doc });
+    syncHeaderScrollPadding(doc);
+    observeHeaderScrollPadding(doc);
   }
 
   const api = {
@@ -191,6 +261,7 @@
     setupSkipLink,
     getVideoSourceButtons,
     normalizePathname,
+    syncHeaderScrollPadding,
     init,
   };
 
