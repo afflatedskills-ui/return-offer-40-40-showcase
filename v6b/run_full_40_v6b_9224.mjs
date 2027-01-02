@@ -175,32 +175,29 @@ try {
   console.log('[GPU]', JSON.stringify(prod.initCheck?.gpu));
 
   // Register frame-locked capture binding (decoupled ack + bounded async dual-pipe queue)
-  await prod.send('Runtime.addBinding', { name: '__capFrame' });
-  prod.onBinding(
-    '__capFrame',
-    RECORD_VIDEO
-      ? createCapFrameHandler({
-          captureScreenshot: () => prod.send('Page.captureScreenshot', {
-            format: 'jpeg',
-            quality: 86,
-            fromSurface: true,
-            optimizeForSpeed: true,
-          }, 30000),
-          ackBrowser: () => prod.send('Runtime.evaluate', {
-            expression: 'window.__capResolve && window.__capResolve()',
-          }, 15000).catch(() => {}),
-          queue: capQueue,
-          capStats,
-        })
-      : async () => {
-          await prod.send('Runtime.evaluate', {
-            expression: 'window.__capResolve && window.__capResolve()',
-          }, 15000).catch(() => {});
-        },
-  );
+  if (RECORD_VIDEO) {
+    await prod.send('Runtime.addBinding', { name: '__capFrame' });
+    prod.onBinding(
+      '__capFrame',
+      createCapFrameHandler({
+        captureScreenshot: () => prod.send('Page.captureScreenshot', {
+          format: 'jpeg',
+          quality: 86,
+          fromSurface: true,
+          optimizeForSpeed: true,
+        }, 30000),
+        ackBrowser: () => prod.send('Runtime.evaluate', {
+          expression: 'window.__capResolve && window.__capResolve()',
+        }, 15000).catch(() => {}),
+        queue: capQueue,
+        capStats,
+      }),
+    );
+  }
 
   // Install shared runtime helpers once inside the page.
   const initRuntime = await prod.evaluate(`(() => {
+    const RECORD_VIDEO = ${JSON.stringify(RECORD_VIDEO)};
     const g = globalThis[Symbol.for('rog-game')]();
     const origRAF = (window.__realRAF ??= window.requestAnimationFrame);
     const fastRAFPending = new Set();
@@ -353,6 +350,7 @@ try {
     let prevAssignActiveMs = -1;
     let prevOpeningActiveMs = -1;
     const emitCap = async (isActiveTick, repeat = 1) => {
+      if (!RECORD_VIDEO) return;
       renderFramePure();
       const count = Math.max(1, Math.floor(Number(repeat) || 1));
       await new Promise((resolve) => {
@@ -395,6 +393,10 @@ try {
     let lastTravelCap = 0;
     const rawCapOnly = async (phase, repeat = 1) => {
       const count = Math.max(1, Math.floor(Number(repeat) || 1));
+      if (!RECORD_VIDEO) {
+        capTick += count;
+        return;
+      }
       await new Promise((resolve) => {
         window.__capResolve = resolve;
         window.__capFrame(JSON.stringify({ tick: capTick, active: false, phase, repeat: count }));
@@ -406,7 +408,7 @@ try {
       lastTravelCap = 0;
       // 2 frames right before g.travel(job)
       await rawCapOnly('travel_pre', 2);
-      lastTravelCap += 2;
+      if (RECORD_VIDEO) lastTravelCap += 2;
 
       let travelTick = 0;
       let travelDone = false;
@@ -424,7 +426,7 @@ try {
           }
           cb(performance.now());
           travelTick++;
-          if (travelTick % 2 === 0 && !travelDone) {
+          if (RECORD_VIDEO && travelTick % 2 === 0 && !travelDone) {
             capBusy = true;
             lastTravelCap++;
             capInFlight = new Promise((resolve) => {
@@ -458,7 +460,7 @@ try {
 
       // 2 frames right after g.travel(job) settles
       await rawCapOnly('travel_post', 2);
-      lastTravelCap += 2;
+      if (RECORD_VIDEO) lastTravelCap += 2;
       return g.active;
     };
 
@@ -496,11 +498,13 @@ try {
   }));
 
   // Capture 15 pre-opening / launch frames (0.5s at 30fps) before #01 localhost starts
-  console.log('[LAUNCH_HOLD] Capturing 15 pre-opening frames (0.5s) from initial state...');
-  await prod.evaluate(`(async () => {
-    await window.__f40.rawCapOnly('launch_pre', 15);
-  })()`, 60000);
-  console.log('[LAUNCH_HOLD] Done (totalCapFrames=' + capStats.totalCapFrames + ').');
+  if (RECORD_VIDEO) {
+    console.log('[LAUNCH_HOLD] Capturing 15 pre-opening frames (0.5s) from initial state...');
+    await prod.evaluate(`(async () => {
+      await window.__f40.rawCapOnly('launch_pre', 15);
+    })()`, 60000);
+    console.log('[LAUNCH_HOLD] Done (totalCapFrames=' + capStats.totalCapFrames + ').');
+  }
 
   const resumedState = await prod.evaluate(`(() => {
     const g = globalThis[Symbol.for('rog-game')]();
@@ -613,12 +617,14 @@ try {
 
   const storyOrderExpected = [...ACTS12_ORDER, ...ACTS35_ORDER].map(x => x.id);
   // Capture 150 extra frames (= 5.0s at 30fps) holding on the final Finish/Score screen
-  console.log('[END_HOLD] Capturing 150 extra frames (5.0s) on final Finish/Score screen...');
-  await prod.evaluate(`(async () => {
-    const g = globalThis[Symbol.for('rog-game')]();
-    await g.campaign.uploaded;
-    await window.__f40.emitCap(false, 150);
-  })()`, 180000);
+  if (RECORD_VIDEO) {
+    console.log('[END_HOLD] Capturing 150 extra frames (5.0s) on final Finish/Score screen...');
+    await prod.evaluate(`(async () => {
+      const g = globalThis[Symbol.for('rog-game')]();
+      await g.campaign.uploaded;
+      await window.__f40.emitCap(false, 150);
+    })()`, 180000);
+  }
 
   const finalCamp = await prod.evaluate(`(async () => {
     const g = globalThis[Symbol.for('rog-game')]();
