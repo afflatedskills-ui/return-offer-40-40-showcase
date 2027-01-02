@@ -181,6 +181,19 @@ for (const page of PAGES) {
     assert.match(cmdMatch[0], /\brole="region"/);
     assert.match(cmdMatch[0], /\baria-label="Replay CLI command"/);
 
+    // Page-level .cmd-box code elements follow the same focusable region contract as #m-cmd
+    const pageCmdMatches = Array.from(html.matchAll(/<div class="cmd-box">\s*(<code\b(?![^>]*id="m-cmd")[^>]*>)/g));
+    assert.equal(pageCmdMatches.length, 2, `${page.name} must contain 2 page-level .cmd-box code elements`);
+    const pageCmdLabels = new Set();
+    for (const [, codeTag] of pageCmdMatches) {
+      assert.match(codeTag, /\btabindex="0"/, `${page.name} page-level .cmd-box code missing tabindex="0"`);
+      assert.match(codeTag, /\brole="region"/, `${page.name} page-level .cmd-box code missing role="region"`);
+      const labelMatch = codeTag.match(/\baria-label="([^"]+)"/);
+      assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} page-level .cmd-box code missing aria-label`);
+      pageCmdLabels.add(labelMatch[1].trim());
+    }
+    assert.equal(pageCmdLabels.size, pageCmdMatches.length, `${page.name} page-level .cmd-box code aria-labels must be distinct`);
+
     // Inline styles: button reset and :focus-visible outlines
     const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/);
     assert.ok(styleMatch, `${page.name} must contain <style>`);

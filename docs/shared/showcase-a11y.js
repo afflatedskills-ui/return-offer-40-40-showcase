@@ -4,6 +4,9 @@
 
   const boundButtons = new WeakSet();
   const boundSkipLinks = new WeakSet();
+  const observedScrollableRoots = new WeakSet();
+  const dynamicScrollableState = new WeakMap();
+  const SCROLLABLE_REGION_SELECTOR = '.cmd-box code, .table-wrap';
   const observedHeaders = new WeakSet();
   const boundResizeTargets = new WeakSet();
   const boundFontDocs = new WeakSet();
@@ -175,6 +178,117 @@
       .filter(Boolean);
   }
 
+  function isHorizontallyOverflowing(el) {
+    if (!el) return false;
+    const scrollWidth = typeof el.scrollWidth === 'number' ? el.scrollWidth : 0;
+    const clientWidth = typeof el.clientWidth === 'number' ? el.clientWidth : 0;
+    return clientWidth > 0 && scrollWidth > clientWidth;
+  }
+
+  function hasAccessibleLabel(el) {
+    if (!el || typeof el.getAttribute !== 'function') return false;
+    const ariaLabel = el.getAttribute('aria-label');
+    if (ariaLabel && ariaLabel.trim()) return true;
+    const ariaLabelledBy = el.getAttribute('aria-labelledby');
+    if (ariaLabelledBy && ariaLabelledBy.trim()) return true;
+    return false;
+  }
+
+  function getDefaultScrollableLabel(el, index) {
+    if (el && el.id === 'm-cmd') return 'Replay CLI command';
+    if (el && el.classList && el.classList.contains('table-wrap')) {
+      return 'Scrollable data table';
+    }
+    return index > 0 ? `CLI command ${index + 1}` : 'CLI command';
+  }
+
+  function syncScrollableRegions(root) {
+    const doc = root || global.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return [];
+
+    const regions = Array.from(doc.querySelectorAll(SCROLLABLE_REGION_SELECTOR));
+    regions.forEach((el, index) => {
+      if (!el || typeof el.getAttribute !== 'function' || typeof el.setAttribute !== 'function') {
+        return;
+      }
+
+      if (isHorizontallyOverflowing(el)) {
+        let state = dynamicScrollableState.get(el);
+        if (!state) {
+          state = {
+            addedTabindex: false,
+            addedRole: false,
+            addedAriaLabel: false,
+          };
+        }
+
+        if (el.getAttribute('tabindex') !== '0') {
+          if (!el.hasAttribute || !el.hasAttribute('tabindex')) {
+            state.addedTabindex = true;
+          }
+          el.setAttribute('tabindex', '0');
+        }
+        if (el.getAttribute('role') !== 'region') {
+          if (!el.hasAttribute || !el.hasAttribute('role')) {
+            state.addedRole = true;
+          }
+          el.setAttribute('role', 'region');
+        }
+        if (!hasAccessibleLabel(el)) {
+          state.addedAriaLabel = true;
+          el.setAttribute('aria-label', getDefaultScrollableLabel(el, index));
+        }
+
+        if (state.addedTabindex || state.addedRole || state.addedAriaLabel) {
+          dynamicScrollableState.set(el, state);
+        }
+      } else {
+        const state = dynamicScrollableState.get(el);
+        if (state && typeof el.removeAttribute === 'function') {
+          if (state.addedTabindex && el.getAttribute('tabindex') === '0') {
+            el.removeAttribute('tabindex');
+          }
+          if (state.addedRole && el.getAttribute('role') === 'region') {
+            el.removeAttribute('role');
+          }
+          if (state.addedAriaLabel) {
+            el.removeAttribute('aria-label');
+          }
+          dynamicScrollableState.delete(el);
+        }
+      }
+    });
+
+    return regions;
+  }
+
+  function observeScrollableRegions(root) {
+    const doc = root || global.document;
+    if (!doc || observedScrollableRoots.has(doc)) return;
+    observedScrollableRoots.add(doc);
+
+    const onResize = () => syncScrollableRegions(doc);
+
+    if (typeof global.ResizeObserver === 'function') {
+      const observer = new global.ResizeObserver(onResize);
+      const targets = typeof doc.querySelectorAll === 'function'
+        ? Array.from(doc.querySelectorAll(SCROLLABLE_REGION_SELECTOR))
+        : [];
+      targets.forEach((el) => {
+        try {
+          observer.observe(el);
+        } catch {}
+      });
+      if (doc.documentElement) {
+        try {
+          observer.observe(doc.documentElement);
+        } catch {}
+      }
+    } else if (typeof global.addEventListener === 'function') {
+      global.addEventListener('resize', onResize);
+    }
+  }
+
   function syncHeaderScrollPadding(root) {
     const doc = root || global.document;
     if (!doc || typeof doc.querySelector !== 'function') return null;
@@ -249,6 +363,8 @@
     setupSkipLink(doc);
     bindToggleGroup('[data-filter]', { root: doc });
     bindToggleGroup(getVideoSourceButtons(doc), { root: doc });
+    syncScrollableRegions(doc);
+    observeScrollableRegions(doc);
     syncHeaderScrollPadding(doc);
     observeHeaderScrollPadding(doc);
   }
@@ -261,6 +377,7 @@
     setupSkipLink,
     getVideoSourceButtons,
     normalizePathname,
+    syncScrollableRegions,
     syncHeaderScrollPadding,
     init,
   };
