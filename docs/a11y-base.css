@@ -1,0 +1,26 @@
+/* Shared focus-visible indicators (WCAG 2.2 SC 2.4.7, G195, C40)
+ * and minimum pointer target sizing (WCAG 2.2 SC 2.5.8, C42)
+ * for Return Offer 40/40 Showcase pages.
+ */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+input[type="search"]:focus-visible,
+.btn:focus-visible,
+.copy-btn:focus-visible,
+.link-card:focus-visible,
+.card:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent, #38bdf8);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--bg, #0b0e14);
+}
+
+.copy-btn {
+  min-height: 24px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

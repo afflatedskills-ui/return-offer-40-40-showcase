@@ -199,6 +199,7 @@
     .modal-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 32px; }
   </style>
+  <link rel="stylesheet" href="./a11y-base.css" />
 </head>
 <body>
   <header class="site-header">
@@ -364,6 +365,7 @@
   </dialog>
 
   <script src="./shared/showcase-a11y.js"></script>
+  <script src="./a11y-modal.js"></script>
   <script src="./showcase-shared.js"></script>
   <script>
     const Shared = globalThis.ShowcaseShared;
@@ -531,8 +533,11 @@
         modalCopyStatus.textContent = '';
       },
     });
-    function openModal(idx) {
-      modalController.openModal(idx);
+    if (globalThis.A11yModal) {
+      globalThis.A11yModal.attach(document.getElementById('clip-modal'));
+    }
+    function openModal(idx, triggerEl) {
+      modalController.openModal(idx, triggerEl);
     }
 
     const filterButtons = document.querySelectorAll('[data-filter]');
@@ -551,8 +556,8 @@
       });
     });
     document.getElementById('search').addEventListener('input', () => renderGrid({ immediateCount: false }));
-    Shared.bindGridCardActivation(document.getElementById('grid'), (idx) => {
-      if (DATA) openModal(idx);
+    Shared.bindGridCardActivation(document.getElementById('grid'), (idx, card) => {
+      if (DATA) openModal(idx, card);
     });
 
     let currentMainVideoMode = null;

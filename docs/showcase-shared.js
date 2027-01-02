@@ -165,7 +165,7 @@
       if (!card || !gridEl.contains(card)) return;
       const idx = Number(card.dataset.idx);
       if (Number.isInteger(idx)) {
-        onActivate(idx);
+        onActivate(idx, card);
       }
     });
   }
@@ -188,7 +188,7 @@
     const cmdElInitial = doc ? doc.getElementById('m-cmd') : null;
     ensureCommandRegionAccessibility(cmdElInitial);
 
-    function openModal(idx) {
+    function openModal(idx, triggerEl) {
       const missions = getMissions();
       if (!missions || missions.length === 0) return;
 
@@ -260,8 +260,13 @@
       }
 
       const modal = doc.getElementById('clip-modal');
-      if (modal && !modal.open) {
-        modal.showModal();
+      const a11yModal = (typeof globalThis !== 'undefined' && globalThis.A11yModal) || global.A11yModal;
+      if (modal) {
+        if (a11yModal && typeof a11yModal.open === 'function') {
+          a11yModal.open(modal, triggerEl);
+        } else if (!modal.open) {
+          modal.showModal();
+        }
       }
 
       if (v && !isReducedMotion() && typeof v.play === 'function') {
