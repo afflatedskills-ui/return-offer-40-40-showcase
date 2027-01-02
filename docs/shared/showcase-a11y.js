@@ -7,6 +7,12 @@
   const observedHeaders = new WeakSet();
   const boundResizeTargets = new WeakSet();
   const boundFontDocs = new WeakSet();
+  const dynamicScrollableTabStops = new WeakSet();
+  const observedScrollableRegions = new WeakSet();
+  const boundScrollableResizeTargets = new WeakSet();
+  const boundScrollableFontDocs = new WeakSet();
+
+  const SCROLLABLE_REGION_SELECTOR = '.cmd-box code, .table-wrap';
 
   function toElementList(selectorOrElements, root) {
     const scope = root || global.document;
@@ -240,6 +246,102 @@
     }
   }
 
+  function getDefaultScrollableRegionLabel(el) {
+    if (el && el.id === 'm-cmd') return 'Replay CLI command';
+    if (
+      el &&
+      ((el.classList && el.classList.contains('table-wrap')) ||
+        (typeof el.matches === 'function' && el.matches('.table-wrap')))
+    ) {
+      return 'Scrollable data table';
+    }
+    return 'CLI command';
+  }
+
+  function hasAccessibleLabel(el) {
+    if (!el || typeof el.getAttribute !== 'function') return false;
+    const label = el.getAttribute('aria-label');
+    const labelledBy = el.getAttribute('aria-labelledby');
+    return Boolean((label && label.trim()) || (labelledBy && labelledBy.trim()));
+  }
+
+  function syncScrollableRegions(root) {
+    const doc = root || global.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return [];
+
+    const regions = Array.from(doc.querySelectorAll(SCROLLABLE_REGION_SELECTOR));
+    regions.forEach((el) => {
+      if (!el || typeof el.getAttribute !== 'function' || typeof el.setAttribute !== 'function') {
+        return;
+      }
+
+      const scrollWidth = typeof el.scrollWidth === 'number' ? el.scrollWidth : 0;
+      const clientWidth = typeof el.clientWidth === 'number' ? el.clientWidth : 0;
+      const isOverflowing = scrollWidth > clientWidth;
+
+      if (isOverflowing) {
+        if (el.getAttribute('tabindex') !== '0') {
+          el.setAttribute('tabindex', '0');
+          dynamicScrollableTabStops.add(el);
+        }
+        if (el.getAttribute('role') !== 'region') {
+          el.setAttribute('role', 'region');
+        }
+        if (!hasAccessibleLabel(el)) {
+          el.setAttribute('aria-label', getDefaultScrollableRegionLabel(el));
+        }
+      } else if (dynamicScrollableTabStops.has(el)) {
+        dynamicScrollableTabStops.delete(el);
+        if (typeof el.removeAttribute === 'function') {
+          el.removeAttribute('tabindex');
+        }
+      }
+    });
+
+    return regions;
+  }
+
+  function observeScrollableRegions(root) {
+    const doc = root || global.document;
+    if (!doc || typeof doc.querySelectorAll !== 'function') return;
+
+    const regions = Array.from(doc.querySelectorAll(SCROLLABLE_REGION_SELECTOR));
+    const unobserved = regions.filter((el) => el && !observedScrollableRegions.has(el));
+    if (unobserved.length > 0 && typeof global.ResizeObserver === 'function') {
+      const observer = new global.ResizeObserver(() => {
+        syncScrollableRegions(doc);
+      });
+      if (observer && typeof observer.observe === 'function') {
+        unobserved.forEach((el) => {
+          observedScrollableRegions.add(el);
+          observer.observe(el);
+        });
+      }
+    }
+
+    if (typeof global.addEventListener === 'function' && !boundScrollableResizeTargets.has(global)) {
+      boundScrollableResizeTargets.add(global);
+      global.addEventListener('resize', () => {
+        syncScrollableRegions(doc);
+      });
+    }
+
+    if (
+      doc.fonts &&
+      doc.fonts.ready &&
+      typeof doc.fonts.ready.then === 'function' &&
+      !boundScrollableFontDocs.has(doc)
+    ) {
+      boundScrollableFontDocs.add(doc);
+      doc.fonts.ready.then(
+        () => {
+          syncScrollableRegions(doc);
+        },
+        () => {}
+      );
+    }
+  }
+
   function init(root) {
     const doc = root || global.document;
     if (!doc) return;
@@ -251,6 +353,8 @@
     bindToggleGroup(getVideoSourceButtons(doc), { root: doc });
     syncHeaderScrollPadding(doc);
     observeHeaderScrollPadding(doc);
+    syncScrollableRegions(doc);
+    observeScrollableRegions(doc);
   }
 
   const api = {
@@ -262,10 +366,14 @@
     getVideoSourceButtons,
     normalizePathname,
     syncHeaderScrollPadding,
+    syncScrollableRegions,
     init,
   };
 
   global.ShowcaseA11y = api;
+  if (typeof globalThis !== 'undefined') {
+    globalThis.ShowcaseA11y = api;
+  }
 
   if (global.document) {
     if (global.document.readyState === 'loading') {

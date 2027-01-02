@@ -199,7 +199,13 @@ for (const page of PAGES) {
     }
 
     assert.match(css, /\.card:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent\);[^}]*outline-offset:\s*2px;/s);
-    assert.match(css, /#m-cmd:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent\);[^}]*outline-offset:\s*2px;/s);
+    assert.doesNotMatch(css, /#m-cmd:focus-visible/, `${page.name} should consolidate #m-cmd:focus-visible into shared/showcase-a11y.css`);
+
+    const sharedA11yCss = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.css'), 'utf8');
+    assert.match(
+      sharedA11yCss,
+      /\.cmd-box code:focus-visible,\s*#m-cmd:focus-visible,\s*\.table-wrap:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent,\s*#38bdf8\);[^}]*outline-offset:\s*2px;/s
+    );
 
     // Calls ShowcaseShared instead of duplicating card/modal DOM wiring
     const inlineScript = html.match(/<script>([\s\S]*?)<\/script>/);

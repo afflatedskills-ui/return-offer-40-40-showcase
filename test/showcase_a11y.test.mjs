@@ -61,12 +61,17 @@ test('shared accessibility CSS and JS assets exist and define expected contracts
     css,
     /@media\s*\(max-width:\s*768px\),\s*\(max-height:\s*500px\)\s*\{[\s\S]*html\s*\{[^}]*scroll-padding-top:\s*16px;[\s\S]*\.site-header\s*\{[^}]*position:\s*static;/s
   );
+  assert.match(
+    css,
+    /\.cmd-box code:focus-visible,\s*#m-cmd:focus-visible,\s*\.table-wrap:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent,\s*#38bdf8\);[^}]*outline-offset:\s*2px;/s
+  );
 
   const js = fs.readFileSync(jsPath, 'utf8');
   assert.match(js, /syncPressedGroup/);
   assert.match(js, /syncCurrentNav/);
   assert.match(js, /ensureDialogLabel/);
   assert.match(js, /syncHeaderScrollPadding/);
+  assert.match(js, /syncScrollableRegions/);
 });
 
 for (const page of PAGES) {
@@ -134,6 +139,27 @@ for (const page of PAGES) {
       assert.doesNotMatch(html, /<strong\b[^>]*id="m-title"/);
       assert.match(html, /id="copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
       assert.match(html, /id="modal-copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+
+      // Every .cmd-box code element has static tabindex="0", role="region", and a distinct aria-label
+      const cmdBoxMatches = [...html.matchAll(/<div class="cmd-box">\s*(<code\b[^>]*>)/g)];
+      assert.ok(cmdBoxMatches.length >= 3, `${page.name} must have page-level and modal .cmd-box code elements`);
+      const cmdLabels = new Set();
+      for (const [, codeTag] of cmdBoxMatches) {
+        assert.match(codeTag, /\btabindex="0"/, `${page.name} .cmd-box code missing tabindex="0": ${codeTag}`);
+        assert.match(codeTag, /\brole="region"/, `${page.name} .cmd-box code missing role="region": ${codeTag}`);
+        const labelMatch = codeTag.match(/\baria-label="([^"]+)"/);
+        assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} .cmd-box code missing aria-label: ${codeTag}`);
+        assert.equal(cmdLabels.has(labelMatch[1]), false, `${page.name} duplicate .cmd-box code aria-label: ${labelMatch[1]}`);
+        cmdLabels.add(labelMatch[1]);
+      }
+    } else {
+      // Archive v5 .table-wrap declares tabindex="0", role="region", and descriptive aria-label
+      const tableWrapMatch = html.match(/<div\b[^>]*class="table-wrap"[^>]*>/);
+      assert.ok(tableWrapMatch, `${page.name} must contain <div class="table-wrap">`);
+      assert.match(tableWrapMatch[0], /\btabindex="0"/);
+      assert.match(tableWrapMatch[0], /\brole="region"/);
+      const labelMatch = tableWrapMatch[0].match(/\baria-label="([^"]+)"/);
+      assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} .table-wrap missing descriptive aria-label`);
     }
   });
 }
@@ -381,4 +407,121 @@ test('ShowcaseA11y.syncHeaderScrollPadding handles missing .site-header, ResizeO
   assert.doesNotThrow(() => vm.runInNewContext(jsSource, sandbox));
   assert.equal(sandbox.ShowcaseA11y.syncHeaderScrollPadding(mockDocument), null);
   assert.equal(styleProps.has('--site-header-height'), false);
+});
+
+test('ShowcaseA11y.syncScrollableRegions ensures keyboard focusability and labels on overflowing regions and reacts to resize', async () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  function makeScrollableEl(tag, attrs = {}, classes = [], dims = { scrollWidth: 160, clientWidth: 160 }) {
+    const attrMap = new Map(Object.entries(attrs));
+    const classSet = new Set(classes);
+    return {
+      id: attrs.id || '',
+      tagName: tag.toUpperCase(),
+      scrollWidth: dims.scrollWidth,
+      clientWidth: dims.clientWidth,
+      classList: {
+        contains: (c) => classSet.has(c),
+      },
+      matches: (sel) => (sel === '.table-wrap' ? classSet.has('table-wrap') : false),
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      removeAttribute: (k) => attrMap.delete(k),
+      hasAttribute: (k) => attrMap.has(k),
+    };
+  }
+
+  // 1. Statically configured CLI box (should keep its attributes even when not overflowing)
+  const staticCmd = makeScrollableEl(
+    'code',
+    { tabindex: '0', role: 'region', 'aria-label': 'Full 40-mission v6b runner CLI command' },
+    [],
+    { scrollWidth: 160, clientWidth: 320 }
+  );
+  // 2. Dynamic CLI box without attributes, initially overflowing
+  const dynamicCmd = makeScrollableEl('code', {}, [], { scrollWidth: 253, clientWidth: 160 });
+  // 3. Dynamic table wrapper without attributes, initially not overflowing
+  const dynamicTable = makeScrollableEl('div', {}, ['table-wrap'], { scrollWidth: 400, clientWidth: 600 });
+
+  const observedTargets = [];
+  let resizeObserverCallback = null;
+  const windowListeners = new Map();
+  let resolveFontsReady;
+  const fontsReady = new Promise((resolve) => {
+    resolveFontsReady = resolve;
+  });
+
+  class MockResizeObserver {
+    constructor(cb) {
+      resizeObserverCallback = cb;
+    }
+    observe(target) {
+      observedTargets.push(target);
+    }
+  }
+
+  const mockDocument = {
+    readyState: 'complete',
+    fonts: { ready: fontsReady },
+    querySelectorAll: (sel) => (sel === '.cmd-box code, .table-wrap' ? [staticCmd, dynamicCmd, dynamicTable] : []),
+    querySelector: () => null,
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/return-offer-40-40-showcase/' },
+    URL,
+    WeakSet,
+    ResizeObserver: MockResizeObserver,
+    addEventListener: (type, fn) => {
+      if (!windowListeners.has(type)) windowListeners.set(type, []);
+      windowListeners.get(type).push(fn);
+    },
+  };
+  sandbox.window = sandbox;
+
+  vm.runInNewContext(jsSource, sandbox);
+
+  assert.equal(typeof sandbox.ShowcaseA11y.syncScrollableRegions, 'function');
+  assert.deepEqual(observedTargets, [staticCmd, dynamicCmd, dynamicTable]);
+
+  // Static CLI box preserves declarative attributes even when not overflowing
+  assert.equal(staticCmd.getAttribute('tabindex'), '0');
+  assert.equal(staticCmd.getAttribute('role'), 'region');
+  assert.equal(staticCmd.getAttribute('aria-label'), 'Full 40-mission v6b runner CLI command');
+
+  // Overflowing dynamic CLI box receives tabindex, role, and fallback aria-label
+  assert.equal(dynamicCmd.getAttribute('tabindex'), '0');
+  assert.equal(dynamicCmd.getAttribute('role'), 'region');
+  assert.equal(dynamicCmd.getAttribute('aria-label'), 'CLI command');
+
+  // Non-overflowing dynamic table wrapper skips unnecessary dynamic tab stop
+  assert.equal(dynamicTable.getAttribute('tabindex'), null);
+
+  // Resize narrower: table overflows and receives tabindex, role, and table fallback label
+  dynamicTable.scrollWidth = 1016;
+  dynamicTable.clientWidth = 236;
+  resizeObserverCallback();
+  assert.equal(dynamicTable.getAttribute('tabindex'), '0');
+  assert.equal(dynamicTable.getAttribute('role'), 'region');
+  assert.equal(dynamicTable.getAttribute('aria-label'), 'Scrollable data table');
+
+  // Resize wider via window resize: dynamically added tabindex is removed on non-overflowing regions,
+  // while statically declared tabindex on staticCmd stays intact
+  dynamicCmd.scrollWidth = 200;
+  dynamicCmd.clientWidth = 400;
+  for (const fn of windowListeners.get('resize') || []) fn();
+  assert.equal(dynamicCmd.getAttribute('tabindex'), null);
+  assert.equal(staticCmd.getAttribute('tabindex'), '0');
+
+  // fonts.ready re-syncs when font metrics cause overflow
+  dynamicCmd.scrollWidth = 420;
+  dynamicCmd.clientWidth = 400;
+  resolveFontsReady();
+  await fontsReady;
+  await new Promise((r) => setImmediate(r));
+  assert.equal(dynamicCmd.getAttribute('tabindex'), '0');
 });

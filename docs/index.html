@@ -123,8 +123,6 @@
       padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .cmd-box code { font-family: var(--mono); font-size: 12px; color: #bae6fd; overflow-x: auto; white-space: nowrap; }
-    .cmd-box code:focus-visible,
-    #m-cmd:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     .copy-btn {
       flex-shrink: 0; font-size: 11px; padding: 4px 9px; border-radius: 6px;
       border: 1px solid var(--border-control); background: var(--panel-2); color: var(--text); cursor: pointer;
@@ -283,11 +281,11 @@
       </div>
       <div class="cmd-grid">
         <div class="cmd-box">
-          <code>node v6b/run_full_40_v6b_9224.mjs</code>
+          <code tabindex="0" role="region" aria-label="Full 40-mission v6b runner CLI command">node v6b/run_full_40_v6b_9224.mjs</code>
           <button class="copy-btn" data-copy="node v6b/run_full_40_v6b_9224.mjs">Copy</button>
         </div>
         <div class="cmd-box">
-          <code>node prod/prod_full_40_run_9224.mjs</code>
+          <code tabindex="0" role="region" aria-label="Production 40-mission runner CLI command">node prod/prod_full_40_run_9224.mjs</code>
           <button class="copy-btn" data-copy="node prod/prod_full_40_run_9224.mjs">Copy</button>
         </div>
       </div>
