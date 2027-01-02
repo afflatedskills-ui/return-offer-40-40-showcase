@@ -534,7 +534,7 @@ test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on
   const dynamicCmd = makeScrollableElement('code', {}, [], { scrollWidth: 280, clientWidth: 160 });
   const nonOverflowTable = makeScrollableElement('div', {}, ['table-wrap'], { scrollWidth: 600, clientWidth: 800 });
 
-  let resizeHandler = null;
+  const resizeHandlers = [];
   const mockDocument = {
     readyState: 'complete',
     documentElement: {},
@@ -555,7 +555,7 @@ test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on
     WeakSet,
     WeakMap,
     addEventListener: (type, fn) => {
-      if (type === 'resize') resizeHandler = fn;
+      if (type === 'resize') resizeHandlers.push(fn);
     },
   };
   sandbox.window = sandbox;
@@ -579,12 +579,12 @@ test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on
   assert.equal(nonOverflowTable.getAttribute('role'), null);
 
   // Simulate viewport narrowing so table overflows, and widening so dynamicCmd no longer overflows
-  assert.equal(typeof resizeHandler, 'function', 'resize fallback listener must be registered when ResizeObserver is absent');
+  assert.ok(resizeHandlers.length > 0, 'resize fallback listener must be registered when ResizeObserver is absent');
   nonOverflowTable.clientWidth = 236;
   nonOverflowTable.scrollWidth = 1016;
   dynamicCmd.clientWidth = 400;
   staticCmd.clientWidth = 400;
-  resizeHandler();
+  resizeHandlers.forEach((fn) => fn());
 
   assert.equal(nonOverflowTable.getAttribute('tabindex'), '0');
   assert.equal(nonOverflowTable.getAttribute('role'), 'region');
