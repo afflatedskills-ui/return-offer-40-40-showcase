@@ -50,11 +50,23 @@ test('shared accessibility CSS and JS assets exist and define expected contracts
   assert.match(css, /\.sr-only\b/);
   assert.match(css, /\.panel-head\b/);
   assert.match(css, /#m-title\b/);
+  assert.match(css, /--site-header-height:\s*72px/);
+  assert.match(css, /--focus-scroll-clearance:\s*16px/);
+  assert.match(
+    css,
+    /html\s*\{[^}]*scroll-padding-top:\s*calc\(var\(--site-header-height,\s*72px\)\s*\+\s*var\(--focus-scroll-clearance,\s*16px\)\)/s
+  );
+  assert.match(css, /\.site-header\s+\.topbar\s*\{[^}]*position:\s*static;/s);
+  assert.match(
+    css,
+    /@media\s*\(max-width:\s*768px\),\s*\(max-height:\s*500px\)\s*\{[\s\S]*html\s*\{[^}]*scroll-padding-top:\s*16px;[\s\S]*\.site-header\s*\{[^}]*position:\s*static;/s
+  );
 
   const js = fs.readFileSync(jsPath, 'utf8');
   assert.match(js, /syncPressedGroup/);
   assert.match(js, /syncCurrentNav/);
   assert.match(js, /ensureDialogLabel/);
+  assert.match(js, /syncHeaderScrollPadding/);
 });
 
 for (const page of PAGES) {
@@ -250,4 +262,123 @@ test('docs/shared/showcase-a11y.js synchronizes aria-pressed, aria-current, and 
   skipLink.click();
   assert.equal(mainEl.getAttribute('tabindex'), '-1');
   assert.equal(mainEl.focused, true);
+});
+
+test('ShowcaseA11y.syncHeaderScrollPadding syncs --site-header-height for sticky/fixed/static headers and reacts to ResizeObserver, resize, and fonts.ready', async () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  let headerPosition = 'sticky';
+  let headerHeight = 53.8;
+  const styleProps = new Map();
+  let resizeObserverCallback = null;
+  let observedTarget = null;
+  const windowListeners = new Map();
+  let resolveFontsReady;
+  const fontsReady = new Promise((resolve) => {
+    resolveFontsReady = resolve;
+  });
+
+  const headerEl = {
+    tagName: 'HEADER',
+    getBoundingClientRect: () => ({ height: headerHeight }),
+  };
+
+  const mockDocument = {
+    readyState: 'complete',
+    documentElement: {
+      style: {
+        setProperty: (prop, val) => styleProps.set(prop, val),
+      },
+    },
+    fonts: { ready: fontsReady },
+    querySelectorAll: () => [],
+    querySelector: (sel) => (sel === '.site-header' ? headerEl : null),
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+
+  class MockResizeObserver {
+    constructor(cb) {
+      resizeObserverCallback = cb;
+    }
+    observe(target) {
+      observedTarget = target;
+    }
+  }
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/return-offer-40-40-showcase/' },
+    URL,
+    WeakSet,
+    ResizeObserver: MockResizeObserver,
+    getComputedStyle: (el) => (el === headerEl ? { position: headerPosition } : { position: 'static' }),
+    addEventListener: (type, fn) => {
+      if (!windowListeners.has(type)) windowListeners.set(type, []);
+      windowListeners.get(type).push(fn);
+    },
+  };
+  sandbox.window = sandbox;
+
+  vm.runInNewContext(jsSource, sandbox);
+
+  assert.equal(typeof sandbox.ShowcaseA11y.syncHeaderScrollPadding, 'function');
+  assert.equal(observedTarget, headerEl, 'ResizeObserver should observe .site-header');
+  assert.equal(styleProps.get('--site-header-height'), '54px');
+
+  // ResizeObserver callback updates height when header wraps to 2 rows
+  headerHeight = 96.2;
+  resizeObserverCallback();
+  assert.equal(styleProps.get('--site-header-height'), '97px');
+
+  // Fixed position also syncs measured height
+  headerPosition = 'fixed';
+  headerHeight = 64;
+  assert.equal(sandbox.ShowcaseA11y.syncHeaderScrollPadding(mockDocument), '64px');
+  assert.equal(styleProps.get('--site-header-height'), '64px');
+
+  // Static position resets --site-header-height to 0px on window resize
+  headerPosition = 'static';
+  for (const fn of windowListeners.get('resize') || []) fn();
+  assert.equal(styleProps.get('--site-header-height'), '0px');
+
+  // document.fonts.ready refreshes height after web fonts settle
+  headerPosition = 'sticky';
+  headerHeight = 72;
+  resolveFontsReady();
+  await fontsReady;
+  await new Promise((r) => setImmediate(r));
+  assert.equal(styleProps.get('--site-header-height'), '72px');
+});
+
+test('ShowcaseA11y.syncHeaderScrollPadding handles missing .site-header, ResizeObserver, and getComputedStyle safely', () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  const styleProps = new Map();
+  const mockDocument = {
+    readyState: 'complete',
+    documentElement: {
+      style: {
+        setProperty: (prop, val) => styleProps.set(prop, val),
+      },
+    },
+    querySelectorAll: () => [],
+    querySelector: () => null,
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/' },
+    URL,
+    WeakSet,
+  };
+  sandbox.window = sandbox;
+
+  assert.doesNotThrow(() => vm.runInNewContext(jsSource, sandbox));
+  assert.equal(sandbox.ShowcaseA11y.syncHeaderScrollPadding(mockDocument), null);
+  assert.equal(styleProps.has('--site-header-height'), false);
 });
