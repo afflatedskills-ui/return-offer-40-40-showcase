@@ -139,26 +139,6 @@ for (const page of PAGES) {
       assert.doesNotMatch(html, /<strong\b[^>]*id="m-title"/);
       assert.match(html, /id="copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
       assert.match(html, /id="modal-copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
-
-      // Every .cmd-box code element has tabindex="0", role="region", and a distinct aria-label
-      const cmdBoxMatches = Array.from(html.matchAll(/<div class="cmd-box">\s*(<code\b[^>]*>)/g));
-      assert.ok(cmdBoxMatches.length >= 3, `${page.name} must contain page-level and modal .cmd-box code elements`);
-      const cmdLabels = new Set();
-      for (const [, codeTag] of cmdBoxMatches) {
-        assert.match(codeTag, /\btabindex="0"/, `${page.name} .cmd-box code missing tabindex="0": ${codeTag}`);
-        assert.match(codeTag, /\brole="region"/, `${page.name} .cmd-box code missing role="region": ${codeTag}`);
-        const labelMatch = codeTag.match(/\baria-label="([^"]+)"/);
-        assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} .cmd-box code missing aria-label: ${codeTag}`);
-        cmdLabels.add(labelMatch[1].trim());
-      }
-      assert.equal(cmdLabels.size, cmdBoxMatches.length, `${page.name} .cmd-box code aria-labels must be distinct`);
-    } else {
-      // Archive v5 comparison table wrapper has tabindex="0", role="region", and descriptive aria-label
-      const tableWrapMatch = html.match(/<div\b[^>]*class="table-wrap"[^>]*>/);
-      assert.ok(tableWrapMatch, `${page.name} must contain <div class="table-wrap">`);
-      assert.match(tableWrapMatch[0], /\btabindex="0"/);
-      assert.match(tableWrapMatch[0], /\brole="region"/);
-      assert.match(tableWrapMatch[0], /\baria-label="[^"]+"/);
     }
   });
 }
@@ -289,46 +269,6 @@ test('docs/shared/showcase-a11y.js synchronizes aria-pressed, aria-current, and 
   assert.equal(mainEl.focused, true);
 });
 
-test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on overflow and responds to resize', () => {
-  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
-
-  function makeScrollableElement(tag, attrs = {}, classes = [], dims = { scrollWidth: 160, clientWidth: 160 }) {
-    const classSet = new Set(classes);
-    const attrMap = new Map(Object.entries(attrs));
-    return {
-      id: attrs.id || '',
-      tagName: tag.toUpperCase(),
-      scrollWidth: dims.scrollWidth,
-      clientWidth: dims.clientWidth,
-      classList: {
-        contains: (c) => classSet.has(c),
-        add: (c) => classSet.add(c),
-        remove: (c) => classSet.delete(c),
-      },
-      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
-      setAttribute: (k, v) => attrMap.set(k, String(v)),
-      removeAttribute: (k) => attrMap.delete(k),
-      hasAttribute: (k) => attrMap.has(k),
-    };
-  }
-
-  const staticCmd = makeScrollableElement(
-    'code',
-    { tabindex: '0', role: 'region', 'aria-label': 'Full 40/40 v6b runner CLI command' },
-    [],
-    { scrollWidth: 240, clientWidth: 160 }
-  );
-  const dynamicCmd = makeScrollableElement('code', {}, [], { scrollWidth: 280, clientWidth: 160 });
-  const nonOverflowTable = makeScrollableElement('div', {}, ['table-wrap'], { scrollWidth: 600, clientWidth: 800 });
-
-  let resizeHandler = null;
-  const mockDocument = {
-    readyState: 'complete',
-    documentElement: {},
-    querySelectorAll: (sel) => {
-      if (sel === '.cmd-box code, .table-wrap') return [staticCmd, dynamicCmd, nonOverflowTable];
-      return [];
-    },
 test('ShowcaseA11y.syncHeaderScrollPadding syncs --site-header-height for sticky/fixed/static headers and reacts to ResizeObserver, resize, and fonts.ready', async () => {
   const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
 
@@ -440,6 +380,179 @@ test('ShowcaseA11y.syncHeaderScrollPadding handles missing .site-header, ResizeO
     location: { href: 'https://example.test/' },
     URL,
     WeakSet,
+  };
+  sandbox.window = sandbox;
+
+  assert.doesNotThrow(() => vm.runInNewContext(jsSource, sandbox));
+  assert.equal(sandbox.ShowcaseA11y.syncHeaderScrollPadding(mockDocument), null);
+  assert.equal(styleProps.has('--site-header-height'), false);
+});
+
+test('shared accessibility CSS and JS assets exist and define expected contracts', () => {
+  const cssPath = path.join(DOCS_DIR, 'shared', 'showcase-a11y.css');
+  const jsPath = path.join(DOCS_DIR, 'shared', 'showcase-a11y.js');
+
+  assert.equal(fs.existsSync(cssPath), true, 'docs/shared/showcase-a11y.css must exist');
+  assert.equal(fs.existsSync(jsPath), true, 'docs/shared/showcase-a11y.js must exist');
+
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.match(css, /\.skip-link\b/);
+  assert.match(css, /\.skip-link:focus/);
+  assert.match(css, /\.sr-only\b/);
+  assert.match(css, /\.panel-head\b/);
+  assert.match(css, /#m-title\b/);
+  assert.match(
+    css,
+    /\.cmd-box code:focus-visible,\s*#m-cmd:focus-visible,\s*\.table-wrap:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--accent,\s*#38bdf8\);[^}]*outline-offset:\s*2px;/s
+  );
+
+  const js = fs.readFileSync(jsPath, 'utf8');
+  assert.match(js, /syncPressedGroup/);
+  assert.match(js, /syncCurrentNav/);
+  assert.match(js, /ensureDialogLabel/);
+  assert.match(js, /syncScrollableRegions/);
+});
+
+for (const page of PAGES) {
+  test(`${page.name} links shared a11y assets and declares static semantic landmarks & ARIA states`, () => {
+    const html = fs.readFileSync(page.file, 'utf8');
+
+    // Relative links to shared assets
+    assert.ok(
+      html.includes(`<link rel="stylesheet" href="${page.cssHref}" />`),
+      `${page.name} must link ${page.cssHref}`
+    );
+    assert.ok(
+      html.includes(`<script src="${page.jsSrc}"></script>`),
+      `${page.name} must include ${page.jsSrc}`
+    );
+
+    // Skip link targeting #main-content and <header> wrapping .topbar
+    assert.match(html, /<header[^>]*class="site-header"[^>]*>[\s\S]*<a[^>]*class="skip-link"[^>]*href="#main-content"[^>]*>/);
+    assert.match(html, /<header[^>]*class="site-header"[^>]*>[\s\S]*<div class="topbar">/);
+
+    // Single <main id="main-content"> and <footer> landmark
+    const mainMatches = html.match(/<main\b[^>]*id="main-content"[^>]*>/g) || [];
+    assert.equal(mainMatches.length, 1, `${page.name} must have exactly one <main id="main-content">`);
+    assert.match(html, /<\/main>\s*<footer>/);
+
+    // <nav aria-label="Archive navigation"> with aria-current="page" on active page link
+    assert.match(html, /<nav\b[^>]*aria-label="Archive navigation"[^>]*>/);
+    assert.ok(
+      html.includes(`aria-current="page" href="${page.activeNavHref}"`),
+      `${page.name} must mark ${page.activeNavHref} with aria-current="page"`
+    );
+
+    // Explicit <label for="search" class="sr-only">
+    assert.match(html, /<label\b[^>]*for="search"[^>]*class="sr-only"[^>]*>/);
+    assert.match(html, /<input\b[^>]*id="search"[^>]*type="search"/);
+
+    // All [data-filter] buttons have static aria-pressed
+    const filterBtns = html.match(/<button\b[^>]*data-filter="[^"]+"[^>]*>/g) || [];
+    assert.ok(filterBtns.length >= 4, `${page.name} must have filter buttons`);
+    for (const btn of filterBtns) {
+      assert.match(btn, /aria-pressed="(true|false)"/, `Filter button missing aria-pressed: ${btn}`);
+    }
+
+    // No <h2> element contains interactive <button> controls
+    const h2Blocks = html.match(/<h2\b[^>]*>[\s\S]*?<\/h2>/g) || [];
+    assert.ok(h2Blocks.length > 0, `${page.name} must contain <h2> headings`);
+    for (const h2 of h2Blocks) {
+      assert.doesNotMatch(h2, /<button\b/, `${page.name} must not nest <button> inside <h2>: ${h2}`);
+    }
+
+    // Existing live region preserved
+    assert.match(html, /id="shown-count"[^>]*role="status"[^>]*aria-live="polite"/);
+
+    if (page.hasVideoToggles) {
+      const videoBtns = html.match(/<button\b[^>]*data-video-source="[^"]+"[^>]*>/g) || [];
+      assert.ok(videoBtns.length >= 2, `${page.name} must have video source toggle buttons`);
+      for (const btn of videoBtns) {
+        assert.match(btn, /aria-pressed="(true|false)"/, `Video toggle button missing aria-pressed: ${btn}`);
+      }
+    }
+
+    if (page.hasModal) {
+      assert.match(html, /<dialog\b[^>]*id="clip-modal"[^>]*aria-labelledby="m-title"[^>]*>/);
+      assert.match(html, /<h2\b[^>]*id="m-title"[^>]*><\/h2>/);
+      assert.doesNotMatch(html, /<strong\b[^>]*id="m-title"/);
+      assert.match(html, /id="copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+      assert.match(html, /id="modal-copy-status"[^>]*role="status"[^>]*aria-live="polite"/);
+
+      // Every .cmd-box code element has tabindex="0", role="region", and a distinct aria-label
+      const cmdBoxMatches = Array.from(html.matchAll(/<div class="cmd-box">\s*(<code\b[^>]*>)/g));
+      assert.ok(cmdBoxMatches.length >= 3, `${page.name} must contain page-level and modal .cmd-box code elements`);
+      const cmdLabels = new Set();
+      for (const [, codeTag] of cmdBoxMatches) {
+        assert.match(codeTag, /\btabindex="0"/, `${page.name} .cmd-box code missing tabindex="0": ${codeTag}`);
+        assert.match(codeTag, /\brole="region"/, `${page.name} .cmd-box code missing role="region": ${codeTag}`);
+        const labelMatch = codeTag.match(/\baria-label="([^"]+)"/);
+        assert.ok(labelMatch && labelMatch[1].trim().length > 0, `${page.name} .cmd-box code missing aria-label: ${codeTag}`);
+        cmdLabels.add(labelMatch[1].trim());
+      }
+      assert.equal(cmdLabels.size, cmdBoxMatches.length, `${page.name} .cmd-box code aria-labels must be distinct`);
+    } else {
+      // Archive v5 comparison table wrapper has tabindex="0", role="region", and descriptive aria-label
+      const tableWrapMatch = html.match(/<div\b[^>]*class="table-wrap"[^>]*>/);
+      assert.ok(tableWrapMatch, `${page.name} must contain <div class="table-wrap">`);
+      assert.match(tableWrapMatch[0], /\btabindex="0"/);
+      assert.match(tableWrapMatch[0], /\brole="region"/);
+      assert.match(tableWrapMatch[0], /\baria-label="[^"]+"/);
+    }
+  });
+}
+
+test('docs/shared/showcase-a11y.js syncScrollableRegions ensures focusability on overflow and responds to resize', () => {
+  const jsSource = fs.readFileSync(path.join(DOCS_DIR, 'shared', 'showcase-a11y.js'), 'utf8');
+
+  function makeScrollableElement(tag, attrs = {}, classes = [], dims = { scrollWidth: 160, clientWidth: 160 }) {
+    const classSet = new Set(classes);
+    const attrMap = new Map(Object.entries(attrs));
+    return {
+      id: attrs.id || '',
+      tagName: tag.toUpperCase(),
+      scrollWidth: dims.scrollWidth,
+      clientWidth: dims.clientWidth,
+      classList: {
+        contains: (c) => classSet.has(c),
+        add: (c) => classSet.add(c),
+        remove: (c) => classSet.delete(c),
+      },
+      getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+      setAttribute: (k, v) => attrMap.set(k, String(v)),
+      removeAttribute: (k) => attrMap.delete(k),
+      hasAttribute: (k) => attrMap.has(k),
+    };
+  }
+
+  const staticCmd = makeScrollableElement(
+    'code',
+    { tabindex: '0', role: 'region', 'aria-label': 'Full 40/40 v6b runner CLI command' },
+    [],
+    { scrollWidth: 240, clientWidth: 160 }
+  );
+  const dynamicCmd = makeScrollableElement('code', {}, [], { scrollWidth: 280, clientWidth: 160 });
+  const nonOverflowTable = makeScrollableElement('div', {}, ['table-wrap'], { scrollWidth: 600, clientWidth: 800 });
+
+  let resizeHandler = null;
+  const mockDocument = {
+    readyState: 'complete',
+    documentElement: {},
+    querySelectorAll: (sel) => {
+      if (sel === '.cmd-box code, .table-wrap') return [staticCmd, dynamicCmd, nonOverflowTable];
+      return [];
+    },
+    querySelector: () => null,
+    getElementById: () => null,
+    addEventListener: () => {},
+  };
+
+  const sandbox = {
+    window: null,
+    document: mockDocument,
+    location: { href: 'https://example.test/' },
+    URL,
+    WeakSet,
     WeakMap,
     addEventListener: (type, fn) => {
       if (type === 'resize') resizeHandler = fn;
@@ -483,10 +596,5 @@ test('ShowcaseA11y.syncHeaderScrollPadding handles missing .site-header, ResizeO
   assert.equal(staticCmd.getAttribute('tabindex'), '0');
   assert.equal(staticCmd.getAttribute('role'), 'region');
   assert.equal(staticCmd.getAttribute('aria-label'), 'Full 40/40 v6b runner CLI command');
-  };
-  sandbox.window = sandbox;
-
-  assert.doesNotThrow(() => vm.runInNewContext(jsSource, sandbox));
-  assert.equal(sandbox.ShowcaseA11y.syncHeaderScrollPadding(mockDocument), null);
-  assert.equal(styleProps.has('--site-header-height'), false);
 });
+
